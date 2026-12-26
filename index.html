@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lord's J Shawarma — Your Shawarma Cravings, Sorted!</title>
+<meta name="description" content="Char-grilled chicken and beef shawarma, smoothies and late-night cravings delivered across Accra. Order online for pickup or delivery.">
+<meta name="theme-color" content="#0A0A0A">
+<style>
+  :root {
+    --obsidian: #0a0a0a;
+    --surface: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.06);
+    --ember: #f97316;
+    --ember-12: rgba(249, 115, 22, 0.12);
+    --ember-25: rgba(249, 115, 22, 0.25);
+    --ember-glow: 0 0 24px rgba(249, 115, 22, 0.35);
+    --lime: #84cc16;
+    --lime-bg: #84cc16;
+    --white: #ffffff;
+    --white-45: rgba(255, 255, 255, 0.45);
+    --white-55: rgba(255, 255, 255, 0.55);
+    --white-60: rgba(255, 255, 255, 0.6);
+    --white-65: rgba(255, 255, 255, 0.65);
+    --white-70: rgba(255, 255, 255, 0.7);
+    --text-heading: 'Barlow Condensed', sans-serif;
+    --text-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --max-w: 72rem;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    background: var(--obsidian);
+    color: var(--white);
+    font-family: var(--text-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, .font-heading { font-family: var(--text-heading); font-weight: 700; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .mx-auto { margin-left: auto; margin-right: auto; }
+  .flex { display: flex; }
+  .inline-flex { display: inline-flex; }
+  .grid { display: grid; }
+  .hidden { display: none; }
+  .flex-col { flex-direction: column; }
+  .items-center { align-items: center; }
+  .items-start { align-items: flex-start; }
+  .items-end { align-items: flex-end; }
+  .justify-center { justify-content: center; }
+  .justify-between { justify-content: space-between; }
+  .gap-1 { gap: 0.25rem; }
+  .gap-2 { gap: 0.5rem; }
+  .gap-2\.5 { gap: 0.625rem; }
+  .gap-3 { gap: 0.75rem; }
+  .gap-4 { gap: 1rem; }
+  .gap-5 { gap: 1.25rem; }
+  .gap-6 { gap: 1.5rem; }
+  .gap-10 { gap: 2.5rem; }
+  .gap-x-6 { column-gap: 1.5rem; }
+  .gap-y-3 { row-gap: 0.75rem; }
+  .place-items-center { place-items: center; }
+  .h-10 { height: 2.5rem; }
+  .h-11 { height: 2.75rem; }
+  .h-12 { height: 3rem; }
+  .h-16 { height: 4rem; }
+  .h-4 { height: 1rem; }
+  .h-5 { height: 1.25rem; }
+  .h-3 { height: 0.75rem; }
+  .h-full { height: 100%; }
+  .min-h-screen { min-height: 100vh; }
+  .min-h-\[80vh\] { min-height: 80vh; }
+  .min-h-\[78vh\] { min-height: 78vh; }
+  .h-48 { height: 12rem; }
+  .w-10 { width: 2.5rem; }
+  .w-11 { width: 2.75rem; }
+  .w-12 { width: 3rem; }
+  .w-4 { width: 1rem; }
+  .w-5 { width: 1.25rem; }
+  .w-3 { width: 0.75rem; }
+  .w-full { width: 100%; }
+  .min-w-\[112px\] { min-width: 112px; }
+  .min-w-0 { min-width: 0; }
+  .max-w-6xl { max-width: var(--max-w); }
+  .max-w-2xl { max-width: 42rem; }
+  .max-w-md { max-width: 28rem; }
+  .max-w-sm { max-width: 24rem; }
+  .px-4 { padding-left: 1rem; padding-right: 1rem; }
+  .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+  .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+  .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+  .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+  .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .pt-10 { padding-top: 2.5rem; }
+  .pt-12 { padding-top: 3rem; }
+  .pt-14 { padding-top: 3.5rem; }
+  .pt-16 { padding-top: 4rem; }
+  .pb-14 { padding-bottom: 3.5rem; }
+  .pb-2 { padding-bottom: 0.5rem; }
+  .pb-28 { padding-bottom: 7rem; }
+  .pt-6 { padding-top: 1.5rem; }
+  .pb-6 { padding-bottom: 1.5rem; }
+  .rounded-full { border-radius: 9999px; }
+  .rounded-2xl { border-radius: 1rem; }
+  .rounded-3xl { border-radius: 1.5rem; }
+  .rounded-xl { border-radius: 0.75rem; }
+  .shrink-0 { flex-shrink: 0; }
+  .border { border: 1px solid var(--border); }
+  .border-b { border-bottom: 1px solid var(--border); }
+  .border-t { border-top: 1px solid var(--border); }
+  .border-ember\/25 { border-color: var(--ember-25); }
+  .bg-obsidian { background-color: var(--obsidian); }
+  .bg-black\/60 { background-color: rgba(0,0,0,0.6); }
+  .bg-black\/85 { background-color: rgba(0,0,0,0.85); }
+  .bg-black\/40 { background-color: rgba(0,0,0,0.4); }
+  .bg-surface { background-color: var(--surface); }
+  .bg-ember { background-color: var(--ember); }
+  .bg-ember\/12 { background-color: var(--ember-12); }
+  .bg-ember\/20 { background-color: rgba(249,115,22,0.2); }
+  .bg-white\/10 { background-color: rgba(255,255,255,0.1); }
+  .bg-white\/\[0\.04\] { background-color: rgba(255,255,255,0.04); }
+  .bg-gradient-to-t { background-image: linear-gradient(to top, var(--tw-gradient-stops)); }
+  .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)); }
+  .from-obsidian { --tw-gradient-from: var(--obsidian); --tw-gradient-to: rgba(10,10,10,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .from-obsidian\/85 { --tw-gradient-from: rgba(10,10,10,0.85); --tw-gradient-to: rgba(10,10,10,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .from-obsidian\/40 { --tw-gradient-from: rgba(10,10,10,0.4); --tw-gradient-to: rgba(10,10,10,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .from-ember\/20 { --tw-gradient-from: rgba(249,115,22,0.2); --tw-gradient-to: rgba(249,115,22,0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+  .via-obsidian { --tw-gradient-to: var(--obsidian); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to); }
+  .to-obsidian { --tw-gradient-to: var(--obsidian); }
+  .to-obsidian\/40 { --tw-gradient-to: rgba(10,10,10,0.4); }
+  .blur-3xl { filter: blur(64px); }
+  .text-center { text-align: center; }
+  .uppercase { text-transform: uppercase; }
+  .leading-none { line-height: 1; }
+  .leading-tight { line-height: 1.25; }
+  .leading-relaxed { line-height: 1.625; }
+  .text-xs { font-size: 0.75rem; }
+  .text-\[9px\] { font-size: 9px; }
+  .text-\[10px\] { font-size: 10px; }
+  .text-\[11px\] { font-size: 11px; }
+  .text-\[13px\] { font-size: 13px; }
+  .text-\[15px\] { font-size: 15px; }
+  .text-sm { font-size: 0.875rem; }
+  .text-base { font-size: 1rem; }
+  .text-lg { font-size: 1.125rem; }
+  .text-xl { font-size: 1.25rem; }
+  .text-3xl { font-size: 1.875rem; }
+  .text-4xl { font-size: 2.25rem; }
+  .text-\[13vw\] { font-size: 13vw; }
+  .font-medium { font-weight: 500; }
+  .font-semibold { font-weight: 600; }
+  .font-bold { font-weight: 700; }
+  .tracking-tight { letter-spacing: -0.025em; }
+  .tracking-wide { letter-spacing: 0.025em; }
+  .tracking-\[0\.1em\] { letter-spacing: 0.1em; }
+  .tracking-\[0\.12em\] { letter-spacing: 0.12em; }
+  .tracking-\[0\.16em\] { letter-spacing: 0.16em; }
+  .tracking-\[0\.18em\] { letter-spacing: 0.18em; }
+  .tracking-\[0\.2em\] { letter-spacing: 0.2em; }
+  .tracking-\[0\.28em\] { letter-spacing: 0.28em; }
+  .text-white { color: var(--white); }
+  .text-white\/45 { color: rgba(255,255,255,0.45); }
+  .text-white\/55 { color: rgba(255,255,255,0.55); }
+  .text-white\/60 { color: rgba(255,255,255,0.6); }
+  .text-white\/65 { color: rgba(255,255,255,0.65); }
+  .text-white\/70 { color: rgba(255,255,255,0.7); }
+  .text-ember { color: var(--ember); }
+  .text-lime { color: var(--lime); }
+  .text-black { color: #000; }
+  .object-cover { object-fit: cover; }
+  .ring-1 { box-shadow: 0 0 0 1px rgba(255,255,255,0.15); }
+  .transition { transition: all 0.2s ease; }
+  .print-hide { display: none; }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.8);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+  }
+  .header-wrap {
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 1rem;
+    margin: 0 auto;
+    max-width: var(--max-w);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .brand img {
+    height: 2.5rem; width: 2.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.15);
+  }
+  .brand-text .name {
+    display: block;
+    line-height: 1;
+    font-family: var(--text-heading);
+    font-size: 1.125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+  .brand-text .sub {
+    display: block;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--lime);
+  }
+  .nav-desktop {
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    transition: all 0.2s;
+    color: rgba(255,255,255,0.55);
+  }
+  .nav-link.active { color: var(--white); background: rgba(255,255,255,0.1); }
+  .nav-link:hover { color: var(--white); }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .cart-link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 2.5rem; width: 2.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+    color: var(--white);
+    transition: all 0.2s;
+  }
+  .cart-link:hover { border-color: rgba(249,115,22,0.5); }
+  .cart-link svg { width: 1.25rem; height: 1.25rem; }
+  .cart-count {
+    position: absolute;
+    top: -2px; right: -2px;
+    min-width: 1.125rem; height: 1.125rem;
+    border-radius: 9999px;
+    background: var(--ember);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.25rem;
+  }
+  .order-btn {
+    display: none;
+    height: 2.5rem;
+    padding: 0 1.25rem;
+    border-radius: 9999px;
+    background: var(--ember);
+    color: var(--white);
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: var(--ember-glow);
+    transition: all 0.2s;
+  }
+  .order-btn:hover { filter: brightness(1.1); }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-img-wrap {
+    position: relative;
+    display: inline-block;
+    height: 100%; width: 100%;
+    object-fit: cover;
+  }
+  .hero-img-wrap > span {
+    position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden;
+  }
+  .hero-grad { position: absolute; inset: 0; background: linear-gradient(to top, var(--obsidian), rgba(10,10,10,0.85), rgba(10,10,10,0.4)); }
+  .hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at top right, rgba(255,87,34,0.22), transparent 60%); }
+  .hero-content {
+    position: relative;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    min-height: 80vh;
+    max-width: var(--max-w);
+    padding: 1rem 1.25rem 3.5rem;
+    padding-top: 4rem;
+  }
+  .hero h1 {
+    max-width: 56rem;
+    font-family: var(--text-heading);
+    font-size: 13vw;
+    text-transform: uppercase;
+    line-height: 0.88;
+    letter-spacing: -0.025em;
+    color: var(--white);
+  }
+  .hero p {
+    margin-top: 1.25rem;
+    max-width: 28rem;
+    font-size: 15px;
+    line-height: 1.625;
+    color: rgba(255,255,255,0.65);
+  }
+  .hero-actions { margin-top: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .order-now {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: var(--ember);
+    padding: 1rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    box-shadow: var(--ember-glow);
+    transition: all 0.2s;
+  }
+  .order-now:hover { filter: brightness(1.1); }
+  .order-now:active { transform: scale(0.98); }
+  .order-now svg { width: 1rem; height: 1rem; }
+  .hero-info {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 0.75rem;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: rgba(255,255,255,0.45);
+  }
+  .hero-info .item { display: flex; align-items: center; gap: 0.375rem; }
+
+  .browse { margin: 0 auto; max-width: var(--max-w); padding: 0 1.25rem 3.5rem; padding-top: 2.5rem; }
+  .browse-head { display: flex; align-items: end; justify-content: space-between; }
+  .browse-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--ember);
+  }
+  .browse-title {
+    margin-top: 0.25rem;
+    font-family: var(--text-heading);
+    font-size: 1.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: var(--white);
+  }
+  .chips {
+    margin-left: -1.25rem;
+    margin-top: 1.25rem;
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-left: 1.25rem;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+  .chip {
+    display: flex;
+    min-width: 112px;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: var(--surface);
+    padding: 1rem 0.75rem;
+    text-align: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--ember-25); }
+  .chip.active { border-color: var(--ember-25); background: var(--ember-12); }
+  .chip-icon {
+    display: grid;
+    place-items: center;
+    height: 2.75rem; width: 2.75rem;
+    border-radius: 9999px;
+    background: var(--ember-12);
+    color: var(--ember);
+    transition: all 0.2s;
+  }
+  .chip.active .chip-icon { background: var(--ember); color: var(--white); }
+  .chip-icon svg { width: 1.25rem; height: 1.25rem; }
+  .chip-name {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .menu-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .menu-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .product-card {
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.2s;
+  }
+  .product-card:hover { border-color: var(--ember-25); transform: translateY(-2px); }
+  .product-img {
+    height: 10rem;
+    width: 100%;
+    object-fit: cover;
+    background: rgba(255,255,255,0.05);
+  }
+  .product-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+  .product-name {
+    font-family: var(--text-heading);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: var(--white);
+  }
+  .product-desc {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.5);
+    flex: 1;
+  }
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+  .product-price {
+    font-family: var(--text-heading);
+    font-size: 1.125rem;
+    color: var(--ember);
+  }
+  .add-to-cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: var(--ember);
+    padding: 0.5rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--white);
+    box-shadow: var(--ember-glow);
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .add-to-cart:hover { filter: brightness(1.1); }
+  .add-to-cart:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .special {
+    margin: 0 auto;
+    margin-top: 3.5rem;
+    max-width: var(--max-w);
+    padding: 0 1.25rem;
+  }
+  .special-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 1px solid var(--border-ember25);
+    background: linear-gradient(to bottom right, rgba(249,115,22,0.2), var(--obsidian), var(--obsidian));
+    padding: 1.5rem;
+  }
+  .special-glow {
+    position: absolute;
+    right: -2.5rem; top: -4rem;
+    height: 12rem; width: 12rem;
+    border-radius: 9999px;
+    background: var(--ember-25);
+    filter: blur(64px);
+  }
+  .special-inner { position: relative; display: flex; flex-direction: column; gap: 1.5rem; }
+  .special-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    background: var(--lime-bg);
+    padding: 0.25rem 0.625rem;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #000;
+  }
+  .special-badge svg { width: 0.75rem; height: 0.75rem; }
+  .special-title {
+    font-family: var(--text-heading);
+    font-size: 1.875rem;
+    text-transform: uppercase;
+    line-height: 1.25;
+    letter-spacing: 0.025em;
+    color: var(--white);
+  }
+  .special-desc {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.625;
+    color: rgba(255,255,255,0.6);
+  }
+  .special-footer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .special-price-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .special-price-wrap .only {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.4);
+  }
+  .special-price-wrap .price {
+    font-family: var(--text-heading);
+    font-size: 2.25rem;
+    color: var(--ember);
+  }
+  .grab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: var(--white);
+    padding: 0.875rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #000;
+    transition: all 0.2s;
+  }
+  .grab-btn:hover { background: var(--lime-bg); }
+  .grab-btn svg { width: 1rem; height: 1rem; }
+
+  .install { margin: 0 auto; margin-top: 3.5rem; max-width: var(--max-w); padding: 0 1.25rem; }
+  .install-card {
+    border-radius: 1.5rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.5rem;
+  }
+  .install-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 0.25rem 0.625rem;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.6);
+  }
+  .install-badge svg { width: 0.75rem; height: 0.75rem; }
+  .install-title {
+    margin-top: 0.75rem;
+    font-family: var(--text-heading);
+    font-size: 1.875rem;
+    text-transform: uppercase;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: var(--white);
+  }
+  .install-desc {
+    margin-top: 0.5rem;
+    max-width: 28rem;
+    font-size: 0.875rem;
+    line-height: 1.625;
+    color: rgba(255,255,255,0.5);
+  }
+  .install-btn {
+    margin-top: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--white);
+    transition: all 0.2s;
+  }
+  .install-btn:hover { border-color: rgba(132,204,22,0.6); color: var(--lime); }
+  .install-btn svg { width: 1rem; height: 1rem; }
+  .install-platforms {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+  }
+  .platform {
+    border-radius: 1rem;
+    background: rgba(0,0,0,0.4);
+    padding: 1rem;
+  }
+  .platform .pname {
+    font-family: var(--text-heading);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: var(--white);
+  }
+  .platform p { margin-top: 0.25rem; line-height: 1.625; }
+
+  .visit { margin: 0 auto; margin-top: 3.5rem; max-width: var(--max-w); padding: 0 1.25rem; }
+  .visit-card {
+    border-radius: 1.5rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1.5rem;
+  }
+  .visit-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--ember);
+  }
+  .visit-title {
+    margin-top: 0.25rem;
+    font-family: var(--text-heading);
+    font-size: 1.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: var(--white);
+  }
+  .visit-list { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.875rem; font-size: 0.875rem; color: rgba(255,255,255,0.55); }
+  .visit-item { display: flex; align-items: flex-start; gap: 0.75rem; }
+  .visit-item svg { margin-top: 0.125rem; width: 1rem; height: 1rem; flex-shrink: 0; color: var(--ember); }
+  .visit-item b { color: var(--white); }
+
+  footer {
+    margin-top: 4rem;
+    border-top: 1px solid var(--border);
+    background: rgba(0,0,0,0.6);
+    padding-top: 3rem;
+    padding-bottom: 7rem;
+  }
+  .footer-wrap { margin: 0 auto; max-width: var(--max-w); padding: 0 1.25rem; }
+  .footer-grid { display: grid; gap: 2.5rem; }
+  .footer-brand { grid-column: span 2; }
+  .footer-brand-row { display: flex; align-items: center; gap: 0.75rem; }
+  .footer-brand img { height: 3rem; width: 3rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,0.15); }
+  .footer-brand-text .name {
+    font-family: var(--text-heading);
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: var(--white);
+  }
+  .footer-brand-text .sub {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--lime);
+  }
+  .footer-brand p { margin-top: 1rem; max-width: 24rem; font-size: 0.875rem; line-height: 1.625; color: rgba(255,255,255,0.45); }
+  .footer-col h4 {
+    font-family: var(--text-heading);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.8);
+  }
+  .footer-col ul { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.625rem; font-size: 0.875rem; color: rgba(255,255,255,0.45); }
+  .footer-col ul li a { transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--ember); }
+  .footer-reach ul { gap: 0.75rem; }
+  .reach-item { display: flex; align-items: flex-start; gap: 0.625rem; font-size: 0.875rem; color: rgba(255,255,255,0.45); }
+  .reach-item svg { margin-top: 0.125rem; width: 1rem; height: 1rem; flex-shrink: 0; color: var(--ember); }
+  .footer-social { margin-top: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .social-link {
+    display: grid;
+    place-items: center;
+    height: 2.25rem; width: 2.25rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.6);
+    transition: all 0.2s;
+  }
+  .social-link:hover { border-color: rgba(132,204,22,0.6); color: var(--lime); }
+  .social-link svg { width: 1rem; height: 1rem; }
+  .footer-bar {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+  }
+  .footer-bar .row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .footer-bar a { color: var(--white); transition: color 0.2s; }
+  .footer-bar a:hover { color: rgba(255,255,255,0.6); }
+
+  .bottom-nav {
+    position: fixed;
+    inset-x: 0;
+    bottom: 0;
+    z-index: 40;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    padding: 0 0.5rem;
+    display: none;
+  }
+  .bottom-nav ul {
+    margin: 0 auto;
+    max-width: 28rem;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+  }
+  .bottom-nav li { flex: 1; }
+  .bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding-top: 0.625rem;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    transition: color 0.2s;
+    color: rgba(255,255,255,0.45);
+  }
+  .bottom-nav a.active { color: var(--ember); }
+  .bottom-nav svg { width: 1.25rem; height: 1.25rem; }
+
+  @media (min-width: 768px) {
+    .nav-desktop { display: flex; }
+    .header-wrap { height: 5rem; padding: 0 1.5rem; }
+    .brand img { height: 2.75rem; width: 2.75rem; }
+    .brand-text .name { font-size: 1.25rem; }
+    .brand-text .sub { font-size: 10px; }
+    .nav-link { height: 2.75rem; padding: 0 1rem; font-size: 0.875rem; }
+    .cart-link { height: 2.75rem; width: 2.75rem; }
+    .cart-link svg { width: 1.25rem; height: 1.25rem; }
+    .order-btn { display: inline-flex; height: 2.75rem; padding: 0 1.25rem; font-size: 0.875rem; }
+    .hero-content { min-height: 78vh; justify-content: center; padding: 4rem 1.5rem 6rem; }
+    .hero-actions { flex-direction: row; }
+    .chips { margin-left: 0; margin-top: 1.25rem; overflow-x: visible; padding-left: 0; padding-bottom: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; }
+    .chip { min-width: 0; }
+    .special-card { padding: 2.5rem; }
+    .special-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+    .install-card { padding: 2.25rem; }
+    .bottom-nav { display: none; }
+    .text-\[13vw\] { font-size: 6.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .text-\[13vw\] { font-size: 8rem; }
+    .hero h1 { font-size: 8rem; }
+    .browse-title { font-size: 2.25rem; }
+    .special-title { font-size: 2.25rem; }
+    .install-title { font-size: 2.25rem; }
+    .visit-title { font-size: 2.25rem; }
+  }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+
+  #toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(10,10,10,0.9);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    font-size: 0.875rem;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 50;
+    pointer-events: none;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<script id="supabase-config">
+  window.SUPABASE_URL = 'https://rnxfoozhfifjcxlouzla.supabase.co';
+  window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJueGZvb3poZmlpamN4bG91emxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyOTQ4MzIsImV4cCI6MjExMzg3MDgzMn0.mMfdHaGJLisXrO-XqbR4bYECBG6ZqqDiffGWJ-Xkhb0';
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<header>
+  <div class="header-wrap">
+    <a class="brand active" href="/" aria-current="page">
+      <img src="https://media.base44.com/images/public/user_6adae49543b828fa71b97f22/5bb9784e4_1000785418.jpg" alt="Lord's J Shawarma logo" id="nav-logo">
+      <div class="brand-text">
+        <span class="name">Lord’s J</span>
+        <span class="sub">Shawarma &amp; Lounge</span>
+      </div>
+    </a>
+    <nav class="nav-desktop">
+      <a class="nav-link active" href="/" aria-current="page">Home</a>
+      <a class="nav-link" href="#menu">Menu</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="nav-link" href="#install">Get the app</a>
+      <a class="nav-link" href="#cart" id="nav-cart-link">Cart <span id="nav-cart-count" style="background:var(--ember);color:#fff;border-radius:9999px;padding:0 4px;font-size:10px;font-weight:700;margin-left:4px;">0</span></a>
+    </nav>
+    <div class="header-right">
+      <a class="cart-link" href="#cart" aria-label="Open cart" id="cart-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+      <a class="order-btn" href="#menu">Order now</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-bg">
+      <span class="hero-img-wrap" data-base44-image data-base44-image-src="https://media.base44.com/images/public/6af5008c9dd6106b74ff9d3b/c706ede34_generated_671c2e5c.png">
+        <span style="background-image:url('https://media.base44.com/images/public/6af5008c9dd6106b74ff9d3b/c706ede34_generated_671c2e5c.png');background-size:cover;background-position:center;"></span>
+      </span>
+      <div class="hero-grad"></div>
+      <div class="hero-glow"></div>
+    </div>
+    <div class="hero-content">
+      <h1>Your Shawarma<br/><span class="text-ember">Cravings,</span> Sorted!</h1>
+      <p>Char-grilled chicken and beef, wrapped to order with fresh salad and our house sauces. Pickup in minutes or delivered to your door.</p>
+      <div class="hero-actions">
+        <a class="order-now" href="#menu">Order now<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+      </div>
+      <div class="hero-info">
+        <span class="item"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-ember"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg> Delivery in Accra</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="browse" id="menu">
+    <div class="browse-head">
+      <div>
+        <p class="browse-label">Browse</p>
+        <h2 class="browse-title">What are you craving?</h2>
+      </div>
+    </div>
+    <div class="chips" id="category-chips"></div>
+    <div class="menu-grid" id="menu-grid"></div>
+    <div id="menu-loading" style="text-align:center;padding:2rem;color:rgba(255,255,255,0.5);">Loading menu...</div>
+    <div id="menu-empty" style="text-align:center;padding:2rem;color:rgba(255,255,255,0.5);display:none;">No items available.</div>
+  </section>
+
+  <section class="special">
+    <div class="special-card">
+      <div class="special-glow"></div>
+      <div class="special-inner">
+        <div>
+          <span class="special-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg> Combo</span>
+          <h2 class="special-title">Lord’s J Special Platter</h2>
+          <p class="special-desc">Two special wraps, spicy fries and a chilled drink — the full Lord’s J experience in one order.</p>
+        </div>
+        <div class="special-footer">
+          <div class="special-price-wrap">
+            <p class="only">Only</p>
+            <p class="price">GH₵ 110</p>
+          </div>
+          <a class="grab-btn" href="#menu">Grab it<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <div class="install-card">
+      <div>
+        <span class="install-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg> Installable app</span>
+        <h2 class="install-title">Add Lord’s J to your home screen</h2>
+        <p class="install-desc">Order in two taps, straight from your phone — no app store, no downloads, no account needed. Your cart stays saved between visits.</p>
+        <a class="install-btn" href="#install">See how to install<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+      </div>
+      <div class="install-platforms">
+        <div class="platform">
+          <p class="pname">Android</p>
+          <p>Tap the install banner or browser menu → Add to Home screen.</p>
+        </div>
+        <div class="platform">
+          <p class="pname">iPhone</p>
+          <p>Safari → Share → Add to Home Screen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="contact">
+    <div class="visit-card">
+      <p class="visit-label">Visit us</p>
+      <h2 class="visit-title">Find Lord’s J</h2>
+      <div class="visit-list">
+        <div class="visit-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <div><b>Alafia, Darkuman &amp; Dansoman Asoredanho</b></div>
+        </div>
+        <div class="visit-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <div><b>Mon – Sun · 10:00 AM - 2:00 AM</b></div>
+        </div>
+        <div class="visit-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+          <div><b>+233 55 807 0062 / +233 55 039 6903</b> · WhatsApp orders welcome</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img src="https://media.base44.com/images/public/user_6adae49543b828fa71b97f22/5bb9784e4_1000785418.jpg" alt="Lord's J Shawarma logo">
+          <div class="footer-brand-text">
+            <p class="name">Lord’s J Shawarma</p>
+            <p class="sub">Shawarma &amp; Lounge</p>
+          </div>
+        </div>
+        <p>Freshly grilled shawarma, thick smoothies and late-night cravings sorted. Order online for pickup or delivery anywhere in Accra.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#menu">Full menu</a></li>
+          <li><a href="#cart">Your cart</a></li>
+          <li><a href="#track">Track your order</a></li>
+          <li><a href="#contact">Contact &amp; location</a></li>
+          <li><a href="#install">Install the app</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-reach">
+        <h4>Reach us</h4>
+        <ul>
+          <li class="reach-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Alafia, Darkuman &amp; Dansoman Asoredanho</span>
+          </li>
+          <li class="reach-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <a href="tel:+233558070062/+233550396903" class="hover:text-white">+233 55 807 0062 / +233 55 039 6903</a>
+          </li>
+          <li class="reach-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span>Mon – Sun · 10:00 AM - 2:00 AM</span>
+          </li>
+        </ul>
+        <div class="footer-social">
+          <a href="https://wa.me/233558070062?text=Hi%20Lord's%20J,%20I'd%20like%20to%20order." target="_blank" rel="noreferrer" class="social-link" aria-label="Chat on WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" class="social-link" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <div class="row">
+        <p>© 2026 Lord’s J Shawarma. All rights reserved.</p>
+        <a href="#admin/login">Staff login</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <ul>
+    <li><a class="active" href="/"><span class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>Home</a></li>
+    <li><a href="#menu"><span class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 8h10"></path><path d="M7 12h10"></path><path d="M7 16h10"></path></svg></span>Menu</a></li>
+    <li><a href="#cart"><span class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span>Cart</a></li>
+    <li><a href="#contact"><span class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>Contact</a></li>
+  </ul>
+</nav>
+
+<div id="toast">Item added to cart</div>
+
+<script>
+(() => {
+  const SUPABASE_URL = window.SUPABASE_URL || 'https://rnxfoozhfifjcxlouzla.supabase.co';
+  const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJueGZvb3poZmlpamN4bG91emxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyOTQ4MzIsImV4cCI6MjExMzg3MDgzMn0.mMfdHaGJLisXrO-XqbR4bYECBG6ZqqDiffGWJ-Xkhb0';
+  const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  let cart = JSON.parse(localStorage.getItem('lordsj_cart') || '[]');
+  let allProducts = [];
+  let allCategories = [];
+  let activeCategoryId = null;
+
+  const menuGrid = document.getElementById('menu-grid');
+  const categoryChips = document.getElementById('category-chips');
+  const menuLoading = document.getElementById('menu-loading');
+  const menuEmpty = document.getElementById('menu-empty');
+  const cartCountEls = [document.getElementById('cart-count'), document.getElementById('nav-cart-count')];
+  const toast = document.getElementById('toast');
+
+  function saveCart() {
+    localStorage.setItem('lordsj_cart', JSON.stringify(cart));
+    updateCartBadge();
+  }
+  function updateCartBadge() {
+    const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCountEls.forEach(el => { if (el) el.textContent = totalQty; });
+  }
+  function showToast(msg = 'Item added to cart') {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  async function loadData() {
+    try {
+      menuLoading.style.display = 'block';
+      menuEmpty.style.display = 'none';
+      menuGrid.innerHTML = '';
+
+      const { data: categories, error: catErr } = await supabase
+        .from('categories')
+        .select('*')
+        .order('sort_order', { ascending: true });
+
+      const { data: products, error: prodErr } = await supabase
+        .from('products')
+        .select('*, categories(name)')
+        .order('sort_order', { ascending: true });
+
+      if (catErr) throw catErr;
+      if (prodErr) throw prodErr;
+
+      allCategories = categories || [];
+      allProducts = products || [];
+
+      renderCategories();
+      renderProducts();
+    } catch (err) {
+      console.error('Supabase error:', err);
+      menuLoading.style.display = 'none';
+      menuEmpty.style.display = 'block';
+      menuEmpty.textContent = 'Failed to load menu. Please check your Supabase connection.';
+    } finally {
+      menuLoading.style.display = 'none';
+    }
+  }
+
+  function renderCategories() {
+    categoryChips.innerHTML = '';
+    const allChip = document.createElement('a');
+    allChip.href = '#';
+    allChip.className = `chip ${!activeCategoryId ? 'active' : ''}`;
+    allChip.innerHTML = `
+      <span class="chip-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9 12l2 2 4-4"></path></svg>
+      </span>
+      <span class="chip-name">All</span>
+    `;
+    allChip.onclick = (e) => {
+      e.preventDefault();
+      activeCategoryId = null;
+      renderCategories();
+      renderProducts();
+    };
+    categoryChips.appendChild(allChip);
+
+    allCategories.forEach(cat => {
+      const chip = document.createElement('a');
+      chip.href = '#';
+      chip.className = `chip ${activeCategoryId === cat.id ? 'active' : ''}`;
+      chip.innerHTML = `
+        <span class="chip-icon">${catIcon(cat.name)}</span>
+        <span class="chip-name">${escapeHtml(cat.name)}</span>
+      `;
+      chip.onclick = (e) => {
+        e.preventDefault();
+        activeCategoryId = cat.id;
+        renderCategories();
+        renderProducts();
+      };
+      categoryChips.appendChild(chip);
+    });
+  }
+
+  function catIcon(name) {
+    const n = name.toLowerCase();
+    if (n.includes('shawarma')) return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>`;
+    if (n.includes('smoothie') || n.includes('drink')) return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"></path><path d="M5 8h14"></path><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"></path><path d="m12 8 1-6h2"></path></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9 12l2 2 4-4"></path></svg>`;
+  }
+
+  function renderProducts() {
+    menuGrid.innerHTML = '';
+    const filtered = activeCategoryId
+      ? allProducts.filter(p => p.category_id === activeCategoryId)
+      : allProducts;
+
+    if (filtered.length === 0) {
+      menuEmpty.style.display = 'block';
+      return;
+    }
+    menuEmpty.style.display = 'none';
+
+    filtered.forEach(product => {
+      const card = document.createElement('article');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <img class="product-img" src="${escapeHtml(product.image_url || '')}" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.minHeight='8rem';">
+        <div class="product-body">
+          <h3 class="product-name">${escapeHtml(product.name)}</h3>
+          <p class="product-desc">${escapeHtml(product.description || '')}</p>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">GH₵ ${Number(product.price).toLocaleString()}</span>
+          <button class="add-to-cart" data-id="${product.id}" data-name="${escapeHtml(product.name)}" data-price="${product.price}">Add</button>
+        </div>
+      `;
+      card.querySelector('.add-to-cart').onclick = () => addToCart(product);
+      menuGrid.appendChild(card);
+    });
+  }
+
+  function addToCart(product) {
+    const existing = cart.find(item => item.id === product.id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ id: product.id, name: product.name, price: Number(product.price), quantity: 1 });
+    }
+    saveCart();
+    showToast(`${product.name} added to cart`);
+  }
+
+  updateCartBadge();
+  if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+    loadData();
+  } else {
+    menuLoading.style.display = 'none';
+    menuEmpty.style.display = 'block';
+    menuEmpty.textContent = 'Supabase not configured.';
+  }
+
+  window.lordsj = {
+    supabase,
+    getCart: () => cart,
+    addToCart,
+    async createOrder(orderDetails) {
+      const { data, error } = await supabase
+        .from('orders')
+        .insert([{
+          customer_name: orderDetails.name,
+          customer_phone: orderDetails.phone,
+          customer_email: orderDetails.email || null,
+          delivery_address: orderDetails.address || null,
+          total: orderDetails.total,
+          status: 'pending',
+          payment_status: 'unpaid'
+        }])
+        .select()
+        .single();
+      if (error) throw error;
+
+      const items = cart.map(item => ({
+        order_id: data.id,
+        product_id: item.id,
+        quantity: item.quantity,
+        unit_price: item.price
+      }));
+      const { error: itemsErr } = await supabase.from('order_items').insert(items);
+      if (itemsErr) throw itemsErr;
+
+      cart = [];
+      saveCart();
+      return data;
+    }
+  };
+
+  function escapeHtml(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+})();
+</script>
+
+</body>
+</html>
