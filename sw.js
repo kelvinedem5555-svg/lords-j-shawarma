@@ -1,5 +1,5 @@
-﻿const CACHE_NAME = 'ljs-shawarma-v12';
-const PRECACHE = ['./', './index.html', './manifest.webmanifest'];
+﻿const CACHE_NAME = 'ljs-shawarma-v13';
+const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
