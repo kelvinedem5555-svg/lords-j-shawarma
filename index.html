@@ -618,6 +618,14 @@ function ensureSb() {
   }
   return sb;
 }
+
+function isMissingTableError(err) {
+  if (!err) return false;
+  const code = String(err.code || '');
+  const status = Number(err.status || err.statusCode || 0);
+  const m = errMsg(err);
+  return status === 404 || code === '42P01' || code === 'PGRST205' || /relation .* does not exist|could not find the .* table|schema cache|not found/i.test(m);
+}
 function isNetworkError(err) {
   if (dbOffline) return true;
   if (!err) return false;
@@ -789,8 +797,9 @@ async function loadOutlets(force) {
     cache.outletsSource = 'database';
     return outlets;
   } catch (err) {
-    if (isNetworkError(err)) return useFallback();
-    throw err;
+    if (isNetworkError(err) || isMissingTableError(err)) return useFallback();
+    console.warn('Outlets load failed, using fallback', err);
+    return useFallback();
   }
 }
 
