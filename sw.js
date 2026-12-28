@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'ljs-shawarma-v11';
+﻿const CACHE_NAME = 'ljs-shawarma-v12';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -8,11 +8,29 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+
+    // Tabs that were open under the previous service worker may still be showing
+    // an older (even broken) cached page. Reload them once the new worker takes over.
+    let oldClients = [];
+    try { oldClients = await self.clients.matchAll({ type: 'window' }); } catch (e) {}
+
+    await self.clients.claim();
+
+    await Promise.all(oldClients.map((client) => {
+      try {
+        if (typeof client.navigate !== 'function') return Promise.resolve();
+        const u = new URL(client.url);
+        if (u.origin !== self.location.origin) return Promise.resolve();
+        u.searchParams.set('sw', CACHE_NAME.replace(/\D+/g, '') || '1');
+        return client.navigate(u.href).catch(() => {});
+      } catch (e) {
+        return Promise.resolve();
+      }
+    }));
+  })());
 });
 
 function isHtmlRequest(request) {
