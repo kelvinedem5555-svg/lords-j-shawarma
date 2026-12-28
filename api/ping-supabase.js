@@ -16,15 +16,12 @@ export default async function handler(req, res) {
       ok,
       status: r.status,
       pingedAt: new Date().toISOString(),
-      supabase: SUPABASE_URL,
-      body: body.slice(0, 200),
     });
   } catch (err) {
     res.status(500).json({
       ok: false,
       error: String(err && err.message || err),
       pingedAt: new Date().toISOString(),
-      supabase: SUPABASE_URL,
     });
   }
 }
