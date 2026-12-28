@@ -1002,7 +1002,7 @@ async function insertOrder(payload, items) {
     }
     return { order, orderId, savedItems };
   } catch (err) {
-    if (isNetworkError(err)) return localInsertOrder(payload, items);
+    if (isNetworkError(err) || (err && (String(err.code||'') === '42501' || /row-level security|violates row level security|permission denied|new row violates/i.test(errMsg(err))))) { console.warn('DB insert failed, using local order book', err); return localInsertOrder(payload, items); }
     throw err;
   }
 }

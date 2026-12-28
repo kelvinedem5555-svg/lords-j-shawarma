@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'ljs-shawarma-v3';
+﻿const CACHE_NAME = 'ljs-shawarma-v4';
 const PRECACHE = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
@@ -30,5 +30,6 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 
 
