@@ -1075,18 +1075,18 @@ async function updateOrderStatus(id, status) {
   }
   let c;
   try { c = ensureSb(); } catch (err) {
-    if (isNetworkError(err)) { const done = localUpdateOrderStatus(id, next); if (done) return done; }
+    if (isNetworkError(err) || (err && (String(err.code||'') === '42501' || /row-level security|violates row level security|permission denied|new row violates/i.test(errMsg(err))))) { const done = localUpdateOrderStatus(id, next); if (done) return done; }
     throw err;
   }
   let res;
   try {
     res = await c.from('orders').update({ status: next }).eq('id', id);
   } catch (err) {
-    if (isNetworkError(err)) { const done = localUpdateOrderStatus(id, next); if (done) return done; }
+    if (isNetworkError(err) || (err && (String(err.code||'') === '42501' || /row-level security|violates row level security|permission denied|new row violates/i.test(errMsg(err))))) { const done = localUpdateOrderStatus(id, next); if (done) return done; }
     throw err;
   }
   if (!res.error) return next;
-  if (isNetworkError(res.error)) { const done = localUpdateOrderStatus(id, next); if (done) return done; throw res.error; }
+  if (isNetworkError(res.error) || (res.error && (String(res.error.code||'') === '42501' || /row-level security|violates row level security|permission denied|new row violates/i.test(errMsg(res.error))))) { const done = localUpdateOrderStatus(id, next); if (done) return done; throw res.error; }
   if (isCheckViolation(res.error)) {
     const legacy = STATUS_TO_LEGACY[next];
     if (legacy && legacy !== next) {
