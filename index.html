@@ -2325,7 +2325,7 @@ function renderInstall() {
   installState.installed = false;
   paintInstall();
 }
-async async function handleInstallClick() {
+async function handleInstallClick() {
   const evt = installState.promptEvt;
   if (evt) {
     try { await evt.prompt(); } catch (e) {}
