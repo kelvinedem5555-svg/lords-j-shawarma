@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.lordsj.shawarma",
+        "sha256_cert_fingerprints": ["68:81:6E:37:58:C8:DF:01:B3:AF:4C:AB:A1:DF:3C:0A:1B:D0:75:E5:45:C1:D4:E4:28:9F:09:2D:20:77:E9:99"]
+      }
+    }]
