@@ -2439,6 +2439,16 @@ renderRoute();
 })();
 </script>
 <script>
+(function () {
+  function pingSupabase() {
+    try { fetch('/api/ping-supabase', { cache: 'no-store' }).catch(function () {}); } catch (e) {}
+  }
+  if (document.readyState === 'complete') pingSupabase();
+  else window.addEventListener('load', pingSupabase);
+  setInterval(pingSupabase, 10 * 60 * 1000);
+})();
+</script>
+<script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("./sw.js").catch(function () {});
