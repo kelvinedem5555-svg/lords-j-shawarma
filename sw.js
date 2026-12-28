@@ -1,5 +1,5 @@
-﻿const CACHE_NAME = 'ljs-shawarma-v8';
-const PRECACHE = ['./', './index.html'];
+﻿const CACHE_NAME = 'ljs-shawarma-v9';
+const PRECACHE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
