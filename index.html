@@ -2304,11 +2304,24 @@ function paintInstall() {
     el.innerHTML = `<div class="rounded-2xl border border-lime/30 bg-lime/10 p-4 text-sm text-lime">Lord’s J is installed. Open it any time from your home screen.</div>`;
     return;
   }
-  let html = `<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-    <a href="./downloads/lords-j-shawarma.apk" id="apk-download-btn" download="Lords-J-Shawarma.apk" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ember px-6 py-4 text-sm font-bold uppercase tracking-[0.08em] text-white ember-glow transition hover:brightness-110 active:scale-[0.98] sm:w-auto">${ic('Download', 'h-4 w-4')}Download APK for Android</a>
-    <a href="#/install" id="ios-install-link" class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-surface px-6 py-4 text-sm font-bold uppercase tracking-[0.08em] text-white transition hover:border-white/35 sm:w-auto">${ic('Share', 'h-4 w-4')}Add to Home Screen (iPhone)</a>
-  </div>
-  <button type="button" id="install-btn" class="mt-3 text-[13px] font-semibold text-white/55 underline decoration-white/20 underline-offset-4 transition hover:text-white">Or install directly from your browser</button>`;
+  const canPrompt = !!installState.promptEvt;
+  const btnPrimary = 'inline-flex w-full items-center justify-center gap-2 rounded-full bg-ember px-6 py-4 text-sm font-bold uppercase tracking-[0.08em] text-white ember-glow transition hover:brightness-110 active:scale-[0.98] sm:w-auto';
+  const btnSecondary = 'inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-surface px-6 py-4 text-sm font-bold uppercase tracking-[0.08em] text-white transition hover:border-white/35 sm:w-auto';
+  let html = `<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">`;
+  if (canPrompt) {
+    html += `<button type="button" id="install-btn" class="${btnPrimary}">${ic('Download', 'h-4 w-4')}Install app on this phone</button>`;
+    html += `<a href="./downloads/lords-j-shawarma.apk" id="apk-download-btn" download="Lords-J-Shawarma.apk" class="${btnSecondary}">${ic('Download', 'h-4 w-4')}Download APK instead</a>`;
+  } else {
+    html += `<a href="./downloads/lords-j-shawarma.apk" id="apk-download-btn" download="Lords-J-Shawarma.apk" class="${btnPrimary}">${ic('Download', 'h-4 w-4')}Download APK for Android</a>`;
+  }
+  html += `<a href="#/install" id="ios-install-link" class="${btnSecondary}">${ic('Share', 'h-4 w-4')}Add to Home Screen (iPhone)</a>`;
+  html += `</div>`;
+  if (!canPrompt && !installState.isIos) {
+    html += `<button type="button" id="install-btn" class="mt-3 text-[13px] font-semibold text-white/55 underline decoration-white/20 underline-offset-4 transition hover:text-white">Or install directly from your browser</button>`;
+  }
+  if (!installState.isIos) {
+    html += `<p class="mt-3 text-[13px] leading-relaxed text-white/45">After downloading, tap the file in your Downloads or notifications and choose <span class="text-white/75">Install</span>. If the download does not start, open this page in Chrome.</p>`;
+  }
   if (installState.isIos && !installState.promptEvt) {
     html += `<p class="mt-3 text-[13px] leading-relaxed text-white/45">On iPhone, open this site in Safari, tap the Share button, then “Add to Home Screen”.</p>`;
   }
