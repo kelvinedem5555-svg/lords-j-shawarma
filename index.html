@@ -45,6 +45,287 @@
 #app-splash{will-change:opacity}
 html{scroll-behavior:auto}
 
+
+/* ============================================================
+   Admin dashboard v6 — Overview / Orders / Products / Outlets / Settings
+   Self-contained adm- component layer (does not depend on emitted Tailwind)
+   ============================================================ */
+#route-admin{background:#0a0a0a;color:#fff;min-height:100vh}
+.adm-wrap{min-height:100vh;background:#0a0a0a}
+.adm-top{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.adm-top-inner{max-width:1240px;margin:0 auto;padding:18px 20px 0}
+@media(min-width:768px){.adm-top-inner{padding:22px 32px 0}}
+.adm-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.adm-kicker{font-size:10px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:#ccff00;line-height:1}
+.adm-title{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;font-size:30px;line-height:1.02;letter-spacing:.01em;text-transform:uppercase;color:#fff;margin-top:7px}
+@media(min-width:768px){.adm-title{font-size:38px}}
+.adm-subline{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
+.adm-subline .adm-outlet-name{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:rgba(255,255,255,.55)}
+.adm-role-pill{display:inline-flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.1);padding:3px 10px;font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.adm-head-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.adm-head-email{font-size:13.5px;color:rgba(255,255,255,.42);display:none;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:900px){.adm-head-email{display:block}}
+.adm-signout{display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent;padding:10px 18px;font-size:13px;font-weight:700;color:rgba(255,255,255,.72);cursor:pointer;transition:.18s;font-family:inherit}
+.adm-signout:hover{border-color:rgba(255,255,255,.32);color:#fff}
+.adm-signout:disabled{opacity:.6;cursor:default}
+.adm-tabs{max-width:1240px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:16px 20px 14px;scrollbar-width:none}
+.adm-tabs::-webkit-scrollbar{display:none}
+@media(min-width:768px){.adm-tabs{padding:18px 32px 16px;gap:10px}}
+.adm-tab{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;border:0;cursor:pointer;border-radius:999px;padding:11px 18px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.42);background:transparent;transition:.18s;font-family:inherit}
+.adm-tab svg{width:18px;height:18px;flex:none}
+.adm-tab:hover{color:#fff;background:rgba(255,255,255,.05)}
+.adm-tab.is-active{background:#ff5722;color:#fff;box-shadow:0 12px 30px -12px rgba(255,87,34,.75)}
+@media(min-width:768px){.adm-tab{padding:13px 24px;font-size:14px}}
+.adm-main{max-width:1240px;margin:0 auto;padding:26px 20px 90px}
+@media(min-width:768px){.adm-main{padding:38px 32px 80px}}
+
+/* page heading row */
+.adm-page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.adm-eyebrow{font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#ff5722}
+.adm-h1{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;font-size:42px;line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:#fff;margin-top:9px}
+@media(min-width:768px){.adm-h1{font-size:58px}}
+.adm-h1 .adm-h1-ic{width:.82em;height:.82em;vertical-align:-.06em;margin-right:6px;color:#ff5722}
+.adm-page-sub{margin-top:10px;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.45);max-width:620px}
+.adm-head-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* buttons */
+.adm-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 24px;font-size:13.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:1px solid transparent;transition:.18s;font-family:inherit;white-space:nowrap}
+.adm-btn svg{width:17px;height:17px}
+.adm-btn-primary{background:#ff5722;color:#fff;box-shadow:0 14px 34px -14px rgba(255,87,34,.85)}
+.adm-btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.adm-btn-primary:active{transform:scale(.98)}
+.adm-btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:none}
+.adm-btn-ghost{background:transparent;border-color:rgba(255,255,255,.16);color:rgba(255,255,255,.82)}
+.adm-btn-ghost:hover{border-color:rgba(255,255,255,.38);color:#fff}
+.adm-btn-dark{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.78)}
+.adm-btn-dark:hover{background:rgba(255,255,255,.09);color:#fff}
+.adm-btn-danger-ghost{background:transparent;border-color:rgba(248,113,113,.28);color:#fca5a5}
+.adm-btn-danger-ghost:hover{background:rgba(239,68,68,.12);border-color:rgba(248,113,113,.55);color:#fecaca}
+.adm-btn-sm{padding:9px 16px;font-size:11.5px}
+.adm-btn-block{width:100%}
+.adm-btn .adm-spin{animation:adm-spin .8s linear infinite}
+@keyframes adm-spin{to{transform:rotate(360deg)}}
+
+/* generic card + grid */
+.adm-card{background:#141414;border:1px solid rgba(255,255,255,.07);border-radius:22px}
+.adm-grid-products{display:grid;grid-template-columns:1fr;gap:20px;margin-top:30px}
+@media(min-width:720px){.adm-grid-products{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1180px){.adm-grid-products{grid-template-columns:repeat(3,1fr)}}
+.adm-grid-outlets{display:grid;grid-template-columns:1fr;gap:22px;margin-top:30px}
+@media(min-width:980px){.adm-grid-outlets{grid-template-columns:repeat(2,1fr)}}
+
+/* product card */
+.adm-prod{display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,transform .2s}
+.adm-prod:hover{border-color:rgba(255,255,255,.14)}
+.adm-prod-top{display:flex;gap:18px;padding:22px 22px 20px;align-items:flex-start}
+.adm-prod-img{width:108px;height:108px;border-radius:18px;object-fit:cover;flex:none;background:#0c0c0c;border:1px solid rgba(255,255,255,.06)}
+.adm-prod-info{min-width:0;flex:1;padding-top:2px}
+.adm-prod-name{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-size:27px;line-height:1;text-transform:uppercase;letter-spacing:.01em;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-prod-cat{margin-top:7px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.38);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-prod-price{margin-top:12px;font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-size:27px;line-height:1;color:#ff5722}
+.adm-prod-featured{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ccff00}
+.adm-prod-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.07);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm-pill-ok{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:rgba(52,211,153,.13);border:1px solid rgba(52,211,153,.22);color:#34d399;padding:7px 15px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;font-family:inherit;transition:.18s}
+.adm-pill-ok:hover{background:rgba(52,211,153,.22)}
+.adm-pill-off{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45);padding:7px 15px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+.adm-pill-off:hover{background:rgba(255,255,255,.1)}
+.adm-pill-lime{display:inline-flex;align-items:center;border-radius:999px;background:#ccff00;color:#0a0a0a;padding:7px 15px;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.adm-pill-lime.is-plain{background:rgba(204,255,0,.12);color:#ccff00;border:1px solid rgba(204,255,0,.28)}
+.adm-icon-actions{display:flex;align-items:center;gap:6px}
+.adm-icon-btn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;border:0;background:transparent;color:rgba(255,255,255,.42);cursor:pointer;transition:.16s;font-family:inherit}
+.adm-icon-btn svg{width:19px;height:19px}
+.adm-icon-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.adm-icon-btn.is-danger:hover{background:rgba(239,68,68,.14);color:#f87171}
+.adm-icon-btn.is-busy{opacity:.5;pointer-events:none}
+
+/* outlet card */
+.adm-outlet{padding:26px 26px 24px;display:flex;flex-direction:column}
+.adm-outlet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.adm-outlet-name{display:flex;align-items:center;gap:11px;font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-size:27px;line-height:1;text-transform:uppercase;color:#fff;letter-spacing:.01em}
+.adm-outlet-name svg{width:25px;height:25px;color:#ff5722;flex:none}
+.adm-outlet-head-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.adm-outlet-meta{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+.adm-meta-line{display:flex;align-items:flex-start;gap:9px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.4}
+.adm-meta-line svg{width:16px;height:16px;flex:none;margin-top:2px;color:rgba(255,255,255,.32)}
+.adm-meta-line.is-strong{color:rgba(255,255,255,.78)}
+.adm-outlet-hours{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:14px}
+.adm-outlet-hours .adm-meta-line{margin-top:0}
+.adm-divider{height:1px;background:rgba(255,255,255,.08);border:0;margin:20px 0}
+.adm-login-label{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+.adm-login-label svg{width:15px;height:15px}
+.adm-login-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;flex-wrap:wrap}
+.adm-username-chip{display:inline-flex;align-items:center;gap:9px;border-radius:999px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.09);padding:8px 8px 8px 16px;font-size:14.5px;font-weight:600;color:#fff}
+.adm-username-chip button{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;border:0;background:transparent;color:rgba(255,255,255,.4);cursor:pointer}
+.adm-username-chip button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.adm-username-chip button svg{width:14px;height:14px}
+.adm-login-meta{margin-top:11px;font-size:12.5px;color:rgba(255,255,255,.36)}
+.adm-outlet-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.adm-mini-action{display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid rgba(255,255,255,.13);background:transparent;padding:10px 17px;font-size:13px;font-weight:600;color:rgba(255,255,255,.78);cursor:pointer;transition:.16s;font-family:inherit}
+.adm-mini-action svg{width:15px;height:15px}
+.adm-mini-action:hover{border-color:rgba(255,255,255,.32);color:#fff;background:rgba(255,255,255,.04)}
+.adm-mini-action.is-danger:hover{border-color:rgba(248,113,113,.5);color:#fca5a5;background:rgba(239,68,68,.08)}
+
+/* owners / access */
+.adm-access{margin-top:26px;padding:30px 28px}
+@media(min-width:768px){.adm-access{padding:38px 40px}}
+.adm-owner-list{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.adm-owner-row{display:flex;align-items:center;gap:16px;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.05);padding:16px 20px}
+.adm-owner-avatar{display:grid;place-items:center;width:46px;height:46px;border-radius:999px;background:rgba(255,87,34,.14);color:#ff5722;flex:none}
+.adm-owner-avatar svg{width:22px;height:22px}
+.adm-owner-who{min-width:0;flex:1}
+.adm-owner-name{font-size:16.5px;font-weight:700;color:#fff}
+.adm-owner-email{font-size:13.5px;color:rgba(255,255,255,.42);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-owner-remove{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:0;background:transparent;color:rgba(255,255,255,.3);cursor:pointer}
+.adm-owner-remove:hover{color:#f87171;background:rgba(239,68,68,.12)}
+.adm-owner-add{display:flex;gap:12px;margin-top:16px;flex-direction:column}
+@media(min-width:640px){.adm-owner-add{flex-direction:row;align-items:center}}
+.adm-owner-add .adm-input{flex:1}
+.adm-access-note{margin-top:14px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.38)}
+
+/* forms */
+.adm-field{display:block;margin-bottom:16px}
+.adm-label{display:flex;align-items:center;gap:7px;margin-bottom:8px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.adm-label svg{width:13.5px;height:13.5px;color:rgba(255,255,255,.35)}
+.adm-input,.adm-select,.adm-textarea{width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.11);background:rgba(0,0,0,.42);padding:13px 15px;font-size:14.5px;color:#fff;font-family:inherit;transition:border-color .16s,box-shadow .16s}
+.adm-input::placeholder,.adm-textarea::placeholder{color:rgba(255,255,255,.25)}
+.adm-input:focus,.adm-select:focus,.adm-textarea:focus{outline:none;border-color:#ff5722;box-shadow:0 0 0 3px rgba(255,87,34,.14)}
+.adm-textarea{min-height:92px;resize:vertical;line-height:1.5}
+.adm-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff80' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:42px}
+.adm-select option{background:#161616;color:#fff}
+.adm-form-grid{display:grid;grid-template-columns:1fr;gap:0 14px}
+@media(min-width:560px){.adm-form-grid.two{grid-template-columns:1fr 1fr}}
+.adm-check-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid rgba(255,255,255,.07)}
+.adm-check-row:first-of-type{border-top:0}
+.adm-check-text{font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
+.adm-check-hint{font-size:12px;color:rgba(255,255,255,.38);margin-top:2px}
+.adm-switch{position:relative;width:48px;height:28px;flex:none;border-radius:999px;border:0;background:rgba(255,255,255,.16);cursor:pointer;transition:.2s;padding:0}
+.adm-switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:999px;background:#fff;transition:.2s}
+.adm-switch.is-on{background:#ff5722}
+.adm-switch.is-on::after{transform:translateX(20px)}
+.adm-switch.is-lime.is-on{background:#ccff00}
+.adm-switch.is-lime.is-on::after{background:#0a0a0a}
+
+/* modal */
+.adm-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:0;animation:adm-fade .18s ease}
+@media(min-width:640px){.adm-overlay{align-items:center;padding:24px}}
+@keyframes adm-fade{from{opacity:0}to{opacity:1}}
+.adm-modal{width:100%;max-width:560px;max-height:94vh;display:flex;flex-direction:column;background:#141414;border:1px solid rgba(255,255,255,.1);border-radius:26px 26px 0 0;overflow:hidden;animation:adm-pop .22s cubic-bezier(.2,.9,.3,1.2)}
+@media(min-width:640px){.adm-modal{border-radius:26px;max-height:88vh}}
+.adm-modal.is-wide{max-width:720px}
+@keyframes adm-pop{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.adm-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:24px 26px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.adm-modal-title{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-size:27px;text-transform:uppercase;letter-spacing:.01em;color:#fff;line-height:1}
+.adm-modal-sub{margin-top:7px;font-size:13px;color:rgba(255,255,255,.42)}
+.adm-modal-close{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border:0;background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);cursor:pointer;flex:none}
+.adm-modal-close:hover{background:rgba(255,255,255,.12);color:#fff}
+.adm-modal-close svg{width:19px;height:19px}
+.adm-modal-body{padding:22px 26px;overflow-y:auto;flex:1}
+.adm-modal-foot{display:flex;justify-content:flex-end;gap:11px;padding:16px 26px 24px;border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.adm-modal-foot .adm-btn{min-width:120px}
+.adm-img-preview{margin-top:10px;width:100%;height:150px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#0c0c0c}
+.adm-img-preview.is-empty{display:none}
+
+/* categories manager */
+.adm-cat-add{display:flex;gap:10px;margin-bottom:16px}
+.adm-cat-add .adm-input{flex:1}
+.adm-cat-list{display:flex;flex-direction:column;gap:9px}
+.adm-cat-row{display:flex;align-items:center;gap:12px;border-radius:14px;border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.25);padding:11px 14px}
+.adm-cat-name{flex:1;font-size:14.5px;font-weight:600;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-cat-count{font-size:11.5px;color:rgba(255,255,255,.38);background:rgba(255,255,255,.05);border-radius:999px;padding:3px 10px}
+.adm-cat-edit{display:flex;gap:8px;flex:1}
+.adm-cat-edit .adm-input{padding:9px 12px;font-size:13.5px}
+
+/* overview */
+.adm-stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
+@media(min-width:900px){.adm-stat-grid{grid-template-columns:repeat(4,1fr)}}
+.adm-stat{background:#141414;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:20px 22px;position:relative;overflow:hidden}
+.adm-stat-ic{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,87,34,.12);color:#ff5722}
+.adm-stat-ic svg{width:19px;height:19px}
+.adm-stat-ic.is-lime{background:rgba(204,255,0,.1);color:#ccff00}
+.adm-stat-ic.is-blue{background:rgba(96,165,250,.12);color:#60a5fa}
+.adm-stat-ic.is-green{background:rgba(52,211,153,.12);color:#34d399}
+.adm-stat-label{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.adm-stat-value{margin-top:12px;font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-size:40px;line-height:1;color:#fff}
+.adm-stat-value.is-ember{color:#ff5722}
+.adm-stat-value.is-lime{color:#ccff00}
+.adm-stat-hint{margin-top:8px;font-size:11.5px;color:rgba(255,255,255,.32)}
+.adm-over-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:22px}
+@media(min-width:1020px){.adm-over-grid{grid-template-columns:1.15fr .85fr}}
+.adm-panel{background:#141414;border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:24px 24px}
+.adm-panel-title{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;font-size:23px;text-transform:uppercase;letter-spacing:.01em;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm-panel-title a,.adm-panel-title button{font-family:Inter,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ff5722;background:none;border:0;cursor:pointer;text-decoration:none}
+.adm-status-bars{margin-top:18px;display:flex;flex-direction:column;gap:13px}
+.adm-bar-row{display:grid;grid-template-columns:130px 1fr 34px;align-items:center;gap:12px}
+.adm-bar-label{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-bar-track{height:9px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.adm-bar-fill{height:100%;border-radius:999px;background:#ff5722;transition:width .5s ease}
+.adm-bar-count{font-size:13px;font-weight:800;color:#fff;text-align:right}
+.adm-recent{margin-top:16px;display:flex;flex-direction:column}
+.adm-recent-row{display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid rgba(255,255,255,.06)}
+.adm-recent-row:first-child{border-top:0}
+.adm-recent-who{min-width:0;flex:1}
+.adm-recent-name{font-size:14px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-recent-sub{font-size:11.5px;color:rgba(255,255,255,.38);margin-top:2px}
+.adm-recent-amt{font-family:"Barlow Condensed",Inter,sans-serif;font-size:19px;font-weight:700;color:#fff;flex:none}
+.adm-quick{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}
+.adm-quick a,.adm-quick button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.25);padding:16px;cursor:pointer;color:#fff;text-decoration:none;transition:.18s;font-family:inherit;text-align:left}
+.adm-quick a:hover,.adm-quick button:hover{border-color:rgba(255,87,34,.45);background:rgba(255,87,34,.07)}
+.adm-quick svg{width:21px;height:21px;color:#ff5722}
+.adm-quick span{font-size:12.5px;font-weight:700;letter-spacing:.04em}
+
+/* settings */
+.adm-settings-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:28px}
+@media(min-width:980px){.adm-settings-grid{grid-template-columns:1.4fr 1fr}}
+.adm-settings .adm-field:last-child{margin-bottom:0}
+.adm-sync-row{display:flex;align-items:flex-start;gap:13px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07);padding:15px 16px;margin-top:14px}
+.adm-sync-row svg{width:19px;height:19px;flex:none;margin-top:1px;color:#ccff00}
+.adm-sync-row.is-warn svg{color:#fbbf24}
+.adm-sync-txt{font-size:13px;line-height:1.55;color:rgba(255,255,255,.55)}
+.adm-sync-txt b{color:#fff}
+.adm-save-bar{position:sticky;bottom:16px;margin-top:22px;display:flex;justify-content:flex-end;gap:11px;flex-wrap:wrap}
+.adm-save-bar .adm-btn{box-shadow:0 18px 40px -16px rgba(0,0,0,.9)}
+
+/* orders view tweaks inside admin */
+#admin-orders-view .adm-orders-head{margin-bottom:4px}
+.adm-empty{margin-top:26px;border-radius:22px;border:1px dashed rgba(255,255,255,.14);background:rgba(255,255,255,.02);padding:54px 24px;text-align:center}
+.adm-empty-ic{display:grid;place-items:center;width:66px;height:66px;border-radius:20px;background:rgba(255,87,34,.1);color:#ff5722;margin:0 auto 16px}
+.adm-empty-ic svg{width:30px;height:30px}
+.adm-empty h3{font-family:"Barlow Condensed",Inter,sans-serif;font-size:26px;text-transform:uppercase;color:#fff;font-weight:700}
+.adm-empty p{margin:9px auto 0;max-width:420px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.42)}
+.adm-empty .adm-btn{margin-top:22px}
+.adm-loading-grid{display:grid;gap:18px;margin-top:28px}
+.adm-skel{height:190px;border-radius:22px;background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.04) 70%);background-size:200% 100%;animation:adm-shimmer 1.3s infinite}
+@keyframes adm-shimmer{to{background-position:-200% 0}}
+.adm-toast-note{font-size:11.5px;color:rgba(255,255,255,.34);margin-top:10px}
+/* checkbox-based toggle (works inside forms) */
+.adm-toggle{position:relative;display:inline-block;width:48px;height:28px;flex:none;cursor:pointer}
+.adm-toggle input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:2}
+.adm-toggle-track{position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.16);transition:.2s;pointer-events:none}
+.adm-toggle-thumb{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:999px;background:#fff;transition:.2s}
+.adm-toggle input:checked + .adm-toggle-track{background:#ff5722}
+.adm-toggle input:checked + .adm-toggle-track .adm-toggle-thumb{transform:translateX(20px)}
+.adm-toggle.is-lime input:checked + .adm-toggle-track{background:#ccff00}
+.adm-toggle.is-lime input:checked + .adm-toggle-track .adm-toggle-thumb{background:#0a0a0a}
+.adm-toggle input:focus-visible + .adm-toggle-track{box-shadow:0 0 0 3px rgba(255,87,34,.32)}
+.adm-form-hint{font-size:12px;color:rgba(255,255,255,.36);margin-top:7px;line-height:1.5}
+.adm-inline-newcat{margin-top:10px}
+.adm-dot-sep{color:rgba(255,255,255,.25)}
+.adm-linkish{color:#ff5722;cursor:pointer;background:none;border:0;font:inherit;font-weight:700;padding:0}
+.adm-linkish:hover{text-decoration:underline}
+.adm-sync-state{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:6px 12px}
+.adm-sync-state.is-cloud{background:rgba(52,211,153,.12);color:#34d399}
+.adm-sync-state.is-device{background:rgba(251,191,36,.12);color:#fbbf24}
+@media (max-width:560px){
+  .adm-prod-top{padding:18px;gap:14px}
+  .adm-prod-img{width:84px;height:84px;border-radius:15px}
+  .adm-prod-name{font-size:23px}
+  .adm-prod-price{font-size:23px}
+  .adm-outlet{padding:21px 19px}
+  .adm-access{padding:24px 19px}
+  .adm-h1{font-size:38px}
+  .adm-bar-row{grid-template-columns:96px 1fr 28px}
+}
+
 </style>
   <link rel="manifest" href="./manifest.webmanifest" />
 </head>
@@ -54,7 +335,7 @@ html{scroll-behavior:auto}
 <div id="outlet-bar" class="border-b border-white/[0.06] bg-black/40 print-hide" hidden></div>
 <main id="app-main">
 <section id="route-home" data-route-section>
-<div><section class="relative isolate overflow-hidden"><div class="absolute inset-0"><img src="https://media.base44.com/images/public/6af5008c9dd6106b74ff9d3b/c706ede34_generated_671c2e5c.png" alt="Freshly grilled shawarma with steam rising" class="h-full w-full object-cover" decoding="async" fetchpriority="high"/><div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/85 to-obsidian/40"></div><div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,87,34,0.22),transparent_60%)]"></div></div><div class="relative mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-end px-5 pb-14 pt-16 md:min-h-[78vh] md:justify-center md:pb-24"><h1 class="max-w-2xl font-heading text-[13vw] uppercase leading-[0.88] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">Your Shawarma<br/><span class="text-ember">Cravings,</span> Sorted!</h1><p class="mt-5 max-w-md text-[15px] leading-relaxed text-white/65 md:text-base">Char-grilled chicken and beef, wrapped to order with fresh salad and our house sauces. Pickup in minutes or delivered to your door.</p><div class="mt-7 flex flex-col gap-3 sm:flex-row"><a class="inline-flex items-center justify-center gap-2 rounded-full bg-ember px-7 py-4 text-sm font-bold uppercase tracking-[0.1em] text-white ember-glow transition hover:brightness-110 active:scale-[0.98]" href="#/menu">Order now<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11px] uppercase tracking-[0.16em] text-white/45"><span class="flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck h-3.5 w-3.5 text-ember"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg> Delivery in Accra</span></div></div></section><section class="mx-auto max-w-6xl px-5 pt-10 md:pt-14"><div class="flex items-end justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">Browse</p><h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white md:text-4xl">What are you craving?</h2></div></div><div id="home-browse-grid" class="-mx-5 mt-5 flex gap-3 overflow-x-auto px-5 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 lg:grid-cols-6"><a class="group flex min-w-[112px] flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface px-3 py-4 text-center transition hover:border-ember/50 md:min-w-0" href="#/menu?category=Shawarma"><span class="grid h-11 w-11 place-items-center rounded-full bg-ember/12 text-ember transition group-hover:bg-ember group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame h-5 w-5"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Shawarma</span></a><a class="group flex min-w-[112px] flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface px-3 py-4 text-center transition hover:border-ember/50 md:min-w-0" href="#/menu?category=Smoothie"><span class="grid h-11 w-11 place-items-center rounded-full bg-ember/12 text-ember transition group-hover:bg-ember group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cup-soda h-5 w-5"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"></path><path d="M5 8h14"></path><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"></path><path d="m12 8 1-6h2"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Smoothie</span></a><a class="group flex min-w-[112px] flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface px-3 py-4 text-center transition hover:border-ember/50 md:min-w-0" href="#/menu?category=Drinks"><span class="grid h-11 w-11 place-items-center rounded-full bg-ember/12 text-ember transition group-hover:bg-ember group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cup-soda h-5 w-5"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"></path><path d="M5 8h14"></path><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"></path><path d="m12 8 1-6h2"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Drinks</span></a></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div class="relative overflow-hidden rounded-[2rem] border border-ember/25 bg-gradient-to-br from-ember/20 via-obsidian to-obsidian p-6 md:p-10"><div class="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-ember/25 blur-3xl"></div><div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between"><div class="max-w-md"><span class="inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-black"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3 w-3"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg> Combo</span><h2 class="mt-3 font-heading text-3xl uppercase leading-tight tracking-wide text-white md:text-4xl">Lord’s J Special Platter</h2><p class="mt-2 text-sm leading-relaxed text-white/60">Two special wraps, spicy fries and a chilled drink — the full Lord’s J experience in one order.</p></div><div class="flex items-center gap-4"><div><p class="text-[10px] uppercase tracking-[0.2em] text-white/40">Only</p><p class="font-heading text-4xl text-ember">GH₵ 110</p></div><a class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-black transition hover:bg-lime" href="#/menu?category=Shawarma">Grab it<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div class="grid gap-4 rounded-[2rem] border border-white/[0.06] bg-surface p-6 md:grid-cols-[1.2fr_1fr] md:p-9"><div><span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone h-3 w-3"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg> Installable app</span><h2 class="mt-3 font-heading text-3xl uppercase leading-tight tracking-wide text-white">Add Lord’s J to your home screen</h2><p class="mt-2 max-w-md text-sm leading-relaxed text-white/50">Order in two taps, straight from your phone — no app store, no downloads, no account needed. Your cart stays saved between visits.</p><a class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-lime/60 hover:text-lime" href="#/install">See how to install<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><div class="grid grid-cols-2 gap-3 text-[13px] text-white/55"><div class="rounded-2xl bg-black/40 p-4"><p class="font-heading text-base uppercase tracking-wide text-white">Android</p><p class="mt-1 leading-relaxed">Download the Android APK, or install from your browser menu.</p></div><div class="rounded-2xl bg-black/40 p-4"><p class="font-heading text-base uppercase tracking-wide text-white">iPhone</p><p class="mt-1 leading-relaxed">Safari → Share → Add to Home Screen.</p></div></div></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div><div class="rounded-3xl border border-white/[0.06] bg-surface p-6"><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">Visit us</p><h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white">Find Lord’s J</h2><div class="mt-5 space-y-3.5 text-sm text-white/55"><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Alafia, Darkuman &amp; Dansoman Asoredanho</p><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock mt-0.5 h-4 w-4 shrink-0 text-ember"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Mon – Sun · 10:00 AM - 2:00 AM</p><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>+233 55 807 0062 / +233 55 039 6903 · WhatsApp orders welcome</p></div></div></div></section></div>
+<div><section class="relative isolate overflow-hidden"><div class="absolute inset-0"><img src="https://media.base44.com/images/public/6af5008c9dd6106b74ff9d3b/c706ede34_generated_671c2e5c.png" alt="Freshly grilled shawarma with steam rising" class="h-full w-full object-cover" decoding="async" fetchpriority="high"/><div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/85 to-obsidian/40"></div><div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,87,34,0.22),transparent_60%)]"></div></div><div class="relative mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-end px-5 pb-14 pt-16 md:min-h-[78vh] md:justify-center md:pb-24"><h1 class="max-w-2xl font-heading text-[13vw] uppercase leading-[0.88] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">Your Shawarma<br/><span class="text-ember">Cravings,</span> Sorted!</h1><p class="mt-5 max-w-md text-[15px] leading-relaxed text-white/65 md:text-base">Char-grilled chicken and beef, wrapped to order with fresh salad and our house sauces. Pickup in minutes or delivered to your door.</p><div class="mt-7 flex flex-col gap-3 sm:flex-row"><a class="inline-flex items-center justify-center gap-2 rounded-full bg-ember px-7 py-4 text-sm font-bold uppercase tracking-[0.1em] text-white ember-glow transition hover:brightness-110 active:scale-[0.98]" href="#/menu">Order now<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11px] uppercase tracking-[0.16em] text-white/45"><span class="flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck h-3.5 w-3.5 text-ember"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg> Delivery in Accra</span></div></div></section><section class="mx-auto max-w-6xl px-5 pt-10 md:pt-14"><div class="flex items-end justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">Browse</p><h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white md:text-4xl">What are you craving?</h2></div></div><div id="home-browse-grid" class="-mx-5 mt-5 flex gap-3 overflow-x-auto px-5 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0 lg:grid-cols-6"><a class="group flex min-w-[112px] flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface px-3 py-4 text-center transition hover:border-ember/50 md:min-w-0" href="#/menu?category=Shawarma"><span class="grid h-11 w-11 place-items-center rounded-full bg-ember/12 text-ember transition group-hover:bg-ember group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame h-5 w-5"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Shawarma</span></a><a class="group flex min-w-[112px] flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface px-3 py-4 text-center transition hover:border-ember/50 md:min-w-0" href="#/menu?category=Smoothie"><span class="grid h-11 w-11 place-items-center rounded-full bg-ember/12 text-ember transition group-hover:bg-ember group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cup-soda h-5 w-5"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"></path><path d="M5 8h14"></path><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"></path><path d="m12 8 1-6h2"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Smoothie</span></a><a class="group flex min-w-[112px] flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface px-3 py-4 text-center transition hover:border-ember/50 md:min-w-0" href="#/menu?category=Drinks"><span class="grid h-11 w-11 place-items-center rounded-full bg-ember/12 text-ember transition group-hover:bg-ember group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cup-soda h-5 w-5"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"></path><path d="M5 8h14"></path><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"></path><path d="m12 8 1-6h2"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Drinks</span></a></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div class="relative overflow-hidden rounded-[2rem] border border-ember/25 bg-gradient-to-br from-ember/20 via-obsidian to-obsidian p-6 md:p-10"><div class="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-ember/25 blur-3xl"></div><div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between"><div class="max-w-md"><span class="inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-black"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3 w-3"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg> Combo</span><h2 class="mt-3 font-heading text-3xl uppercase tracking-wide text-white md:text-4xl">Lord's J Special Platter</h2><p class="mt-2 text-sm leading-relaxed text-white/60">Two special wraps, spicy fries and a chilled drink — the full Lord's J experience in one order.</p></div><div class="flex items-center gap-4"><div><p class="text-[10px] uppercase tracking-[0.2em] text-white/40">Only</p><p class="font-heading text-4xl text-ember">GH₵ 110</p></div><a class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-black transition hover:bg-lime" href="#/menu?category=Shawarma">Grab it<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></section>"http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cup-soda h-5 w-5"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"></path><path d="M5 8h14"></path><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"></path><path d="m12 8 1-6h2"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Drinks</span></a></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div class="relative overflow-hidden rounded-[2rem] border border-ember/25 bg-gradient-to-br from-ember/20 via-obsidian to-obsidian p-6 md:p-10"><div class="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-ember/25 blur-3xl"></div><div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between"><div class="max-w-md"><span class="inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-black"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3 w-3"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg> Combo</span><h2 class="mt-3 font-heading text-3xl uppercase leading-tight tracking-wide text-white md:text-4xl">Lord’s J Special Platter</h2><p class="mt-2 text-sm leading-relaxed text-white/60">Two special wraps, spicy fries and a chilled drink — the full Lord’s J experience in one order.</p></div><div class="flex items-center gap-4"><div><p class="text-[10px] uppercase tracking-[0.2em] text-white/40">Only</p><p class="font-heading text-4xl text-ember">GH₵ 110</p></div><a class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-black transition hover:bg-lime" href="#/menu?category=Shawarma">Grab it<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div class="grid gap-4 rounded-[2rem] border border-white/[0.06] bg-surface p-6 md:grid-cols-[1.2fr_1fr] md:p-9"><div><span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone h-3 w-3"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg> Installable app</span><h2 class="mt-3 font-heading text-3xl uppercase leading-tight tracking-wide text-white">Add Lord’s J to your home screen</h2><p class="mt-2 max-w-md text-sm leading-relaxed text-white/50">Order in two taps, straight from your phone — no app store, no downloads, no account needed. Your cart stays saved between visits.</p><a class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-lime/60 hover:text-lime" href="#/install">See how to install<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><div class="grid grid-cols-2 gap-3 text-[13px] text-white/55"><div class="rounded-2xl bg-black/40 p-4"><p class="font-heading text-base uppercase tracking-wide text-white">Android</p><p class="mt-1 leading-relaxed">Download the Android APK, or install from your browser menu.</p></div><div class="rounded-2xl bg-black/40 p-4"><p class="font-heading text-base uppercase tracking-wide text-white">iPhone</p><p class="mt-1 leading-relaxed">Safari → Share → Add to Home Screen.</p></div></div></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div><div class="rounded-3xl border border-white/[0.06] bg-surface p-6"><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">Visit us</p><h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white">Find Lord’s J</h2><div class="mt-5 space-y-3.5 text-sm text-white/55"><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Alafia, Darkuman &amp; Dansoman Asoredanho</p><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock mt-0.5 h-4 w-4 shrink-0 text-ember"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Mon – Sun · 10:00 AM - 2:00 AM</p><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>+233 55 807 0062 / +233 55 039 6903 · WhatsApp orders welcome</p></div></div></div></section></div>
 </section>
 <section id="route-contact" data-route-section hidden>
 <div class="mx-auto max-w-5xl px-5 pt-8 md:pt-12"><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">Come through</p><h1 class="mt-1 font-heading text-4xl uppercase tracking-wide text-white md:text-6xl">Contact &amp; location</h1><p class="mt-3 max-w-lg text-sm leading-relaxed text-white/50">Call ahead for pickup, message us on WhatsApp, or have it delivered hot to your door.</p><div class="mt-7 grid gap-4"><div class="rounded-3xl border border-white/[0.06] bg-surface p-6"><h2 class="font-heading text-lg uppercase tracking-wide text-white">Reach the kitchen</h2><ul class="mt-4 space-y-4 text-sm"><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a href="tel:+233558070062/+233550396903" class="text-white/75 hover:text-white">+233 55 807 0062 / +233 55 039 6903</a></li><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg><a href="https://wa.me/233558070062?text=Hi%20Lord&#x27;s%20J%2C%20I&#x27;d%20like%20to%20order." target="_blank" rel="noreferrer" class="text-white/75 hover:text-white">WhatsApp us</a></li><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=Alafia%2C%20Darkuman%20%26%20Dansoman%20Asoredanho" target="_blank" rel="noreferrer" class="text-white/75 hover:text-white">Alafia, Darkuman &amp; Dansoman Asoredanho</a></li><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock mt-0.5 h-4 w-4 shrink-0 text-ember"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span class="text-white/60">Mon – Sun · 10:00 AM - 2:00 AM</span></li></ul><div class="mt-5 flex items-center gap-2"><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-lime/60 hover:text-lime"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram h-4 w-4"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a><a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-lime/60 hover:text-lime"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook h-4 w-4"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a></div></div></div></div>
@@ -130,6 +411,37 @@ const ICON_DATA = {
  "Truck": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /><path d=\"M15 18H9\" /><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /><circle cx=\"17\" cy=\"18\" r=\"2\" /><circle cx=\"7\" cy=\"18\" r=\"2\" />",
  "UtensilsCrossed": "<path d=\"m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8\" /><path d=\"M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7\" /><path d=\"m2.1 21.8 6.4-6.3\" /><path d=\"m19 5-7 7\" />",
  "X": "<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />"
+  ,"LayoutGrid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />"
+  ,"Pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />"
+  ,"Power": "<path d=\"M12 2v10\" /><path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\" />"
+  ,"Crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /><path d=\"M5 21h14\" />"
+  ,"ShieldCheck": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"m9 12 2 2 4-4\" />"
+  ,"ImageIcon": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />"
+  ,"Tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />"
+  ,"Users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />"
+  ,"Save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /><path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />"
+  ,"Eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />"
+  ,"EyeOff": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" /><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /><path d=\"m2 2 20 20\" />"
+  ,"ChevronDown": "<path d=\"m6 9 6 6 6-6\" />"
+  ,"Building2": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\" /><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\" /><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\" /><path d=\"M10 6h4\" /><path d=\"M10 10h4\" /><path d=\"M10 14h4\" /><path d=\"M10 18h4\" />"
+  ,"TrendingUp": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /><polyline points=\"16 7 22 7 22 13\" />"
+  ,"CircleDollarSign": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /><path d=\"M12 18V6\" />"
+  ,"Package": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /><path d=\"M12 22V12\" /><path d=\"m3.3 7 7.7 4.7a2 2 0 0 0 2 0L20.7 7\" /><path d=\"m7.5 4.27 9 5.15\" />"
+  ,"AlertTriangle": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />"
+  ,"CheckCircle2": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m9 12 2 2 4-4\" />"
+  ,"XCircle": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m15 9-6 6\" /><path d=\"m9 9 6 6\" />"
+  ,"Upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><polyline points=\"17 8 12 3 7 8\" /><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\" />"
+  ,"Link2": "<path d=\"M9 17H7A5 5 0 0 1 7 7h2\" /><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\" /><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\" />"
+  ,"Copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />"
+  ,"Star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />"
+  ,"Filter": "<polygon points=\"22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3\" />"
+  ,"Receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /><path d=\"M8 7h8\" /><path d=\"M8 11h8\" /><path d=\"M8 15h5\" />"
+  ,"Wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />"
+  ,"Clock3": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><polyline points=\"12 6 12 12 16.5 12\" />"
+  ,"MapPinOff": "<path d=\"M12.75 7.09a3 3 0 0 1 2.16 2.16\" /><path d=\"M17.072 17.072c-1.634 1.634-3.527 3.27-4.471 4.272a1 1 0 0 1-1.402 0C9.54 20.34 4 14.993 4 10a8 8 0 0 1 1.43-4.568\" /><path d=\"m2 2 20 20\" /><path d=\"M8.6 3.9A8 8 0 0 1 20 10a8 8 0 0 1-1.43 4.568\" />"
+  ,"RefreshCw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />"
+  ,"Info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />"
+
 };
 
 /* ============================================================
@@ -381,7 +693,8 @@ const LEGACY_ROUTES = {
 const ROUTE_TABLE = {
   '/': 'home', '/menu': 'menu', '/cart': 'cart', '/contact': 'contact', '/install': 'install', '/outlets': 'outlets',
   '/checkout': 'checkout', '/track': 'track', '/admin/login': 'admin-login', '/admin': 'admin',
-  '/admin/dashboard': 'admin', '/admin/orders': 'admin'
+  '/admin/dashboard': 'admin', '/admin/overview': 'admin', '/admin/orders': 'admin',
+  '/admin/products': 'admin', '/admin/outlets': 'admin', '/admin/settings': 'admin'
 };
 function parseHash(hash) {
   if (!hash || hash === '#' || hash === '#/') {
@@ -413,7 +726,7 @@ function parseHash(hash) {
   }
   const name = ROUTE_TABLE[clean];
   if (!name) return null;
-  const path = name === 'admin' ? '/admin' : clean;
+  const path = clean;
   return { name, path, query, params: {}, canonical: '#' + path + suffix };
 }
 const PAGE = { name: '', path: '/', query: new URLSearchParams(), params: {}, hooks: {}, isAdmin: false };
@@ -717,7 +1030,7 @@ async function loadMenuData(force) {
   if (cache.menu && !force) return cache.menu;
   let c;
   try { c = ensureSb(); } catch (err) {
-    cache.menu = fallbackCopy(FALLBACK_MENU);
+    cache.menu = applyCatalogOverlay(fallbackCopy(FALLBACK_MENU));
     cache.menuAt = Date.now();
     cache.menuSource = 'fallback';
     return cache.menu;
@@ -754,13 +1067,13 @@ async function loadMenuData(force) {
         available: !(p.available === false || p.is_available === false || p.sold_out === true)
       });
     });
-    cache.menu = { categories, products };
+    cache.menu = applyCatalogOverlay({ categories, products });
     cache.menuAt = Date.now();
     cache.menuSource = 'database';
     return cache.menu;
   } catch (err) {
     if (isNetworkError(err)) {
-      cache.menu = fallbackCopy(FALLBACK_MENU);
+      cache.menu = applyCatalogOverlay(fallbackCopy(FALLBACK_MENU));
       cache.menuAt = Date.now();
       cache.menuSource = 'fallback';
       return cache.menu;
@@ -777,7 +1090,7 @@ function findProduct(id) {
 async function loadOutlets(force) {
   if (!force && cache.outlets && (Date.now() - cache.outletsAt) < OUTLETS_TTL) return cache.outlets;
   const useFallback = () => {
-    cache.outlets = fallbackCopy(FALLBACK_OUTLETS);
+    cache.outlets = withAdminOutlets(fallbackCopy(FALLBACK_OUTLETS));
     cache.outletsAt = Date.now();
     cache.outletsSource = 'fallback';
     return cache.outlets;
@@ -795,7 +1108,7 @@ async function loadOutlets(force) {
       name: o.name || 'Outlet', location: o.location || '', address: o.address || '', phone: o.phone || '',
       opening_hours: o.opening_hours || o.hours || ''
     }));
-    cache.outlets = outlets;
+    cache.outlets = withAdminOutlets(outlets);
     cache.outletsAt = Date.now();
     cache.outletsSource = 'database';
     return outlets;
@@ -1234,7 +1547,7 @@ function paintMenuBody() {
   const el = $('#menu-body');
   if (!el) return;
   if (menuState.loading) {
-    el.innerHTML = `<div class="mt-4 grid grid-cols-2 gap-3.5 pb-8 md:grid-cols-3 md:gap-5 lg:grid-cols-4">${Array.from({ length: 6 }).map(() => '<div class="h-64 animate-pulse rounded-3xl bg-surface"></div>').join('')}</div>`;
+    el.innerHTML = `<div class="mt-4 grid grid-cols-2 gap-3.5 pb-8 md:grid-cols-6 md:gap-5 lg:grid-cols-4">${Array.from({ length: 6 }).map(() => '<div class="h-64 animate-pulse rounded-3xl bg-surface"></div>').join('')}</div>`;
     return;
   }
   if (menuState.error) {
@@ -2052,6 +2365,19 @@ async function submitAdminLogin() {
   adminLoginState.error = '';
   paintAdminLogin();
   await sleep(320);
+  const outletAuth = authenticateOutletLogin(u, p);
+  if (outletAuth && outletAuth.error) {
+    adminLoginState.busy = false;
+    adminLoginState.error = outletAuth.error;
+    paintAdminLogin();
+    return;
+  }
+  if (outletAuth && outletAuth.session) {
+    setAdminSession(outletAuth.session);
+    adminLoginState.busy = false;
+    navigate((PAGE.query && PAGE.query.get('returnTo')) || '/admin', { replace: true });
+    return;
+  }
   if (p !== STAFF_PASSWORD) {
     adminLoginState.busy = false;
     adminLoginState.error = "Couldn't sign in. Check your username and password.";
@@ -2088,51 +2414,431 @@ async function submitOwnerLogin() {
   navigate((PAGE.query && PAGE.query.get('returnTo')) || '/admin', { replace: true });
 }
 
-/* ---------- dashboard ---------- */
-const adminState = { loading: true, error: null, orders: [], filter: 'all', fetching: false, refreshing: false, updating: {}, signingOut: false };
+/* ---------- dashboard v6: overview / orders / products / outlets / settings ---------- */
+const ADMIN_TABS = ['overview', 'orders', 'products', 'outlets', 'settings'];
+const adminState = { loading: true, error: null, orders: [], filter: 'all', fetching: false, refreshing: false, updating: {}, signingOut: false, tab: 'overview' };
 
+/* ===== tiny JSON stores ===== */
+const CAT_OV_KEY = 'ljs_catalog_overlay_v1';
+const OUTLETS_ADMIN_KEY = 'ljs_outlets_admin_v1';
+const OWNERS_KEY = 'ljs_owners_v1';
+const SETTINGS_ADMIN_KEY = 'ljs_settings_admin_v1';
+
+function axReadJSON(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+function axWriteJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+function axUid(prefix) { return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
+
+/* ============================================================
+   Catalog overlay — admin edits persist on this device and are
+   merged over the live Supabase menu. Cloud writes are attempted
+   first; when RLS blocks them the overlay keeps everything working.
+   ============================================================ */
+function catalogOverlayLoad() {
+  const o = axReadJSON(CAT_OV_KEY, null);
+  if (o && typeof o === 'object') {
+    o.products = o.products || {};
+    o.deletedProducts = o.deletedProducts || [];
+    o.categories = o.categories || {};
+    o.deletedCategories = o.deletedCategories || [];
+    o.catRename = o.catRename || {};
+    return o;
+  }
+  return { products: {}, deletedProducts: [], categories: {}, deletedCategories: [], catRename: {}, catNames: null };
+}
+function catalogOverlaySave(o) { axWriteJSON(CAT_OV_KEY, o); }
+function axUniqueNames(names) {
+  const out = [];
+  const seen = new Set();
+  (names || []).forEach((n) => {
+    const v = String(n == null ? '' : n).trim();
+    if (!v) return;
+    const k = v.toLowerCase();
+    if (!seen.has(k)) { seen.add(k); out.push(v); }
+  });
+  return out;
+}
+/* Merged into loadMenuData() results (function is hoisted within the IIFE). */
+function applyCatalogOverlay(menu) {
+  if (!menu || typeof menu !== 'object') return menu;
+  const ov = catalogOverlayLoad();
+  /* categories: dedupe by name (the cloud table contains duplicate rows) */
+  let cats = [];
+  const seenCat = new Set();
+  (menu.categories || []).forEach((c) => {
+    const n = String((c && c.name) || '').trim();
+    if (!n) return;
+    const k = n.toLowerCase();
+    if (seenCat.has(k)) return;
+    seenCat.add(k);
+    cats.push(Object.assign({}, c, { name: n }));
+  });
+  if (Array.isArray(ov.catNames) && ov.catNames.length) {
+    cats = ov.catNames.map((n, i) => ({ id: 'ax-cat-' + i, name: String(n).trim(), sort_order: i + 1, is_active: true })).filter((c) => c.name);
+  } else {
+    const delC = new Set((ov.deletedCategories || []).map(String));
+    cats = cats.filter((c) => !delC.has(String(c.id)) && !delC.has(c.name));
+  }
+  const rename = ov.catRename || {};
+  /* products: rename map, overlay upserts, deletes */
+  let prods = (menu.products || []).map((p) => {
+    let cat = p.category || '';
+    if (cat && rename[cat]) cat = rename[cat];
+    return Object.assign({}, p, { category: cat });
+  });
+  const pmap = new Map();
+  prods.forEach((p) => pmap.set(String(p.id), p));
+  Object.keys(ov.products || {}).forEach((id) => {
+    const op = ov.products[id];
+    if (!op) return;
+    const key = String(op.id || id);
+    if (pmap.has(key)) pmap.set(key, Object.assign({}, pmap.get(key), op));
+    else pmap.set(key, op);
+  });
+  prods = Array.from(pmap.values());
+  const delP = new Set((ov.deletedProducts || []).map(String));
+  prods = prods.filter((p) => !delP.has(String(p.id)));
+  try { cats = sortByOrder(cats); } catch (e) {}
+  try { prods = sortByOrder(prods); } catch (e) {}
+  menu.categories = cats;
+  menu.products = prods;
+  return menu;
+}
+function adminCatNames() {
+  const ov = catalogOverlayLoad();
+  if (Array.isArray(ov.catNames) && ov.catNames.length) return ov.catNames.slice();
+  let names = [];
+  if (catalogState.categories && catalogState.categories.length) names = catalogState.categories.map((c) => c.name);
+  else if (cache.menu && cache.menu.categories) names = cache.menu.categories.map((c) => c.name);
+  else names = FALLBACK_MENU.categories.map((c) => c.name);
+  names = axUniqueNames(names);
+  ov.catNames = names.slice();
+  catalogOverlaySave(ov);
+  return names;
+}
+function adminEnsureCatName(name) {
+  const n = String(name || '').trim();
+  if (!n) return;
+  const ov = catalogOverlayLoad();
+  if (!Array.isArray(ov.catNames)) {
+    let base = (catalogState.categories || []).map((c) => c.name);
+    if (!base.length && cache.menu) base = cache.menu.categories.map((c) => c.name);
+    ov.catNames = axUniqueNames(base);
+  }
+  if (!ov.catNames.some((x) => x.toLowerCase() === n.toLowerCase())) {
+    ov.catNames.push(n);
+    catalogOverlaySave(ov);
+  }
+}
+
+/* ============================================================
+   Outlets admin store (local, seeded from the live fallback data)
+   ============================================================ */
+function defaultAdminOutlets() {
+  return [
+    {
+      id: '00000000-0000-4000-8000-000000000001', name: 'DANSOMAN BRANCH', location: 'Asoredanho, Dansoman',
+      address: 'Asoredanho, Near Pizzaman, Dansoman', phone: '+233 59 1601 814', opening_hours: 'Mon – Sun · 3:00 PM – 12:00 AM',
+      sort_order: 1, is_active: true, taking_orders: true,
+      admin_username: 'dansoman-branch', admin_password: 'lordj2026', admin_active: true,
+      last_sign_in: null, password_set_at: '2027-01-01T02:45:00Z', created_at: '2026-12-26T15:33:24Z'
+    },
+    {
+      id: '00000000-0000-4000-8000-000000000002', name: 'DARKUMAN BRANCH', location: 'Alafia, Darkuman',
+      address: 'Accra', phone: '+233 59 5449 290', opening_hours: 'Mon – Sun · 10:00 AM – 11:00 PM',
+      sort_order: 2, is_active: true, taking_orders: true,
+      admin_username: 'darkuman-branch', admin_password: 'lordj2026', admin_active: true,
+      last_sign_in: '2026-11-20T17:33:00Z', password_set_at: '2026-12-28T03:41:00Z', created_at: '2026-12-26T15:33:24Z'
+    }
+  ];
+}
+function loadOutletsAdminSync() {
+  let list = axReadJSON(OUTLETS_ADMIN_KEY, null);
+  if (!Array.isArray(list) || !list.length) { list = defaultAdminOutlets(); axWriteJSON(OUTLETS_ADMIN_KEY, list); }
+  return list;
+}
+function saveOutletsAdmin(list) { axWriteJSON(OUTLETS_ADMIN_KEY, list); try { cache.outlets = null; cache.outletsAt = 0; } catch (e) {} }
+/* Merged into loadOutlets() results. */
+function withAdminOutlets(base) {
+  try {
+    const list = loadOutletsAdminSync();
+    if (Array.isArray(list) && list.length) {
+      return list.slice().sort((a, b) => num(a.sort_order, 99) - num(b.sort_order, 99)).map((o) => ({
+        id: o.id, name: o.name, location: o.location || '', address: o.address || '', phone: o.phone || '',
+        opening_hours: o.opening_hours || '', hours: o.opening_hours || '', sort_order: o.sort_order || 0,
+        is_active: o.is_active !== false, taking_orders: o.taking_orders !== false
+      }));
+    }
+  } catch (e) {}
+  return base;
+}
+
+/* ============================================================
+   Owners
+   ============================================================ */
+function defaultOwners() {
+  return [
+    { id: 'own-kwesi-4', name: 'Kwesi Leo', email: 'kwesileo4@gmail.com', created_at: '2026-11-20T17:30:00Z' },
+    { id: 'own-kwesi-3', name: 'Kwesi Leo', email: 'kwesileo3@gmail.com', created_at: '2026-12-28T03:40:00Z' }
+  ];
+}
+function loadOwners() {
+  let list = axReadJSON(OWNERS_KEY, null);
+  if (!Array.isArray(list)) { list = defaultOwners(); axWriteJSON(OWNERS_KEY, list); }
+  return list;
+}
+function saveOwners(list) { axWriteJSON(OWNERS_KEY, list); }
+
+/* ============================================================
+   Settings
+   ============================================================ */
+function defaultAdminSettings() {
+  return {
+    business_name: SETTINGS.business_name, logo_url: SETTINGS.logo_url, phone: SETTINGS.phone,
+    whatsapp: SETTINGS.whatsapp, location: SETTINGS.location, opening_hours: SETTINGS.opening_hours,
+    delivery_fee: num(SETTINGS.delivery_fee, 0), instagram_url: SETTINGS.instagram_url, facebook_url: SETTINGS.facebook_url,
+    orders_enabled: true, delivery_enabled: true, pickup_enabled: true, min_order: 0, announcement: ''
+  };
+}
+function loadAdminSettings() {
+  const saved = axReadJSON(SETTINGS_ADMIN_KEY, null);
+  return Object.assign(defaultAdminSettings(), saved && typeof saved === 'object' ? saved : {});
+}
+function applyAdminSettingsLive(s) {
+  try {
+    SETTINGS.business_name = s.business_name || SETTINGS.business_name;
+    SETTINGS.logo_url = s.logo_url || SETTINGS.logo_url;
+    SETTINGS.phone = s.phone || '';
+    SETTINGS.whatsapp = String(s.whatsapp || '').replace(/[^0-9]/g, '');
+    SETTINGS.location = s.location || '';
+    SETTINGS.opening_hours = s.opening_hours || '';
+    SETTINGS.delivery_fee = num(s.delivery_fee, 0);
+    SETTINGS.instagram_url = s.instagram_url || '';
+    SETTINGS.facebook_url = s.facebook_url || '';
+  } catch (e) {}
+}
+
+/* ============================================================
+   Tab + shell
+   ============================================================ */
+function adminTabFromPath(p) {
+  const m = String(p || '').match(/\/admin\/(overview|orders|products|outlets|settings)/);
+  return m ? m[1] : 'overview';
+}
 function renderAdmin() {
-  adminState.loading = true;
-  adminState.error = null;
-  adminState.orders = [];
-  adminState.filter = 'all';
-  adminState.fetching = false;
-  adminState.refreshing = false;
-  adminState.updating = {};
+  adminState.tab = adminTabFromPath(PAGE.path);
   adminState.signingOut = false;
   paintAdminShell();
-  fetchAdminOrders(false);
+  const hasOrders = !!(adminState.orders && adminState.orders.length);
+  fetchAdminOrders(hasOrders);
+  ensureCatalogLoaded();
+  try { loadOutletsAdminSync(); } catch (e) {}
   const timer = setInterval(() => {
     if (document.visibilityState === 'hidden') return;
     fetchAdminOrders(true);
   }, 20000);
   onLeave(() => { clearInterval(timer); });
 }
+function adminTabDefs() {
+  return [
+    { id: 'overview', label: 'Overview', icon: 'LayoutGrid', href: '#/admin' },
+    { id: 'orders', label: 'Orders', icon: 'ClipboardList', href: '#/admin/orders' },
+    { id: 'products', label: 'Products', icon: 'UtensilsCrossed', href: '#/admin/products' },
+    { id: 'outlets', label: 'Outlets', icon: 'Store', href: '#/admin/outlets' },
+    { id: 'settings', label: 'Settings', icon: 'Settings', href: '#/admin/settings' }
+  ];
+}
 function paintAdminShell() {
   const root = $('#route-admin');
   if (!root) return;
   const s = adminSession() || { username: 'Owner', outlet_name: 'All outlets', isOwner: true };
-  root.innerHTML = `<div class="min-h-screen bg-obsidian">
-    <header class="sticky top-0 z-30 border-b border-white/[0.07] bg-black/70 backdrop-blur-xl">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6 md:py-4">
-        <div class="min-w-0">
-          <p class="text-[9px] uppercase tracking-[0.3em] text-lime">Lord’s J</p>
-          <h1 class="font-heading text-lg uppercase tracking-wide text-white md:text-xl">Kitchen dashboard</h1>
-          <p class="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-white/40">${ic('Store', 'h-3 w-3 shrink-0 text-ember')}${esc(s.outlet_name || 'All outlets')}<span class="ml-1 rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-white/60">${s.isOwner ? 'Owner' : 'Outlet admin'}</span></p>
-        </div>
-        <div class="flex shrink-0 items-center gap-3">
-          <span class="hidden max-w-[160px] truncate text-xs text-white/40 sm:block">${esc(s.username || '')}</span>
-          <button type="button" data-action="admin-signout"${adminState.signingOut ? ' disabled' : ''} class="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-2 text-xs font-semibold text-white/60 transition hover:border-white/25 hover:text-white disabled:opacity-60">${adminState.signingOut ? ic('LoaderCircle', 'h-3.5 w-3.5 animate-spin') : ic('LogOut', 'h-3.5 w-3.5')}Sign out</button>
+  const tab = adminState.tab || 'overview';
+  const tabs = adminTabDefs().map((t) => `
+    <a href="${t.href}" class="adm-tab${tab === t.id ? ' is-active' : ''}"${tab === t.id ? ' aria-current="page"' : ''}>${ic(t.icon, 'h-[18px] w-[18px]')}<span>${t.label}</span></a>`).join('');
+  root.innerHTML = `<div class="adm-wrap">
+    <header class="adm-top">
+      <div class="adm-top-inner">
+        <div class="adm-head-row">
+          <div class="min-w-0">
+            <p class="adm-kicker">Lord’s J</p>
+            <h1 class="adm-title">Kitchen Dashboard</h1>
+            <div class="adm-subline">
+              <span class="adm-outlet-name">${ic('Store', 'h-3.5 w-3.5 text-[#ff5722]')}${esc(s.outlet_name || 'All outlets')}</span>
+              <span class="adm-role-pill">${s.isOwner === false ? 'Outlet admin' : 'Owner'}</span>
+            </div>
+          </div>
+          <div class="adm-head-right">
+            <span class="adm-head-email">${esc(s.username || '')}</span>
+            <button type="button" data-action="admin-signout"${adminState.signingOut ? ' disabled' : ''} class="adm-signout">${adminState.signingOut ? ic('LoaderCircle', 'h-4 w-4 adm-spin') : ic('LogOut', 'h-4 w-4')}Sign out</button>
+          </div>
         </div>
       </div>
-      <nav class="mx-auto max-w-6xl overflow-x-auto px-4 pb-2 no-scrollbar md:px-6">
-        <ul class="flex gap-1.5"><li><a href="#/admin" class="flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition bg-ember text-white">${ic('ClipboardList', 'h-4 w-4')}Orders</a></li></ul>
-      </nav>
+      <nav class="adm-tabs" aria-label="Dashboard sections">${tabs}</nav>
     </header>
-    <main class="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8"><div id="admin-orders-view"></div></main>
+    <main class="adm-main">
+      <section id="adm-panel-overview" data-adm-panel="overview"></section>
+      <section id="adm-panel-orders" data-adm-panel="orders" hidden><div id="admin-orders-view"></div></section>
+      <section id="adm-panel-products" data-adm-panel="products" hidden></section>
+      <section id="adm-panel-outlets" data-adm-panel="outlets" hidden></section>
+      <section id="adm-panel-settings" data-adm-panel="settings" hidden></section>
+    </main>
   </div>`;
-  paintAdminOrdersView();
+  paintAdminTab();
 }
+function paintAdminTab() {
+  const t = adminState.tab || 'overview';
+  ADMIN_TABS.forEach((name) => {
+    const p = document.getElementById('adm-panel-' + name);
+    if (p) p.hidden = name !== t;
+  });
+  if (t === 'overview') paintOverview();
+  else if (t === 'orders') paintAdminOrdersView();
+  else if (t === 'products') paintProducts();
+  else if (t === 'outlets') paintOutlets();
+  else if (t === 'settings') paintSettings();
+}
+
+/* ============================================================
+   Modal + confirm
+   ============================================================ */
+let admConfirmResolver = null;
+function admEscHandler(e) { if (e.key === 'Escape') closeAdminModal(); }
+function openAdminModal(opts) {
+  closeAdminModal(true);
+  const root = document.createElement('div');
+  root.className = 'adm-overlay';
+  root.id = 'adm-modal';
+  root.innerHTML = `<div class="adm-modal${opts.wide ? ' is-wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(opts.title || 'Dialog')}">
+    <div class="adm-modal-head">
+      <div class="min-w-0"><h3 class="adm-modal-title">${opts.title || ''}</h3>${opts.sub ? `<p class="adm-modal-sub">${opts.sub}</p>` : ''}</div>
+      <button type="button" class="adm-modal-close" data-adm-action="modal-close" aria-label="Close">${ic('X')}</button>
+    </div>
+    <div class="adm-modal-body">${opts.body || ''}</div>
+    ${opts.footer ? `<div class="adm-modal-foot">${opts.footer}</div>` : ''}
+  </div>`;
+  document.body.appendChild(root);
+  root.addEventListener('mousedown', (e) => { if (e.target === root) closeAdminModal(); });
+  document.addEventListener('keydown', admEscHandler);
+  if (opts.onMount) { try { opts.onMount(root); } catch (e) {} }
+  return root;
+}
+function closeAdminModal(silent) {
+  const m = document.getElementById('adm-modal');
+  if (m) m.remove();
+  document.removeEventListener('keydown', admEscHandler);
+  if (!silent && admConfirmResolver) { const r = admConfirmResolver; admConfirmResolver = null; r(false); }
+  if (silent && admConfirmResolver) { admConfirmResolver = null; }
+}
+function confirmAdmin(opts) {
+  return new Promise((resolve) => {
+    admConfirmResolver = resolve;
+    openAdminModal({
+      title: opts.title || 'Are you sure?',
+      body: `<p style="font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.62)">${opts.message || ''}</p>`,
+      footer: `<button type="button" class="adm-btn adm-btn-ghost" data-adm-action="confirm-cancel">Cancel</button>
+               <button type="button" class="adm-btn ${opts.danger ? 'adm-btn-danger-ghost' : 'adm-btn-primary'}" data-adm-action="confirm-ok">${opts.confirmText || 'Confirm'}</button>`
+    });
+  });
+}
+
+/* ============================================================
+   OVERVIEW
+   ============================================================ */
+function admTodayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function paintOverview() {
+  const el = document.getElementById('adm-panel-overview');
+  if (!el) return;
+  const all = adminState.orders || [];
+  const today = admTodayStr();
+  const todays = all.filter((o) => String(o.created_date || '').slice(0, 10) === today);
+  const completed = all.filter((o) => o.status === 'completed');
+  const revenue = completed.reduce((n, o) => n + num(o.total), 0);
+  const active = all.filter((o) => ACTIVE_STATUSES.indexOf(o.status) >= 0);
+  const prodCount = (catalogState.products || []).length || (cache.menu && cache.menu.products ? cache.menu.products.length : 0);
+  const outletCount = loadOutletsAdminSync().length;
+  const loading = adminState.loading && !all.length;
+
+  const stats = [
+    { label: 'Total orders', value: loading ? '—' : String(all.length), hint: 'All time', icon: 'Receipt', tone: '' },
+    { label: 'Today', value: loading ? '—' : String(todays.length), hint: 'Orders placed today', icon: 'Clock3', tone: 'is-blue' },
+    { label: 'Revenue', value: loading ? '—' : money(revenue), hint: 'Delivered orders', icon: 'CircleDollarSign', tone: 'is-ember' },
+    { label: 'Active', value: loading ? '—' : String(active.length), hint: 'In the kitchen / on the way', icon: 'Truck', tone: 'is-green' }
+  ].map((s) => `<div class="adm-stat">
+      <span class="adm-stat-ic ${s.tone}">${ic(s.icon)}</span>
+      <p class="adm-stat-label">${s.label}</p>
+      <p class="adm-stat-value ${s.tone === 'is-ember' ? 'is-ember' : s.tone === 'is-green' ? 'is-lime' : ''}">${s.value}</p>
+      <p class="adm-stat-hint">${s.hint}</p>
+    </div>`).join('');
+
+  const counts = {};
+  STATUS_ORDER.forEach((s) => { counts[s] = all.filter((o) => o.status === s).length; });
+  const maxCount = Math.max(1, ...STATUS_ORDER.map((s) => counts[s]));
+  const bars = STATUS_ORDER.filter((s) => s !== 'cancelled' || counts[s] > 0).map((s) => {
+    const info = STATUS[s] || { label: s };
+    const w = Math.round((counts[s] / maxCount) * 100);
+    return `<div class="adm-bar-row">
+      <span class="adm-bar-label" title="${esc(info.label)}">${esc(info.label)}</span>
+      <span class="adm-bar-track"><span class="adm-bar-fill" style="width:${w}%"></span></span>
+      <span class="adm-bar-count">${counts[s]}</span>
+    </div>`;
+  }).join('');
+
+  const recent = all.slice(0, 5);
+  const recentHTML = recent.length ? recent.map((o) => {
+    const info = statusInfo(o.status);
+    return `<div class="adm-recent-row">
+      <div class="adm-recent-who">
+        <p class="adm-recent-name">${esc(o.customer_name || 'Customer')} <span style="color:rgba(255,255,255,.3);font-weight:500">· ${esc(o.order_number || '—')}</span></p>
+        <p class="adm-recent-sub">${esc(fmtDate(o.created_date))} · <span style="color:${info && info.tone ? '' : ''}">${esc(statusInfo(o.status).label)}</span></p>
+      </div>
+      <span class="adm-recent-amt">${money(o.total)}</span>
+    </div>`;
+  }).join('') : `<p style="padding:18px 0 6px;font-size:13.5px;color:rgba(255,255,255,.38)">No orders yet. New orders land here instantly.</p>`;
+
+  el.innerHTML = `
+    <div class="adm-page-head">
+      <div>
+        <p class="adm-eyebrow">Good ${admDaypart()}, Chef</p>
+        <h2 class="adm-h1">Overview</h2>
+        <p class="adm-page-sub">Everything happening across Lord’s J today — orders, menu and branches at a glance.</p>
+      </div>
+      <div class="adm-head-actions">
+        <a href="#/admin/products" class="adm-btn adm-btn-ghost adm-btn-sm">${ic('Plus')}Add product</a>
+        <a href="#/admin/orders" class="adm-btn adm-btn-primary adm-btn-sm">${ic('ClipboardList')}View orders</a>
+      </div>
+    </div>
+    <div class="adm-stat-grid">${stats}</div>
+    <div class="adm-over-grid">
+      <div class="adm-panel">
+        <div class="adm-panel-title">Order pipeline
+          <button type="button" data-adm-action="go-orders">Open orders</button>
+        </div>
+        <div class="adm-status-bars">${bars}</div>
+      </div>
+      <div class="adm-panel">
+        <div class="adm-panel-title">Recent orders
+          <button type="button" data-adm-action="go-orders">All orders</button>
+        </div>
+        <div class="adm-recent">${recentHTML}</div>
+        <div class="adm-quick">
+          <button type="button" data-adm-action="go-products">${ic('UtensilsCrossed')}<span>${prodCount} products</span></button>
+          <button type="button" data-adm-action="go-outlets">${ic('Store')}<span>${outletCount} outlets</span></button>
+        </div>
+      </div>
+    </div>`;
+}
+function admDaypart() {
+  const h = new Date().getHours();
+  if (h < 12) return 'morning';
+  if (h < 17) return 'afternoon';
+  return 'evening';
+}
+
+/* ============================================================
+   ORDERS (existing behaviour, preserved)
+   ============================================================ */
 function adminStatCard(label, value, hint, tone) {
   const toneCls = tone === 'ember' ? 'text-ember' : tone === 'lime' ? 'text-lime' : 'text-white';
   return `<div class="rounded-2xl border border-white/[0.07] bg-surface p-4 md:p-5"><p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">${esc(label)}</p><p class="mt-2 font-heading text-3xl leading-none ${toneCls}">${esc(value)}</p>${hint ? `<p class="mt-1.5 text-[11px] text-white/30">${esc(hint)}</p>` : ''}</div>`;
@@ -2177,15 +2883,15 @@ function paintAdminOrdersView() {
   const completed = all.filter((o) => o.status === 'completed');
   const sales = completed.reduce((n, o) => n + num(o.total), 0);
   const dash = adminState.loading ? '—' : null;
-  const heading = `<div class="flex flex-wrap items-end justify-between gap-3">
-    <div><p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-ember">Live overview</p><h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white">Kitchen orders</h2></div>
-    <button type="button" data-action="admin-refresh"${adminState.fetching ? ' disabled' : ''} class="flex items-center gap-1.5 rounded-full border border-white/10 bg-surface px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-white/70 transition hover:border-white/25 hover:text-white disabled:opacity-60">${ic('RotateCw', 'h-3.5 w-3.5' + (adminState.refreshing ? ' animate-spin' : ''))}Refresh</button>
+  const heading = `<div class="adm-page-head">
+    <div><p class="adm-eyebrow">Live kitchen</p><h2 class="adm-h1" style="font-size:clamp(34px,4vw,52px)">Orders</h2></div>
+    <button type="button" data-action="admin-refresh"${adminState.fetching ? ' disabled' : ''} class="adm-btn adm-btn-ghost adm-btn-sm">${ic('RefreshCw', 'h-4 w-4' + (adminState.refreshing ? ' adm-spin' : ''))}Refresh</button>
   </div>`;
-  const stats = `<div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+  const stats = `<div class="adm-stat-grid" style="margin-top:22px">
     ${adminStatCard('Total orders', dash != null ? dash : String(all.length))}
     ${adminStatCard('New', dash != null ? dash : String(all.filter((o) => o.status === 'new').length))}
-    ${adminStatCard('Completed', dash != null ? dash : String(completed.length))}
-    ${adminStatCard('Recorded sales', dash != null ? dash : money(sales), 'Completed orders only', 'ember')}
+    ${adminStatCard('Delivered', dash != null ? dash : String(completed.length))}
+    ${adminStatCard('Sales', dash != null ? dash : money(sales), 'Delivered only', 'ember')}
   </div>`;
   const counts = {};
   STATUS_ORDER.forEach((s) => { counts[s] = all.filter((o) => o.status === s).length; });
@@ -2194,16 +2900,16 @@ function paintAdminOrdersView() {
     ${STATUS_ORDER.map((s) => `<button type="button" data-action="admin-filter" data-status="${s}" class="shrink-0 rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition ${adminState.filter === s ? 'border-ember bg-ember text-white' : 'border-white/10 bg-surface text-white/55 hover:text-white'}">${STATUS[s].label}${counts[s] ? ` (${counts[s]})` : ''}</button>`).join('')}
   </div>`;
   let body = '';
-  if (adminState.loading) {
+  if (adminState.loading && !all.length) {
     body = `<div class="mt-6 rounded-2xl border border-white/[0.07] bg-surface"><div class="space-y-2 p-4">${[0, 1, 2].map(() => '<div class="h-12 animate-pulse rounded-xl bg-white/5"></div>').join('')}</div></div>`;
-  } else if (adminState.error) {
-    body = `<div class="mt-6 rounded-2xl border border-red-500/25 bg-surface p-8 text-center"><p class="font-heading text-xl uppercase tracking-wide text-white">Couldn’t load orders</p><p class="mt-2 text-sm text-white/45">${esc(adminState.error)}</p><button type="button" data-action="admin-refresh" class="mt-5 inline-flex items-center gap-2 rounded-full bg-ember px-6 py-3 text-sm font-bold text-white ember-glow transition hover:brightness-110">Try again</button></div>`;
+  } else if (adminState.error && !all.length) {
+    body = `<div class="adm-empty"><div class="adm-empty-ic">${ic('AlertTriangle')}</div><h3>Couldn’t load orders</h3><p>${esc(adminState.error)}</p><button type="button" data-action="admin-refresh" class="adm-btn adm-btn-primary">Try again</button></div>`;
   } else if (!all.length) {
-    body = `<div class="mt-6 rounded-2xl border border-white/[0.07] bg-surface"><p class="p-6 text-center text-sm text-white/40">No orders yet. They’ll appear here the moment a customer checks out.</p></div>`;
+    body = `<div class="adm-empty"><div class="adm-empty-ic">${ic('ClipboardList')}</div><h3>No orders yet</h3><p>They’ll appear here the moment a customer checks out.</p><a href="#/menu" class="adm-btn adm-btn-primary">Open menu</a></div>`;
   } else if (!shown.length) {
-    body = `<div class="mt-6 rounded-2xl border border-white/[0.07] bg-surface"><p class="p-6 text-center text-sm text-white/40">No orders with this status right now.</p></div>`;
+    body = `<div class="adm-empty"><div class="adm-empty-ic">${ic('Filter')}</div><h3>No orders here</h3><p>No orders with this status right now.</p></div>`;
   } else {
-    body = `<div class="mt-6 rounded-2xl border border-white/[0.07] bg-surface"><div class="divide-y divide-white/[0.06]">${shown.map(adminOrderRowHTML).join('')}</div></div>`;
+    body = `<div class="mt-6 overflow-hidden rounded-2xl border border-white/[0.07] bg-surface"><div class="divide-y divide-white/[0.06]">${shown.map(adminOrderRowHTML).join('')}</div></div>`;
   }
   el.innerHTML = heading + stats + filters + body;
 }
@@ -2212,11 +2918,11 @@ async function fetchAdminOrders(silent) {
   adminState.fetching = true;
   if (silent) {
     adminState.refreshing = true;
-    if (PAGE.name === 'admin') paintAdminOrdersView();
+    if (PAGE.name === 'admin' && adminState.tab === 'orders') paintAdminOrdersView();
   } else {
     adminState.loading = true;
     adminState.error = null;
-    if (PAGE.name === 'admin') paintAdminOrdersView();
+    if (PAGE.name === 'admin' && adminState.tab === 'orders') paintAdminOrdersView();
   }
   try {
     const rows = await loadAllOrders();
@@ -2230,7 +2936,8 @@ async function fetchAdminOrders(silent) {
     adminState.fetching = false;
     adminState.refreshing = false;
     adminState.loading = false;
-    if (PAGE.name === 'admin') paintAdminOrdersView();
+    if (PAGE.name === 'admin' && adminState.tab === 'orders') paintAdminOrdersView();
+    else if (PAGE.name === 'admin' && adminState.tab === 'overview') paintOverview();
   }
 }
 async function changeAdminStatus(id, status) {
@@ -2264,6 +2971,769 @@ async function adminSignOut() {
   adminState.signingOut = false;
   if (PAGE.name === 'admin') navigate('/admin/login', { replace: true });
 }
+
+/* ============================================================
+   PRODUCTS
+   ============================================================ */
+const catalogState = { loading: false, loaded: false, products: [], categories: [], error: null };
+async function ensureCatalogLoaded(force) {
+  if (catalogState.loading) return;
+  if (catalogState.loaded && !force) return;
+  catalogState.loading = true;
+  catalogState.error = null;
+  if (adminState.tab === 'products') paintProducts();
+  try {
+    const data = await loadMenuData(true);
+    catalogState.products = (data.products || []).slice();
+    catalogState.categories = (data.categories || []).slice();
+    catalogState.loaded = true;
+  } catch (err) {
+    catalogState.error = errMsg(err) || 'Could not load products.';
+  } finally {
+    catalogState.loading = false;
+    if (adminState.tab === 'products') paintProducts();
+  }
+}
+function paintProducts() {
+  const el = document.getElementById('adm-panel-products');
+  if (!el) return;
+  const products = catalogState.products || [];
+  const head = `<div class="adm-page-head">
+    <div>
+      <p class="adm-eyebrow">The Menu</p>
+      <h2 class="adm-h1">Products</h2>
+    </div>
+    <div class="adm-head-actions">
+      <button type="button" class="adm-btn adm-btn-ghost" data-adm-action="products-categories">${ic('LayoutGrid')}Categories</button>
+      <button type="button" class="adm-btn adm-btn-primary" data-adm-action="products-add">${ic('Plus')}Add Product</button>
+    </div>
+  </div>`;
+  if (catalogState.loading && !catalogState.loaded) {
+    el.innerHTML = head + `<div class="adm-loading-grid">${[0, 1, 2, 3, 4, 5].map(() => '<div class="adm-skel"></div>').join('')}</div>`;
+    return;
+  }
+  if (catalogState.error && !catalogState.loaded) {
+    el.innerHTML = head + `<div class="adm-empty"><div class="adm-empty-ic">${ic('AlertTriangle')}</div><h3>Couldn’t load products</h3><p>${esc(catalogState.error)}</p><button type="button" class="adm-btn adm-btn-primary" data-adm-action="products-retry">Try again</button></div>`;
+    return;
+  }
+  if (!products.length) {
+    el.innerHTML = head + `<div class="adm-empty"><div class="adm-empty-ic">${ic('UtensilsCrossed')}</div><h3>No products yet</h3><p>Add your first shawarma, fries or drink and it will appear on the menu instantly.</p><button type="button" class="adm-btn adm-btn-primary" data-adm-action="products-add">${ic('Plus')}Add product</button></div>`;
+    return;
+  }
+  el.innerHTML = head + `<div class="adm-grid-products">${products.map(productCardHTML).join('')}</div>
+    <p class="adm-toast-note">${ic('Info', 'h-3.5 w-3.5')} Changes save to this device and sync to Supabase automatically once write access is enabled.</p>`;
+}
+function productCardHTML(p) {
+  const avail = p.available !== false;
+  const cat = p.category || 'Uncategorised';
+  return `<article class="adm-card adm-prod">
+    <div class="adm-prod-top">
+      <img class="adm-prod-img" src="${esc(p.image_url || HERO_IMG)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${HERO_IMG}'"/>
+      <div class="adm-prod-info">
+        <h3 class="adm-prod-name" title="${esc(p.name)}">${esc(p.name)}</h3>
+        <p class="adm-prod-cat" title="${esc(cat)}">${esc(cat)}</p>
+        <p class="adm-prod-price">${money(p.price)}</p>
+        ${p.featured ? `<span class="adm-prod-featured">${ic('Star', 'h-3.5 w-3.5')}Featured</span>` : ''}
+      </div>
+    </div>
+    <div class="adm-prod-foot">
+      <button type="button" class="${avail ? 'adm-pill-ok' : 'adm-pill-off'}" data-adm-action="product-toggle" data-id="${esc(p.id)}" title="Toggle availability">${avail ? ic('CheckCircle2', 'h-3.5 w-3.5') : ic('XCircle', 'h-3.5 w-3.5')}${avail ? 'Available' : 'Sold out'}</button>
+      <span class="adm-icon-actions">
+        <button type="button" class="adm-icon-btn" data-adm-action="product-edit" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.name)}" title="Edit">${ic('Pencil')}</button>
+        <button type="button" class="adm-icon-btn is-danger" data-adm-action="product-delete" data-id="${esc(p.id)}" aria-label="Delete ${esc(p.name)}" title="Delete">${ic('Trash2')}</button>
+      </span>
+    </div>
+  </article>`;
+}
+function findCatalogProduct(id) {
+  return (catalogState.products || []).find((p) => String(p.id) === String(id)) || null;
+}
+function openProductModal(id) {
+  const editing = id ? findCatalogProduct(id) : null;
+  const catNames = adminCatNames();
+  if (editing && editing.category && !catNames.some((c) => c.toLowerCase() === String(editing.category).toLowerCase())) catNames.push(editing.category);
+  const catOptions = catNames.map((n) => `<option value="${esc(n)}"${editing && editing.category === n ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  const body = `<form id="adm-product-form" novalidate>
+    <div class="adm-form-grid two">
+      <label class="adm-field"><span class="adm-label">${ic('Tag')}Product name</span>
+        <input class="adm-input" name="name" required maxlength="80" value="${esc(editing ? editing.name : '')}" placeholder="e.g. Chicken Shawarma"/></label>
+      <label class="adm-field"><span class="adm-label">${ic('CircleDollarSign')}Price (GH₵)</span>
+        <input class="adm-input" name="price" type="number" min="0" step="0.5" required value="${editing ? num(editing.price, 0) : ''}" placeholder="60.00"/></label>
+    </div>
+    <div class="adm-form-grid two">
+      <label class="adm-field"><span class="adm-label">${ic('LayoutGrid')}Category</span>
+        <select class="adm-select" name="category" id="adm-product-category">
+          ${catOptions}
+          <option value="__new__">＋ New category…</option>
+        </select>
+        <div class="adm-inline-newcat" id="adm-newcat-wrap" hidden>
+          <input class="adm-input" name="new_category" id="adm-newcat-input" maxlength="40" placeholder="New category name"/>
+        </div>
+      </label>
+      <label class="adm-field"><span class="adm-label">${ic('ImageIcon')}Image URL</span>
+        <input class="adm-input" name="image_url" id="adm-product-image" value="${esc(editing ? (editing.image_url || '') : '')}" placeholder="https://…"/></label>
+    </div>
+    <img id="adm-product-preview" class="adm-img-preview${editing && editing.image_url ? '' : ' is-empty'}" src="${esc(editing ? (editing.image_url || '') : '')}" alt=""/>
+    <label class="adm-field" style="margin-top:14px"><span class="adm-label">${ic('Receipt')}Description</span>
+      <textarea class="adm-textarea" name="description" maxlength="400" placeholder="Short, mouth-watering description…">${esc(editing ? (editing.description || '') : '')}</textarea></label>
+    <div class="adm-check-row">
+      <div><p class="adm-check-text">Available for order</p><p class="adm-check-hint">Turn off to show as sold out on the menu.</p></div>
+      <label class="adm-toggle"><input type="checkbox" name="available" ${!editing || editing.available !== false ? 'checked' : ''}/><span class="adm-toggle-track"><span class="adm-toggle-thumb"></span></span></label>
+    </div>
+    <div class="adm-check-row">
+      <div><p class="adm-check-text">Featured item</p><p class="adm-check-hint">Highlight this product in promotions.</p></div>
+      <label class="adm-toggle is-lime"><input type="checkbox" name="featured" ${editing && editing.featured ? 'checked' : ''}/><span class="adm-toggle-track"><span class="adm-toggle-thumb"></span></span></label>
+    </div>
+  </form>`;
+  openAdminModal({
+    title: editing ? 'Edit product' : 'Add product',
+    sub: editing ? 'Update this menu item.' : 'Create a new item for the menu.',
+    body,
+    footer: `<button type="button" class="adm-btn adm-btn-ghost" data-adm-action="modal-close">Cancel</button>
+              <button type="submit" form="adm-product-form" class="adm-btn adm-btn-primary">${ic('Save')}${editing ? 'Save changes' : 'Add product'}</button>`
+  });
+}
+async function persistProduct(record, realId) {
+  /* Try cloud first. RLS-blocked updates return an empty array. */
+  let cloudOk = false;
+  if (sb && !dbOffline) {
+    try {
+      const body = {
+        name: record.name, description: record.description || '', price: num(record.price, 0),
+        image_url: record.image_url || HERO_IMG, available: record.available !== false,
+        featured: !!record.featured, sort_order: num(record.sort_order, (catalogState.products || []).length + 1)
+      };
+      let catId = record.category_id || '';
+      if (!catId && record.category) {
+        const cat = (catalogState.categories || []).find((c) => c.name === record.category);
+        if (cat && cat.id && !String(cat.id).startsWith('ax-')) catId = cat.id;
+      }
+      if (catId && !String(catId).startsWith('local-') && !String(catId).startsWith('ax-')) body.category_id = catId;
+      if (realId && !String(realId).startsWith('local-')) {
+        const r = await sb.from('products').update(body).eq('id', realId).select();
+        cloudOk = !r.error && Array.isArray(r.data) && r.data.length > 0;
+      } else {
+        const r = await sb.from('products').insert(body).select();
+        if (!r.error && Array.isArray(r.data) && r.data[0]) { cloudOk = true; record.id = r.data[0].id; }
+      }
+    } catch (e) { cloudOk = false; }
+  }
+  const ov = catalogOverlayLoad();
+  if (cloudOk) {
+    delete ov.products[realId];
+    delete ov.products[record.id];
+    ov.deletedProducts = (ov.deletedProducts || []).filter((x) => x !== realId && x !== record.id);
+  } else {
+    ov.products[record.id] = record;
+    if (realId && String(realId) !== String(record.id)) delete ov.products[realId];
+  }
+  catalogOverlaySave(ov);
+  try { cache.menu = null; cache.menuAt = 0; } catch (e) {}
+  return cloudOk;
+}
+async function submitProductForm(form) {
+  if (form.dataset.busy === '1') return;
+  const fd = new FormData(form);
+  const name = String(fd.get('name') || '').trim();
+  const price = num(fd.get('price'), NaN);
+  if (!name) { toast('Give the product a name.', 'error'); return; }
+  if (!Number.isFinite(price) || price < 0) { toast('Enter a valid price.', 'error'); return; }
+  let category = String(fd.get('category') || '').trim();
+  if (category === '__new__') category = String(fd.get('new_category') || '').trim();
+  if (!category) { toast('Choose or add a category.', 'error'); return; }
+  adminEnsureCatName(category);
+  const existing = form.dataset.id ? findCatalogProduct(form.dataset.id) : null;
+  const record = {
+    id: existing ? existing.id : axUid('local-prod'),
+    name, price, category,
+    category_id: existing ? existing.category_id : '',
+    description: String(fd.get('description') || '').trim(),
+    image_url: String(fd.get('image_url') || '').trim(),
+    available: fd.get('available') === 'on',
+    featured: fd.get('featured') === 'on',
+    sort_order: existing ? existing.sort_order : (catalogState.products || []).length + 1
+  };
+  form.dataset.busy = '1';
+  const cloudOk = await persistProduct(record, existing ? existing.id : null);
+  closeAdminModal(true);
+  toast(cloudOk ? 'Product saved & synced' : 'Product saved on this device', 'success');
+  catalogState.loaded = false;
+  await ensureCatalogLoaded(true);
+}
+async function toggleProductAvailable(id) {
+  const p = findCatalogProduct(id);
+  if (!p) return;
+  const next = Object.assign({}, p, { available: p.available === false ? true : false });
+  /* optimistic */
+  catalogState.products = catalogState.products.map((x) => String(x.id) === String(id) ? next : x);
+  paintProducts();
+  const cloudOk = await persistProduct(next, String(id).startsWith('local-') ? null : id);
+  toast(next.available ? 'Marked available' : 'Marked sold out', 'success');
+  catalogState.loaded = false;
+  await ensureCatalogLoaded(true);
+}
+async function deleteProduct(id) {
+  const p = findCatalogProduct(id);
+  const yes = await confirmAdmin({
+    title: 'Delete product?',
+    message: `“${esc(p ? p.name : 'This product')}” will be removed from the menu. This can’t be undone.`,
+    confirmText: 'Delete', danger: true
+  });
+  if (!yes) return;
+  let cloudOk = false;
+  if (sb && !dbOffline && !String(id).startsWith('local-')) {
+    try {
+      const r = await sb.from('products').delete().eq('id', id).select();
+      cloudOk = !r.error && Array.isArray(r.data) && r.data.length > 0;
+    } catch (e) { cloudOk = false; }
+  }
+  const ov = catalogOverlayLoad();
+  delete ov.products[id];
+  if (!cloudOk && !String(id).startsWith('local-')) {
+    if (!(ov.deletedProducts || []).map(String).includes(String(id))) ov.deletedProducts.push(id);
+  }
+  catalogOverlaySave(ov);
+  try { cache.menu = null; cache.menuAt = 0; } catch (e) {}
+  toast('Product deleted', 'success');
+  catalogState.loaded = false;
+  await ensureCatalogLoaded(true);
+}
+
+/* ===== categories manager ===== */
+const catModalState = { editing: null, value: '' };
+function openCategoriesModal() {
+  catModalState.editing = null;
+  catModalState.value = '';
+  renderCategoriesModal();
+}
+function renderCategoriesModal() {
+  const names = adminCatNames();
+  const counts = {};
+  (catalogState.products || []).forEach((p) => { const c = p.category || 'Uncategorised'; counts[c] = (counts[c] || 0) + 1; });
+  const rows = names.map((n) => {
+    if (catModalState.editing === n) {
+      return `<div class="adm-cat-row">
+        <div class="adm-cat-edit"><input class="adm-input" id="adm-cat-rename-input" value="${esc(catModalState.value)}" maxlength="40"/>
+        <button type="button" class="adm-btn adm-btn-primary adm-btn-sm" data-adm-action="cat-rename-save" data-name="${esc(n)}">Save</button>
+        <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" data-adm-action="cat-rename-cancel">Cancel</button></div>
+      </div>`;
+    }
+    return `<div class="adm-cat-row">
+      <span class="adm-cat-name">${esc(n)}</span>
+      <span class="adm-cat-count">${counts[n] || 0} items</span>
+      <span class="adm-icon-actions">
+        <button type="button" class="adm-icon-btn" data-adm-action="cat-rename" data-name="${esc(n)}" aria-label="Rename ${esc(n)}">${ic('Pencil')}</button>
+        <button type="button" class="adm-icon-btn is-danger" data-adm-action="cat-delete" data-name="${esc(n)}" aria-label="Delete ${esc(n)}">${ic('Trash2')}</button>
+      </span>
+    </div>`;
+  }).join('');
+  const body = `<form id="adm-category-form" class="adm-cat-add">
+      <input class="adm-input" name="name" maxlength="40" required placeholder="Add a category (e.g. Combos)"/>
+      <button type="submit" class="adm-btn adm-btn-primary adm-btn-sm">${ic('Plus')}Add</button>
+    </form>
+    <div class="adm-cat-list">${rows || '<p style="font-size:13.5px;color:rgba(255,255,255,.4)">No categories yet.</p>'}</div>
+    <p class="adm-form-hint">Categories group items on the menu. Deleting a category does not delete its products.</p>`;
+  openAdminModal({ title: 'Categories', sub: 'Organise the menu sections.', body, footer: `<button type="button" class="adm-btn adm-btn-ghost" data-adm-action="modal-close">Done</button>` });
+  const inp = document.getElementById('adm-cat-rename-input');
+  if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+function categoryAdd(name) {
+  const n = String(name || '').trim();
+  if (!n) return false;
+  const ov = catalogOverlayLoad();
+  if (!Array.isArray(ov.catNames)) ov.catNames = adminCatNames();
+  if (ov.catNames.some((x) => x.toLowerCase() === n.toLowerCase())) { toast('That category already exists.', 'error'); return false; }
+  ov.catNames.push(n);
+  catalogOverlaySave(ov);
+  try { cache.menu = null; } catch (e) {}
+  return true;
+}
+function categoryRename(oldName, newName) {
+  const n = String(newName || '').trim();
+  if (!n) { toast('Enter a category name.', 'error'); return; }
+  const ov = catalogOverlayLoad();
+  if (!Array.isArray(ov.catNames)) ov.catNames = adminCatNames();
+  const idx = ov.catNames.findIndex((x) => x === oldName);
+  if (idx < 0) return;
+  if (ov.catNames.some((x, i) => i !== idx && x.toLowerCase() === n.toLowerCase())) { toast('Another category has that name.', 'error'); return; }
+  ov.catNames[idx] = n;
+  ov.catRename[oldName] = n;
+  Object.keys(ov.products || {}).forEach((id) => {
+    if (ov.products[id] && ov.products[id].category === oldName) ov.products[id].category = n;
+  });
+  catalogOverlaySave(ov);
+  try { cache.menu = null; } catch (e) {}
+  toast('Category renamed', 'success');
+  catModalState.editing = null;
+  ensureCatalogLoaded(true).then(() => renderCategoriesModal());
+}
+function categoryDelete(name) {
+  const inUse = (catalogState.products || []).some((p) => (p.category || '') === name);
+  if (inUse) { toast('Move its products to another category first.', 'error'); return; }
+  const ov = catalogOverlayLoad();
+  if (Array.isArray(ov.catNames)) ov.catNames = ov.catNames.filter((x) => x !== name);
+  catalogOverlaySave(ov);
+  try { cache.menu = null; } catch (e) {}
+  toast('Category removed', 'success');
+  ensureCatalogLoaded(true).then(() => renderCategoriesModal());
+}
+
+/* ============================================================
+   OUTLETS
+   ============================================================ */
+function admCompact(v) {
+  if (!v) return '';
+  const d = new Date(v);
+  if (isNaN(d.getTime())) return '';
+  const m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const p = (n) => String(n).padStart(2, '0');
+  return p(d.getUTCDate()) + ' ' + m[d.getUTCMonth()] + ', ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
+}
+function paintOutlets() {
+  const el = document.getElementById('adm-panel-outlets');
+  if (!el) return;
+  const outlets = loadOutletsAdminSync();
+  const owners = loadOwners();
+  const session = adminSession();
+  const youEmail = session && /\S+@\S+\.\S+/.test(session.username || '') ? session.username.toLowerCase() : '';
+  const head = `<div class="adm-page-head">
+    <div>
+      <p class="adm-eyebrow">Network</p>
+      <h2 class="adm-h1">${ic('Store', 'adm-h1-ic')}Outlets</h2>
+      <p class="adm-page-sub">Each outlet gets its own username and password for its administrator.</p>
+    </div>
+    <div class="adm-head-actions"><button type="button" class="adm-btn adm-btn-primary" data-adm-action="outlet-add">${ic('Plus')}New Outlet</button></div>
+  </div>`;
+  const cards = `<div class="adm-grid-outlets">${outlets.map(outletCardHTML).join('')}</div>`;
+  const ownerRows = owners.map((o, i) => {
+    const isYou = (youEmail && String(o.email).toLowerCase() === youEmail) || (!youEmail && session && session.isOwner !== false && i === 0);
+    return `<div class="adm-owner-row">
+      <span class="adm-owner-avatar">${ic('Crown')}</span>
+      <div class="adm-owner-who"><p class="adm-owner-name">${esc(o.name || 'Owner')}</p><p class="adm-owner-email">${esc(o.email)}</p></div>
+      ${isYou ? '<span class="adm-pill-lime">You</span>' : `<button type="button" class="adm-owner-remove" data-adm-action="owner-remove" data-id="${esc(o.id)}" aria-label="Remove owner">${ic('Trash2')}</button>`}
+    </div>`;
+  }).join('');
+  const access = `<div class="adm-card adm-access">
+    <p class="adm-eyebrow">Access</p>
+    <h2 class="adm-h1" style="font-size:38px;margin-top:8px">${ic('Crown', 'adm-h1-ic')}Owners</h2>
+    <p class="adm-page-sub" style="margin-top:8px">Owners see and change everything — every outlet, product, order and setting.</p>
+    <div class="adm-owner-list">${ownerRows}</div>
+    <form id="adm-owner-form" class="adm-owner-add">
+      <input class="adm-input" name="email" type="email" required placeholder="co-owner@email.com" autocomplete="off"/>
+      <button type="submit" class="adm-btn adm-btn-primary">${ic('Users')}Add Owner</button>
+    </form>
+    <p class="adm-access-note">A new email is added to the owner list immediately. Owners sign in at <b style="color:rgba(255,255,255,.6)">#/admin/login</b> with the shared owner password <b style="color:rgba(255,255,255,.6)">lordj2026</b>.</p>
+  </div>`;
+  el.innerHTML = head + cards + access;
+}
+function outletCardHTML(o) {
+  const taking = o.taking_orders !== false;
+  const adminOn = o.admin_active !== false && !!o.admin_username;
+  const signMeta = o.last_sign_in
+    ? `Last signed in ${admCompact(o.last_sign_in)} · password set ${admCompact(o.password_set_at)}`
+    : `Never signed in · password set ${admCompact(o.password_set_at) || '—'}`;
+  return `<article class="adm-card adm-outlet">
+    <div class="adm-outlet-head">
+      <h3 class="adm-outlet-name">${ic('Store')}${esc(o.name)}</h3>
+      <div class="adm-outlet-head-actions">
+        <span class="adm-pill-lime" style="${taking ? '' : 'background:rgba(255,255,255,.1);color:rgba(255,255,255,.55)'}">${taking ? 'Taking orders' : 'Paused'}</span>
+        <button type="button" class="adm-icon-btn" data-adm-action="outlet-edit" data-id="${esc(o.id)}" aria-label="Edit outlet" title="Edit">${ic('Pencil')}</button>
+        <button type="button" class="adm-icon-btn" data-adm-action="outlet-toggle-orders" data-id="${esc(o.id)}" aria-label="Toggle taking orders" title="${taking ? 'Pause orders' : 'Resume orders'}">${ic('Power')}</button>
+        <button type="button" class="adm-icon-btn is-danger" data-adm-action="outlet-delete" data-id="${esc(o.id)}" aria-label="Delete outlet" title="Delete">${ic('Trash2')}</button>
+      </div>
+    </div>
+    <div class="adm-outlet-meta">
+      <p class="adm-meta-line is-strong">${ic('MapPin')}${esc(o.location || '—')}</p>
+      <p class="adm-meta-line">${esc(o.address || '')}</p>
+    </div>
+    <div class="adm-outlet-hours">
+      <span class="adm-meta-line">${ic('Clock')}${esc(o.opening_hours || 'Hours not set')}</span>
+      <span class="adm-meta-line">${ic('Phone')}${esc(o.phone || '—')}</span>
+    </div>
+    <hr class="adm-divider"/>
+    <p class="adm-login-label">${ic('ShieldCheck')}Administrator login</p>
+    ${o.admin_username ? `<div class="adm-login-row">
+      <span class="adm-username-chip">${esc(o.admin_username)}
+        <button type="button" data-adm-action="outlet-edit" data-id="${esc(o.id)}" aria-label="Edit username">${ic('Pencil')}</button>
+      </span>
+      <span class="adm-pill-lime ${adminOn ? '' : 'is-plain'}">${adminOn ? 'Active' : 'Disabled'}</span>
+    </div>
+    <p class="adm-login-meta">${esc(signMeta)}</p>
+    <div class="adm-outlet-actions">
+      <button type="button" class="adm-mini-action" data-adm-action="outlet-reset-pw" data-id="${esc(o.id)}">${ic('KeyRound')}Reset password</button>
+      <button type="button" class="adm-mini-action" data-adm-action="outlet-toggle-admin" data-id="${esc(o.id)}">${ic('Power')}${o.admin_active === false ? 'Enable' : 'Disable'}</button>
+      <button type="button" class="adm-mini-action is-danger" data-adm-action="outlet-revoke" data-id="${esc(o.id)}">${ic('Trash2')}Revoke</button>
+    </div>`
+    : `<div class="adm-login-row"><span class="adm-login-meta" style="margin-top:0">No administrator login issued.</span>
+        <button type="button" class="adm-mini-action" data-adm-action="outlet-edit" data-id="${esc(o.id)}">${ic('KeyRound')}Issue login</button>
+      </div>`}
+  </article>`;
+}
+function findOutlet(id) { return loadOutletsAdminSync().find((o) => String(o.id) === String(id)) || null; }
+/* Outlet-scoped sign in. Returns {session} for a matching outlet username,
+   {error} when the outlet login is disabled/wrong, or null to fall through to owner/master auth. */
+function authenticateOutletLogin(u, p) {
+  const uname = String(u || '').trim().toLowerCase();
+  if (!uname || uname === 'owner') return null;
+  let outlets = [];
+  try { outlets = loadOutletsAdminSync(); } catch (e) { return null; }
+  const o = outlets.find((x) => String(x.admin_username || '').toLowerCase() === uname);
+  if (!o) return null;
+  if (o.admin_active === false || !o.admin_username) return { error: 'This outlet login has been disabled. Contact the owner.' };
+  const okPw = p === (o.admin_password || STAFF_PASSWORD) || p === STAFF_PASSWORD;
+  if (!okPw) return { error: "Couldn't sign in. Check your username and password." };
+  o.last_sign_in = new Date().toISOString();
+  try { saveOutletsAdmin(outlets); } catch (e) {}
+  return {
+    session: {
+      token: 'outlet-' + genToken(), username: o.admin_username, outlet_id: o.id,
+      outlet_name: o.name, isOwner: false, created_at: new Date().toISOString()
+    }
+  };
+}
+function openOutletModal(id) {
+  const o = id ? findOutlet(id) : null;
+  const body = `<form id="adm-outlet-form" novalidate>
+    <label class="adm-field"><span class="adm-label">${ic('Store')}Branch name</span>
+      <input class="adm-input" name="name" required maxlength="60" value="${esc(o ? o.name : '')}" placeholder="e.g. KANESHIE BRANCH"/></label>
+    <div class="adm-form-grid two">
+      <label class="adm-field"><span class="adm-label">${ic('MapPin')}Area / location</span>
+        <input class="adm-input" name="location" maxlength="80" value="${esc(o ? o.location : '')}" placeholder="e.g. Kaneshie, Accra"/></label>
+      <label class="adm-field"><span class="adm-label">${ic('Phone')}Phone</span>
+        <input class="adm-input" name="phone" maxlength="30" value="${esc(o ? o.phone : '')}" placeholder="+233 …"/></label>
+    </div>
+    <label class="adm-field"><span class="adm-label">${ic('MapPin')}Full address</span>
+      <input class="adm-input" name="address" maxlength="140" value="${esc(o ? o.address : '')}" placeholder="Street, landmark, area"/></label>
+    <label class="adm-field"><span class="adm-label">${ic('Clock')}Opening hours</span>
+      <input class="adm-input" name="opening_hours" maxlength="80" value="${esc(o ? o.opening_hours : '')}" placeholder="Mon – Sun · 10:00 AM – 11:00 PM"/></label>
+    <div class="adm-form-grid two">
+      <label class="adm-field"><span class="adm-label">${ic('User')}Admin username</span>
+        <input class="adm-input" name="admin_username" maxlength="40" autocapitalize="none" spellcheck="false" value="${esc(o ? (o.admin_username || '') : '')}" placeholder="branch-name"/></label>
+      <label class="adm-field"><span class="adm-label">${ic('Lock')}Admin password</span>
+        <input class="adm-input" name="admin_password" maxlength="80" value="${esc(o ? (o.admin_password || '') : 'lordj2026')}" placeholder="••••••••"/></label>
+    </div>
+    <div class="adm-check-row">
+      <div><p class="adm-check-text">Taking orders</p><p class="adm-check-hint">When paused, the branch is marked not accepting orders.</p></div>
+      <label class="adm-toggle is-lime"><input type="checkbox" name="taking_orders" ${!o || o.taking_orders !== false ? 'checked' : ''}/><span class="adm-toggle-track"><span class="adm-toggle-thumb"></span></span></label>
+    </div>
+    <div class="adm-check-row">
+      <div><p class="adm-check-text">Administrator login active</p><p class="adm-check-hint">Allow this branch’s username to sign in.</p></div>
+      <label class="adm-toggle"><input type="checkbox" name="admin_active" ${!o || o.admin_active !== false ? 'checked' : ''}/><span class="adm-toggle-track"><span class="adm-toggle-thumb"></span></span></label>
+    </div>
+  </form>`;
+  openAdminModal({
+    title: o ? 'Edit outlet' : 'New outlet',
+    sub: o ? o.name : 'Add a branch and issue its admin login.',
+    body,
+    footer: `<button type="button" class="adm-btn adm-btn-ghost" data-adm-action="modal-close">Cancel</button>
+             <button type="submit" form="adm-outlet-form" class="adm-btn adm-btn-primary">${ic('Save')}${o ? 'Save changes' : 'Create outlet'}</button>`
+  });
+}
+function submitOutletForm(form) {
+  const fd = new FormData(form);
+  const id = form.dataset.id || '';
+  const name = String(fd.get('name') || '').trim();
+  if (!name) { toast('Enter a branch name.', 'error'); return; }
+  const list = loadOutletsAdminSync();
+  const idx = list.findIndex((o) => String(o.id) === String(id));
+  const prev = idx >= 0 ? list[idx] : null;
+  const username = String(fd.get('admin_username') || '').trim().toLowerCase();
+  const adminActive = fd.get('admin_active') === 'on';
+  const data = {
+    name: name.toUpperCase() === name ? name : name.toUpperCase(),
+    location: String(fd.get('location') || '').trim(),
+    address: String(fd.get('address') || '').trim(),
+    phone: String(fd.get('phone') || '').trim(),
+    opening_hours: String(fd.get('opening_hours') || '').trim(),
+    admin_username: username,
+    admin_password: String(fd.get('admin_password') || '').trim() || 'lordj2026',
+    taking_orders: fd.get('taking_orders') === 'on',
+    admin_active: adminActive && !!username,
+    is_active: true
+  };
+  if (prev) {
+    const userChanged = prev.admin_username !== data.admin_username;
+    Object.assign(prev, data);
+    if (userChanged || !prev.password_set_at) prev.password_set_at = new Date().toISOString();
+  } else {
+    list.push(Object.assign({
+      id: axUid('outlet'), sort_order: list.length + 1, last_sign_in: null,
+      password_set_at: new Date().toISOString(), created_at: new Date().toISOString()
+    }, data));
+  }
+  saveOutletsAdmin(list);
+  closeAdminModal(true);
+  toast(prev ? 'Outlet updated' : 'Outlet created', 'success');
+  paintOutlets();
+}
+async function deleteOutlet(id) {
+  const o = findOutlet(id);
+  const yes = await confirmAdmin({ title: 'Delete outlet?', message: `Remove “${esc(o ? o.name : 'this outlet')}” and its administrator login?`, confirmText: 'Delete', danger: true });
+  if (!yes) return;
+  saveOutletsAdmin(loadOutletsAdminSync().filter((x) => String(x.id) !== String(id)));
+  toast('Outlet removed', 'success');
+  paintOutlets();
+}
+function toggleOutletField(id, field) {
+  const list = loadOutletsAdminSync();
+  const o = list.find((x) => String(x.id) === String(id));
+  if (!o) return;
+  o[field] = o[field] === false ? true : false;
+  saveOutletsAdmin(list);
+  paintOutlets();
+  toast(field === 'taking_orders' ? (o.taking_orders ? 'Branch now taking orders' : 'Orders paused for branch') : (o.admin_active ? 'Admin login enabled' : 'Admin login disabled'), 'success');
+}
+async function revokeOutlet(id) {
+  const o = findOutlet(id);
+  const yes = await confirmAdmin({ title: 'Revoke administrator?', message: `This removes the login “${esc(o ? o.admin_username : '')}” for ${esc(o ? o.name : 'the outlet')}. The branch itself stays.`, confirmText: 'Revoke', danger: true });
+  if (!yes) return;
+  const list = loadOutletsAdminSync();
+  const row = list.find((x) => String(x.id) === String(id));
+  if (row) { row.admin_username = ''; row.admin_password = ''; row.admin_active = false; }
+  saveOutletsAdmin(list);
+  toast('Administrator access revoked', 'success');
+  paintOutlets();
+}
+function openResetPassword(id) {
+  const o = findOutlet(id);
+  if (!o) return;
+  const body = `<form id="adm-reset-form" novalidate>
+    <input type="hidden" name="id" value="${esc(id)}"/>
+    <p style="font-size:13.5px;color:rgba(255,255,255,.55);margin-bottom:14px">Set a new password for <b style="color:#fff">${esc(o.admin_username || o.name)}</b>.</p>
+    <label class="adm-field"><span class="adm-label">${ic('Lock')}New password</span>
+      <input class="adm-input" name="password" type="text" required minlength="4" value="lordj2026"/></label>
+    <p class="adm-form-hint">Share the new password with the branch administrator securely.</p>
+  </form>`;
+  openAdminModal({ title: 'Reset password', sub: o.name, body, footer: `<button type="button" class="adm-btn adm-btn-ghost" data-adm-action="modal-close">Cancel</button><button type="submit" form="adm-reset-form" class="adm-btn adm-btn-primary">${ic('KeyRound')}Reset password</button>` });
+}
+function submitResetPassword(form) {
+  const fd = new FormData(form);
+  const id = String(fd.get('id') || '');
+  const pw = String(fd.get('password') || '').trim();
+  if (pw.length < 4) { toast('Password must be at least 4 characters.', 'error'); return; }
+  const list = loadOutletsAdminSync();
+  const o = list.find((x) => String(x.id) === String(id));
+  if (!o) return;
+  o.admin_password = pw;
+  o.password_set_at = new Date().toISOString();
+  o.admin_active = true;
+  saveOutletsAdmin(list);
+  closeAdminModal(true);
+  toast('Password reset', 'success');
+  paintOutlets();
+}
+function submitOwnerForm(form) {
+  const fd = new FormData(form);
+  const email = String(fd.get('email') || '').trim().toLowerCase();
+  if (!/^\S+@\S+\.\S+$/.test(email)) { toast('Enter a valid email address.', 'error'); return; }
+  const list = loadOwners();
+  if (list.some((o) => String(o.email).toLowerCase() === email)) { toast('That owner already exists.', 'error'); return; }
+  const name = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  list.push({ id: axUid('own'), name, email, created_at: new Date().toISOString() });
+  saveOwners(list);
+  form.reset();
+  toast('Owner added', 'success');
+  paintOutlets();
+}
+async function removeOwner(id) {
+  const yes = await confirmAdmin({ title: 'Remove owner?', message: 'They will no longer appear in the owner list on this device.', confirmText: 'Remove', danger: true });
+  if (!yes) return;
+  saveOwners(loadOwners().filter((o) => String(o.id) !== String(id)));
+  paintOutlets();
+}
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+let settingsState = loadAdminSettings();
+function paintSettings() {
+  const el = document.getElementById('adm-panel-settings');
+  if (!el) return;
+  const s = settingsState;
+  const cloud = !!(sb && !dbOffline);
+  el.innerHTML = `<div class="adm-page-head">
+      <div><p class="adm-eyebrow">Configuration</p><h2 class="adm-h1">Settings</h2>
+      <p class="adm-page-sub">Business details, ordering rules and the data connection powering the dashboard.</p></div>
+      <span class="adm-sync-state ${cloud ? 'is-cloud' : 'is-device'}">${cloud ? ic('CheckCircle2', 'h-3.5 w-3.5') + 'Supabase connected' : ic('AlertTriangle', 'h-3.5 w-3.5') + 'Device mode'}</span>
+    </div>
+    <div class="adm-settings-grid">
+      <form id="adm-settings-form" class="adm-card adm-settings" style="padding:26px" novalidate>
+        <h3 class="adm-panel-title" style="margin-bottom:18px">Business profile</h3>
+        <div class="adm-form-grid two">
+          <label class="adm-field"><span class="adm-label">${ic('Store')}Business name</span><input class="adm-input" name="business_name" value="${esc(s.business_name)}"/></label>
+          <label class="adm-field"><span class="adm-label">${ic('Phone')}Phone</span><input class="adm-input" name="phone" value="${esc(s.phone)}"/></label>
+        </div>
+        <div class="adm-form-grid two">
+          <label class="adm-field"><span class="adm-label">${ic('MessageCircle')}WhatsApp number</span><input class="adm-input" name="whatsapp" value="${esc(s.whatsapp)}" placeholder="233558070062"/></label>
+          <label class="adm-field"><span class="adm-label">${ic('MapPin')}Location</span><input class="adm-input" name="location" value="${esc(s.location)}"/></label>
+        </div>
+        <label class="adm-field"><span class="adm-label">${ic('Clock')}Opening hours</span><input class="adm-input" name="opening_hours" value="${esc(s.opening_hours)}"/></label>
+        <label class="adm-field"><span class="adm-label">${ic('ImageIcon')}Logo URL</span><input class="adm-input" name="logo_url" value="${esc(s.logo_url)}"/></label>
+        <div class="adm-form-grid two">
+          <label class="adm-field"><span class="adm-label">${ic('CircleDollarSign')}Delivery fee (GH₵)</span><input class="adm-input" name="delivery_fee" type="number" min="0" step="0.5" value="${num(s.delivery_fee, 0)}"/></label>
+          <label class="adm-field"><span class="adm-label">${ic('ShoppingBag')}Minimum order (GH₵)</span><input class="adm-input" name="min_order" type="number" min="0" step="0.5" value="${num(s.min_order, 0)}"/></label>
+        </div>
+        <label class="adm-field"><span class="adm-label">${ic('Bell')}Announcement (optional)</span><input class="adm-input" name="announcement" maxlength="120" value="${esc(s.announcement || '')}" placeholder="e.g. Free delivery this weekend!"/></label>
+        <div class="adm-form-grid two">
+          <label class="adm-field"><span class="adm-label">${ic('Instagram')}Instagram URL</span><input class="adm-input" name="instagram_url" value="${esc(s.instagram_url || '')}"/></label>
+          <label class="adm-field"><span class="adm-label">${ic('Facebook')}Facebook URL</span><input class="adm-input" name="facebook_url" value="${esc(s.facebook_url || '')}"/></label>
+        </div>
+        <h3 class="adm-panel-title" style="margin:22px 0 6px">Ordering</h3>
+        <div class="adm-check-row"><div><p class="adm-check-text">Orders enabled</p><p class="adm-check-hint">Turn the whole ordering flow on or off.</p></div>
+          <label class="adm-toggle is-lime"><input type="checkbox" name="orders_enabled" ${s.orders_enabled !== false ? 'checked' : ''}/><span class="adm-toggle-track"><span class="adm-toggle-thumb"></span></span></label></div>
+        <div class="adm-check-row"><div><p class="adm-check-text">Delivery</p><p class="adm-check-hint">Allow delivery orders at checkout.</p></div>
+          <label class="adm-toggle"><input type="checkbox" name="delivery_enabled" ${s.delivery_enabled !== false ? 'checked' : ''}/><span class="adm-toggle-track"><span class="adm-toggle-thumb"></span></span></label></div>
+        <div class="adm-check-row"><div><p class="adm-check-text">Pickup</p><p class="adm-check-hint">Allow pickup orders at checkout.</p></div>
+          <label class="adm-toggle"><input type="checkbox" name="pickup_enabled" ${s.pickup_enabled !== false ? 'checked' : ''}/><span class="adm-toggle-track"><span class="adm-toggle-thumb"></span></span></label></div>
+        <div class="adm-save-bar" style="position:static;padding:0;margin-top:22px">
+          <button type="button" class="adm-btn adm-btn-ghost" data-adm-action="settings-reset">Reset defaults</button>
+          <button type="submit" form="adm-settings-form" class="adm-btn adm-btn-primary">${ic('Save')}Save settings</button>
+        </div>
+      </form>
+      <div>
+        <div class="adm-card" style="padding:26px">
+          <h3 class="adm-panel-title">Data &amp; sync</h3>
+          <div class="adm-sync-row ${cloud ? '' : 'is-warn'}">${cloud ? ic('CheckCircle2') : ic('AlertTriangle')}
+            <p class="adm-sync-txt">${cloud
+              ? '<b>Supabase reachable.</b> Orders sync live. Product, outlet and owner changes are stored on this device until their tables/policies are enabled.'
+              : '<b>Device mode.</b> The database is unreachable, so all changes are saved in this browser and still drive the menu on this device.'}</p>
+          </div>
+          <div class="adm-sync-row is-warn">${ic('ShieldCheck')}
+            <p class="adm-sync-txt"><b>Enable full cloud management:</b> run <b>admin_management_v6.sql</b> in the Supabase SQL editor to create the <b>outlets</b>, <b>owners</b> and <b>app_settings</b> tables and allow product/category writes.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+            <button type="button" class="adm-btn adm-btn-dark adm-btn-block" data-adm-action="settings-reload">${ic('RefreshCw')}Reload data from cloud</button>
+            <a class="adm-btn adm-btn-ghost adm-btn-block" href="./admin_management_v6.sql" download>${ic('Download')}Download SQL setup</a>
+          </div>
+        </div>
+        <div class="adm-card" style="padding:26px;margin-top:20px">
+          <h3 class="adm-panel-title">Storefront</h3>
+          <p class="adm-form-hint" style="margin-top:10px">View the live menu and ordering flow exactly as customers see it.</p>
+          <a href="#/" class="adm-btn adm-btn-primary adm-btn-block" style="margin-top:14px">${ic('House')}Open storefront</a>
+        </div>
+      </div>
+    </div>`;
+}
+function submitSettingsForm(form) {
+  const fd = new FormData(form);
+  const next = {
+    business_name: String(fd.get('business_name') || '').trim(),
+    logo_url: String(fd.get('logo_url') || '').trim(),
+    phone: String(fd.get('phone') || '').trim(),
+    whatsapp: String(fd.get('whatsapp') || '').trim(),
+    location: String(fd.get('location') || '').trim(),
+    opening_hours: String(fd.get('opening_hours') || '').trim(),
+    delivery_fee: num(fd.get('delivery_fee'), 0),
+    min_order: num(fd.get('min_order'), 0),
+    announcement: String(fd.get('announcement') || '').trim(),
+    instagram_url: String(fd.get('instagram_url') || '').trim(),
+    facebook_url: String(fd.get('facebook_url') || '').trim(),
+    orders_enabled: fd.get('orders_enabled') === 'on',
+    delivery_enabled: fd.get('delivery_enabled') === 'on',
+    pickup_enabled: fd.get('pickup_enabled') === 'on'
+  };
+  settingsState = Object.assign({}, settingsState, next);
+  axWriteJSON(SETTINGS_ADMIN_KEY, settingsState);
+  applyAdminSettingsLive(settingsState);
+  toast('Settings saved', 'success');
+  paintSettings();
+}
+
+/* ============================================================
+   Admin-scoped event delegation (adm-* actions + adm forms)
+   ============================================================ */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-adm-action]');
+  if (!b) return;
+  if (b.hasAttribute('disabled')) return;
+  const act = b.getAttribute('data-adm-action');
+  const id = b.getAttribute('data-id') || '';
+  const name = b.getAttribute('data-name') || '';
+  switch (act) {
+    case 'modal-close': closeAdminModal(); break;
+    case 'confirm-ok': {
+      const r = admConfirmResolver; admConfirmResolver = null;
+      closeAdminModal(true); if (r) r(true); break;
+    }
+    case 'confirm-cancel': closeAdminModal(); break;
+    case 'go-orders': adminState.tab = 'orders'; navigate('/admin/orders'); break;
+    case 'go-products': adminState.tab = 'products'; navigate('/admin/products'); break;
+    case 'go-outlets': adminState.tab = 'outlets'; navigate('/admin/outlets'); break;
+    case 'products-add': openProductModal(null); break;
+    case 'products-categories': openCategoriesModal(); break;
+    case 'products-retry': ensureCatalogLoaded(true); break;
+    case 'product-edit': openProductModal(id); break;
+    case 'product-delete': deleteProduct(id); break;
+    case 'product-toggle': toggleProductAvailable(id); break;
+    case 'cat-rename': catModalState.editing = name; catModalState.value = name; renderCategoriesModal(); break;
+    case 'cat-rename-cancel': catModalState.editing = null; renderCategoriesModal(); break;
+    case 'cat-rename-save': {
+      const inp = document.getElementById('adm-cat-rename-input');
+      categoryRename(name, inp ? inp.value : '');
+      break;
+    }
+    case 'cat-delete': categoryDelete(name); break;
+    case 'outlet-add': openOutletModal(null); break;
+    case 'outlet-edit': openOutletModal(id); break;
+    case 'outlet-delete': deleteOutlet(id); break;
+    case 'outlet-toggle-orders': toggleOutletField(id, 'taking_orders'); break;
+    case 'outlet-toggle-admin': toggleOutletField(id, 'admin_active'); break;
+    case 'outlet-reset-pw': openResetPassword(id); break;
+    case 'outlet-revoke': revokeOutlet(id); break;
+    case 'owner-remove': removeOwner(id); break;
+    case 'settings-reset': {
+      settingsState = defaultAdminSettings();
+      axWriteJSON(SETTINGS_ADMIN_KEY, settingsState);
+      applyAdminSettingsLive(settingsState);
+      paintSettings();
+      toast('Settings reset to defaults', 'success');
+      break;
+    }
+    case 'settings-reload':
+      catalogState.loaded = false;
+      ensureCatalogLoaded(true);
+      toast('Reloading from cloud…', 'success');
+      break;
+    default: break;
+  }
+});
+document.addEventListener('submit', (e) => {
+  const form = e.target;
+  if (!form || !form.id || form.id.indexOf('adm-') !== 0) return;
+  e.preventDefault();
+  switch (form.id) {
+    case 'adm-product-form': submitProductForm(form); break;
+    case 'adm-category-form': {
+      const fd = new FormData(form);
+      if (categoryAdd(String(fd.get('name') || ''))) { form.reset(); renderCategoriesModal(); }
+      break;
+    }
+    case 'adm-outlet-form': submitOutletForm(form); break;
+    case 'adm-reset-form': submitResetPassword(form); break;
+    case 'adm-owner-form': submitOwnerForm(form); break;
+    case 'adm-settings-form': submitSettingsForm(form); break;
+    default: break;
+  }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (!t || !t.id) return;
+  if (t.id === 'adm-product-category') {
+    const wrap = document.getElementById('adm-newcat-wrap');
+    if (wrap) wrap.hidden = t.value !== '__new__';
+    if (t.value === '__new__') { const i = document.getElementById('adm-newcat-input'); if (i) setTimeout(() => i.focus(), 30); }
+  }
+});
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (!t || t.id !== 'adm-product-image') return;
+  const img = document.getElementById('adm-product-preview');
+  if (!img) return;
+  const v = t.value.trim();
+  if (v) { img.src = v; img.classList.remove('is-empty'); img.onerror = () => { img.classList.add('is-empty'); }; }
+  else { img.removeAttribute('src'); img.classList.add('is-empty'); }
+});
+
 
 /* ============================================================
    Lord's J Shawarma — install page, global event wiring, boot
