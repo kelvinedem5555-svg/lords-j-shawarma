@@ -2429,7 +2429,7 @@ async function submitOwnerLogin() {
 
 /* ---------- dashboard v6: overview / orders / products / outlets / settings ---------- */
 const ADMIN_TABS = ['overview', 'orders', 'products', 'outlets', 'settings'];
-const adminState = { loading: true, error: null, orders: [], filter: 'all', fetching: false, refreshing: false, updating: {}, signingOut: false, tab: 'overview' };
+const adminState = { loading: true, error: null, orders: [], filter: 'all', fetching: false, refreshing: false, updating: {}, signingOut: false, tab: 'overview', overviewOutlet: 'all' };
 
 /* ===== tiny JSON stores ===== */
 const CAT_OV_KEY = 'ljs_catalog_overlay_v1';
@@ -2887,92 +2887,100 @@ function paintOverview() {
   if (!el) return;
   const all = adminState.orders || [];
   const today = admTodayStr();
-  const todays = all.filter((o) => String(o.created_date || '').slice(0, 10) === today);
-  const completed = all.filter((o) => o.status === 'completed');
-  const revenue = completed.reduce((n, o) => n + num(o.total), 0);
-  const active = all.filter((o) => ACTIVE_STATUSES.indexOf(o.status) >= 0);
-  const prodCount = (catalogState.products || []).length || (cache.menu && cache.menu.products ? cache.menu.products.length : 0);
-  const outletCount = loadOutletsAdminSync().length;
-  const loading = adminState.loading && !all.length;
   const sess = adminSession();
   const outletScoped = !!(sess && sess.isOwner === false);
+  const outletsList = loadOutletsAdminSync();
+  const filterId = adminState.overviewOutlet || 'all';
+  const filtered = (filterId === 'all') ? all : all.filter((o) => {
+    const oid = String(o.outlet_id || '');
+    const oname = String(o.outlet_name || '').toLowerCase();
+    const sel = outletsList.find((x) => String(x.id) === String(filterId));
+    if (sel) return oid === String(sel.id) || oname === String(sel.name || '').toLowerCase();
+    return true;
+  });
+  const todays = filtered.filter((o) => String(o.created_date || '').slice(0, 10) === today);
+  const completed = filtered.filter((o) => o.status === 'completed');
+  const pending = filtered.filter((o) => o.status !== 'completed' && o.status !== 'cancelled');
+  const revenue = completed.reduce((n, o) => n + num(o.total), 0);
+  const loading = adminState.loading && !all.length;
+
+  const outletOptions = !outletScoped
+    ? `<select data-action="overview-outlet" class="adm-select" style="max-width:260px;margin-top:18px;background-color:#141414">
+        <option value="all"${filterId === 'all' ? ' selected' : ''}>All outlets</option>
+        ${outletsList.map((o) => `<option value="${esc(o.id)}"${String(filterId) === String(o.id) ? ' selected' : ''}>${esc(o.name)}</option>`).join('')}
+      </select>`
+    : '';
 
   const stats = [
-    { label: 'Total orders', value: loading ? 'â€”' : String(all.length), hint: 'All time', icon: 'Receipt', tone: '' },
-    { label: 'Today', value: loading ? 'â€”' : String(todays.length), hint: 'Orders placed today', icon: 'Clock3', tone: 'is-blue' },
-    { label: 'Revenue', value: loading ? 'â€”' : money(revenue), hint: 'Delivered orders', icon: 'CircleDollarSign', tone: 'is-ember' },
-    { label: 'Active', value: loading ? 'â€”' : String(active.length), hint: 'In the kitchen / on the way', icon: 'Truck', tone: 'is-green' }
+    { label: 'Total orders', value: loading ? '—' : String(filtered.length), hint: '' , tone: '' },
+    { label: 'Today', value: loading ? '—' : String(todays.length), hint: '', tone: 'is-lime' },
+    { label: 'Pending', value: loading ? '—' : String(pending.length), hint: 'Not completed yet', tone: '' },
+    { label: 'Completed', value: loading ? '—' : String(completed.length), hint: '', tone: '' },
+    { label: 'Recorded sales', value: loading ? '—' : money(revenue), hint: 'Completed orders only', tone: 'is-ember' }
   ].map((s) => `<div class="adm-stat">
-      <span class="adm-stat-ic ${s.tone}">${ic(s.icon)}</span>
       <p class="adm-stat-label">${s.label}</p>
-      <p class="adm-stat-value ${s.tone === 'is-ember' ? 'is-ember' : s.tone === 'is-green' ? 'is-lime' : ''}">${s.value}</p>
-      <p class="adm-stat-hint">${s.hint}</p>
+      <p class="adm-stat-value ${s.tone === 'is-ember' ? 'is-ember' : s.tone === 'is-lime' ? 'is-lime' : ''}">${s.value}</p>
+      ${s.hint ? `<p class="adm-stat-hint">${s.hint}</p>` : ''}
     </div>`).join('');
 
-  const counts = {};
-  STATUS_ORDER.forEach((s) => { counts[s] = all.filter((o) => o.status === s).length; });
-  const maxCount = Math.max(1, ...STATUS_ORDER.map((s) => counts[s]));
-  const bars = STATUS_ORDER.filter((s) => s !== 'cancelled' || counts[s] > 0).map((s) => {
-    const info = STATUS[s] || { label: s };
-    const w = Math.round((counts[s] / maxCount) * 100);
-    return `<div class="adm-bar-row">
-      <span class="adm-bar-label" title="${esc(info.label)}">${esc(info.label)}</span>
-      <span class="adm-bar-track"><span class="adm-bar-fill" style="width:${w}%"></span></span>
-      <span class="adm-bar-count">${counts[s]}</span>
+  // outlet report
+  const reportOutlets = outletScoped ? outletsList.filter((o) => {
+    const sid = String(sess.outlet_id||''); const sname = String(sess.outlet_name||'').toLowerCase();
+    return (sid && String(o.id)===sid) || (sname && String(o.name||'').toLowerCase()===sname);
+  }) : outletsList;
+  const reportRows = reportOutlets.map((o) => {
+    const rows = all.filter((r) => String(r.outlet_id||'') === String(o.id) || String(r.outlet_name||'').toLowerCase() === String(o.name||'').toLowerCase());
+    const done = rows.filter((r) => r.status === 'completed');
+    const sum = done.reduce((n, r) => n + num(r.total), 0);
+    return `<div class="adm-recent-row">
+      <div class="adm-recent-who">
+        <p class="adm-recent-name">${esc(o.name)}</p>
+        <p class="adm-recent-sub">${esc(o.location || o.address || '')}</p>
+      </div>
+      <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-right:16px">${rows.length} ORDERS</span>
+      <span class="adm-recent-amt">${money(sum)}</span>
     </div>`;
   }).join('');
 
-  const recent = all.slice(0, 5);
+  const recent = filtered.slice(0, 6);
   const recentHTML = recent.length ? recent.map((o) => {
     const info = statusInfo(o.status);
     return `<div class="adm-recent-row">
       <div class="adm-recent-who">
-        <p class="adm-recent-name">${esc(o.customer_name || 'Customer')} <span style="color:rgba(255,255,255,.3);font-weight:500">Â· ${esc(o.order_number || 'â€”')}</span></p>
-        <p class="adm-recent-sub">${esc(fmtDate(o.created_date))} Â· <span style="color:${info && info.tone ? '' : ''}">${esc(statusInfo(o.status).label)}</span></p>
+        <p class="adm-recent-name">${esc(o.customer_name || 'Customer')} <span style="color:rgba(255,255,255,.35);font-weight:500">${esc(o.order_number || '—')}</span></p>
+        <p class="adm-recent-sub">${esc(o.outlet_name || '')}${o.outlet_name ? ' · ' : ''}${esc(fmtDate(o.created_date))}</p>
       </div>
-      <span class="adm-recent-amt">${money(o.total)}</span>
+      <span class="adm-recent-amt" style="margin-right:12px">${money(o.total)}</span>
+      <span class="rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] ${info.tone}">${esc(info.label)}</span>
     </div>`;
-  }).join('') : `<p style="padding:18px 0 6px;font-size:13.5px;color:rgba(255,255,255,.38)">No orders yet. New orders land here instantly.</p>`;
+  }).join('') : `<p style="padding:18px 0 6px;font-size:13.5px;color:rgba(255,255,255,.38)">No orders yet.</p>`;
 
   el.innerHTML = `
     <div class="adm-page-head">
       <div>
-        <p class="adm-eyebrow">Good ${admDaypart()}, Chef</p>
-        <h2 class="adm-h1">Overview</h2>
-        <p class="adm-page-sub">${outletScoped ? `Everything happening at ${esc(sess.outlet_name || 'your branch')} today — orders and menu at a glance.` : 'Everything happening across Lord’s J today — orders, menu and branches at a glance.'}</p>
+        <p class="adm-eyebrow">Live overview</p>
+        <h2 class="adm-h1">Today at Lord’s J</h2>
       </div>
       <div class="adm-head-actions">
-        <a href="#/admin/products" class="adm-btn adm-btn-ghost adm-btn-sm">${ic('Plus')}Add product</a>
-        <a href="#/admin/orders" class="adm-btn adm-btn-primary adm-btn-sm">${ic('ClipboardList')}View orders</a>
+        <a href="#/admin/orders" class="adm-btn adm-btn-primary adm-btn-sm">${ic('ClipboardList')}Orders</a>
       </div>
     </div>
-    <div class="adm-stat-grid">${stats}</div>
-    <div class="adm-over-grid">
+    ${outletOptions}
+    <div class="adm-stat-grid" style="margin-top:22px;grid-template-columns:repeat(5,1fr)">${stats}</div>
+    <div class="adm-over-grid" style="margin-top:22px">
       <div class="adm-panel">
-        <div class="adm-panel-title">Order pipeline
-          <button type="button" data-adm-action="go-orders">Open orders</button>
-        </div>
-        <div class="adm-status-bars">${bars}</div>
+        <div class="adm-panel-title">Outlet report</div>
+        <p style="margin-top:6px;font-size:12px;color:rgba(255,255,255,.38)">Orders and completed sales per outlet</p>
+        <div class="adm-recent" style="margin-top:10px">${reportRows || '<p style="padding:16px 0;font-size:13px;color:rgba(255,255,255,.35)">No outlet data yet.</p>'}</div>
       </div>
       <div class="adm-panel">
         <div class="adm-panel-title">Recent orders
-          <button type="button" data-adm-action="go-orders">All orders</button>
+          <button type="button" data-adm-action="go-orders">See all</button>
         </div>
         <div class="adm-recent">${recentHTML}</div>
-        <div class="adm-quick">
-          <button type="button" data-adm-action="go-products">${ic('UtensilsCrossed')}<span>${prodCount} products</span></button>
-          ${outletScoped
-            ? `<button type="button" data-adm-action="go-orders">${ic('ClipboardList')}<span>${active.length} active orders</span></button>`
-            : `<button type="button" data-adm-action="go-outlets">${ic('Store')}<span>${outletCount} outlets</span></button>`}
-        </div>
       </div>
-    </div>`;
-}
-function admDaypart() {
-  const h = new Date().getHours();
-  if (h < 12) return 'morning';
-  if (h < 17) return 'afternoon';
-  return 'evening';
+    </div>
+    <style>@media(max-width:1100px){#adm-panel-overview .adm-stat-grid{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:640px){#adm-panel-overview .adm-stat-grid{grid-template-columns:1fr 1fr!important}}</style>`;
 }
 
 /* ============================================================
@@ -3023,7 +3031,7 @@ function paintAdminOrdersView() {
   const sales = completed.reduce((n, o) => n + num(o.total), 0);
   const dash = adminState.loading ? 'â€”' : null;
   const heading = `<div class="adm-page-head">
-    <div><p class="adm-eyebrow">Live kitchen</p><h2 class="adm-h1" style="font-size:clamp(34px,4vw,52px)">Orders</h2></div>
+    <div><p class="adm-eyebrow">Incoming</p><h2 class="adm-h1" style="font-size:clamp(34px,4vw,52px)">Orders</h2></div>
     <button type="button" data-action="admin-refresh"${adminState.fetching ? ' disabled' : ''} class="adm-btn adm-btn-ghost adm-btn-sm">${ic('RefreshCw', 'h-4 w-4' + (adminState.refreshing ? ' adm-spin' : ''))}Refresh</button>
   </div>`;
   const stats = `<div class="adm-stat-grid" style="margin-top:22px">
@@ -3882,7 +3890,13 @@ document.addEventListener('submit', (e) => {
 });
 document.addEventListener('change', (e) => {
   const t = e.target;
-  if (!t || !t.id) return;
+  if (!t) return;
+  if (t && t.matches && t.matches('select[data-action="overview-outlet"]')) {
+    adminState.overviewOutlet = t.value || 'all';
+    paintOverview();
+    return;
+  }
+  if (!t.id) return;
   if (t.id === 'adm-product-category') {
     const wrap = document.getElementById('adm-newcat-wrap');
     if (wrap) wrap.hidden = t.value !== '__new__';
