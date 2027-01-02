@@ -2608,7 +2608,7 @@ function defaultAdminSettings() {
   return {
     business_name: SETTINGS.business_name, logo_url: SETTINGS.logo_url, phone: SETTINGS.phone,
     whatsapp: SETTINGS.whatsapp, location: SETTINGS.location, opening_hours: SETTINGS.opening_hours,
-    delivery_fee: num(SETTINGS.delivery_fee, 0), instagram_url: SETTINGS.instagram_url, facebook_url: SETTINGS.facebook_url,
+    delivery_fee: num(SETTINGS.delivery_fee, 0), instagram_url: SETTINGS.instagram_url, facebook_url: SETTINGS.facebook_url, tiktok_url: SETTINGS.tiktok_url || '',
     orders_enabled: true, delivery_enabled: true, pickup_enabled: true, min_order: 0, announcement: ''
   };
 }
@@ -2627,6 +2627,7 @@ function applyAdminSettingsLive(s) {
     SETTINGS.delivery_fee = num(s.delivery_fee, 0);
     SETTINGS.instagram_url = s.instagram_url || '';
     SETTINGS.facebook_url = s.facebook_url || '';
+    SETTINGS.tiktok_url = s.tiktok_url || '';
   } catch (e) {}
 }
 
@@ -3719,8 +3720,8 @@ function paintSettings() {
   const s = settingsState;
   const cloud = !!(sb && !dbOffline);
   el.innerHTML = `<div class="adm-page-head">
-      <div><p class="adm-eyebrow">Configuration</p><h2 class="adm-h1">Settings</h2>
-      <p class="adm-page-sub">Business details, ordering rules and the data connection powering the dashboard.</p></div>
+      <div><p class="adm-eyebrow">Business profile</p><h2 class="adm-h1">Settings</h2>
+      <p class="adm-page-sub">These details show across the website — header, contact page and confirmation messages.</p></div>
       <span class="adm-sync-state ${cloud ? 'is-cloud' : 'is-device'}">${cloud ? ic('CheckCircle2', 'h-3.5 w-3.5') + 'Supabase connected' : ic('AlertTriangle', 'h-3.5 w-3.5') + 'Device mode'}</span>
     </div>
     <div class="adm-settings-grid">
@@ -3742,9 +3743,10 @@ function paintSettings() {
         </div>
         <label class="adm-field"><span class="adm-label">${ic('Bell')}Announcement (optional)</span><input class="adm-input" name="announcement" maxlength="120" value="${esc(s.announcement || '')}" placeholder="e.g. Free delivery this weekend!"/></label>
         <div class="adm-form-grid two">
-          <label class="adm-field"><span class="adm-label">${ic('Instagram')}Instagram URL</span><input class="adm-input" name="instagram_url" value="${esc(s.instagram_url || '')}"/></label>
-          <label class="adm-field"><span class="adm-label">${ic('Facebook')}Facebook URL</span><input class="adm-input" name="facebook_url" value="${esc(s.facebook_url || '')}"/></label>
+          <label class="adm-field"><span class="adm-label">${ic('Instagram')}Instagram link</span><input class="adm-input" name="instagram_url" value="${esc(s.instagram_url || '')}"/></label>
+          <label class="adm-field"><span class="adm-label">${ic('Facebook')}Facebook link</span><input class="adm-input" name="facebook_url" value="${esc(s.facebook_url || '')}"/></label>
         </div>
+        <label class="adm-field"><span class="adm-label">${ic('Globe')}TikTok link</span><input class="adm-input" name="tiktok_url" value="${esc(s.tiktok_url || '')}"/></label>
         <h3 class="adm-panel-title" style="margin:22px 0 6px">Ordering</h3>
         <div class="adm-check-row"><div><p class="adm-check-text">Orders enabled</p><p class="adm-check-hint">Turn the whole ordering flow on or off.</p></div>
           <label class="adm-toggle is-lime"><input type="checkbox" name="orders_enabled" ${s.orders_enabled !== false ? 'checked' : ''}/><span class="adm-toggle-track"><span class="adm-toggle-thumb"></span></span></label></div>
@@ -3795,6 +3797,7 @@ function submitSettingsForm(form) {
     announcement: String(fd.get('announcement') || '').trim(),
     instagram_url: String(fd.get('instagram_url') || '').trim(),
     facebook_url: String(fd.get('facebook_url') || '').trim(),
+    tiktok_url: String(fd.get('tiktok_url') || '').trim(),
     orders_enabled: fd.get('orders_enabled') === 'on',
     delivery_enabled: fd.get('delivery_enabled') === 'on',
     pickup_enabled: fd.get('pickup_enabled') === 'on'
