@@ -2325,12 +2325,22 @@ function paintOrder() {
   const root = $('#route-order');
   if (root) root.innerHTML = orderHTML();
 }
+let orderLiveChannel = null;
 function stopOrderPolling() {
   if (orderState.pollTimer) { clearInterval(orderState.pollTimer); orderState.pollTimer = null; }
+  try { if (orderLiveChannel && sb && typeof sb.removeChannel === 'function') sb.removeChannel(orderLiveChannel); } catch (e) {}
+  orderLiveChannel = null;
 }
 function startOrderPolling() {
   stopOrderPolling();
-  orderState.pollTimer = setInterval(pollOrderOnce, 25000);
+  orderState.pollTimer = setInterval(pollOrderOnce, 4000);
+  try {
+    if (sb && !dbOffline && typeof sb.channel === 'function' && orderState.orderNumber && orderState.serverBacked) {
+      orderLiveChannel = sb.channel('ljs-order-' + orderState.orderNumber)
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders', filter: 'order_number=eq.' + orderState.orderNumber }, () => { pollOrderOnce(); })
+        .subscribe();
+    }
+  } catch (e) { orderLiveChannel = null; }
   onLeave(stopOrderPolling);
 }
 async function pollOrderOnce() {
@@ -2919,6 +2929,30 @@ function adminTabFromPath(p) {
   const m = String(p || '').match(/\/admin\/(overview|orders|products|outlets|settings)/);
   return m ? m[1] : 'overview';
 }
+let adminLiveChannel = null;
+let adminLiveDebounce = null;
+function adminLiveTrigger() {
+  if (adminLiveDebounce) return;
+  adminLiveDebounce = setTimeout(() => {
+    adminLiveDebounce = null;
+    if (PAGE.name === 'admin') fetchAdminOrders(true);
+  }, 250);
+}
+function adminOrdersLiveStart() {
+  adminOrdersLiveStop();
+  try {
+    if (!sb || dbOffline || typeof sb.channel !== 'function') return;
+    adminLiveChannel = sb.channel('ljs-admin-orders')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, adminLiveTrigger)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'order_items' }, adminLiveTrigger)
+      .subscribe();
+  } catch (e) { adminLiveChannel = null; }
+}
+function adminOrdersLiveStop() {
+  try { if (adminLiveChannel && sb && typeof sb.removeChannel === 'function') sb.removeChannel(adminLiveChannel); } catch (e) {}
+  adminLiveChannel = null;
+  if (adminLiveDebounce) { clearTimeout(adminLiveDebounce); adminLiveDebounce = null; }
+}
 function renderAdmin() {
   adminState.tab = adminTabFromPath(PAGE.path);
   adminState.signingOut = false;
@@ -2928,10 +2962,11 @@ function renderAdmin() {
   ensureCatalogLoaded();
   try { loadOutletsAdminSync(); } catch (e) {}
   try { adminCloudPull(); } catch (e) {}
+  adminOrdersLiveStart();
   const timer = setInterval(() => {
     fetchAdminOrders(true);
-  }, 20000);
-  onLeave(() => { clearInterval(timer); });
+  }, 3000);
+  onLeave(() => { clearInterval(timer); adminOrdersLiveStop(); });
 }
 function isOutletAdmin() { const s = adminSession(); return !!(s && s.isOwner === false); }
 function adminTabDefs() {
@@ -4382,7 +4417,7 @@ window.addEventListener('popstate', () => {
   lastHash = location.hash;
   renderRoute();
 });
-window.__ljs = { navigate, orderSound, orderSoundSync, orderSoundChime, orderSoundReset };
+window.__ljs = { navigate, orderSound, orderSoundSync, orderSoundChime, orderSoundReset, liveState: () => ({ admin: adminLiveChannel ? adminLiveChannel.state : null, order: orderLiveChannel ? orderLiveChannel.state : null }) };
 renderRoute();
 
 })();
