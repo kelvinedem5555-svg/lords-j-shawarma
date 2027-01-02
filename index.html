@@ -571,8 +571,10 @@ const ACTIVE_STATUSES = ['new', 'confirmed', 'preparing', 'ready_for_pickup', 'o
 function normStatus(s) {
   const k = String(s == null ? '' : s).toLowerCase().trim();
   if (LEGACY_TO_STATUS[k]) return LEGACY_TO_STATUS[k];
+  if (k === 'cleared' || k === 'deleted') return 'cleared';
   return STATUS[k] ? k : 'new';
 }
+function isClearedStatus(s) { const k = String(s == null ? '' : s).toLowerCase().trim(); return k === 'cleared' || k === 'deleted'; }
 function statusInfo(s) { return STATUS[normStatus(s)] || STATUS.new; }
 function adminStatusLabel(s) { const k = normStatus(s); return k === 'completed' ? 'Completed' : (STATUS[k] ? STATUS[k].label : 'New order'); }
 
@@ -1122,7 +1124,7 @@ const LOCAL_ORDERS_KEY = 'ljs_local_orders_v1';
 function readLocalOrders() {
   try {
     const v = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || '[]');
-    return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object' && x.order_number) : [];
+    return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object' && x.order_number && !isClearedStatus(x.status)) : [];
   } catch (e) { return []; }
 }
 function writeLocalOrders(list) {
@@ -1363,6 +1365,7 @@ async function fetchOrderFromServer(orderNumber, token) {
       }
     }
     if (!row) return { order: null };
+    if (isClearedStatus(row.status)) return { order: null };
     const items = await fetchOrderItems(row.id || row.order_id);
     return { order: shapeOrder(row, items.length ? items : (row.items || [])) };
   } catch (err) {
@@ -1415,7 +1418,7 @@ async function trackOrderLookup(orderNumber, phone) {
     if (missingColumn(res.error) || res.error.code === '42703' || res.error.code === 'PGRST204') return null;
     throw res.error;
   }
-  const rows = (res.data || []).filter(Boolean).filter((r) => trackPhoneMatch(r.phone || r.customer_phone || '', phone));
+  const rows = (res.data || []).filter(Boolean).filter((r) => !isClearedStatus(r.status)).filter((r) => trackPhoneMatch(r.phone || r.customer_phone || '', phone));
   if (!rows.length) return null;
   rows.sort((a, b) => new Date(b.created_date || b.created_at || 0).getTime() - new Date(a.created_date || a.created_at || 0).getTime());
   const row = rows[0];
@@ -1530,7 +1533,7 @@ async function loadAllOrders() {
     const rows = (res.data || []).filter(Boolean).map((r) => Object.assign({}, r, {
       status: normStatus(r.status), created_date: r.created_date || r.created_at || '',
       phone: r.phone || r.customer_phone || '', items: []
-    }));
+    })).filter((r) => r.status !== 'cleared');
     rows.sort((a, b) => new Date(b.created_date || 0).getTime() - new Date(a.created_date || 0).getTime());
     const ids = rows.map((r) => r.id).filter(Boolean);
     if (ids.length) {
@@ -2591,7 +2594,7 @@ async function submitOwnerLogin() {
 
 /* ---------- dashboard v6: overview / orders / products / outlets / settings ---------- */
 const ADMIN_TABS = ['overview', 'orders', 'products', 'outlets', 'settings'];
-const adminState = { loading: true, error: null, orders: [], filter: 'all', ordersOutlet: 'all', fetching: false, refreshing: false, updating: {}, signingOut: false, tab: 'overview', overviewOutlet: 'all' };
+const adminState = { loading: true, error: null, orders: [], filter: 'all', ordersOutlet: 'all', fetching: false, refreshing: false, updating: {}, signingOut: false, clearing: false, tab: 'overview', overviewOutlet: 'all' };
 
 /* ===== tiny JSON stores ===== */
 const CAT_OV_KEY = 'ljs_catalog_overlay_v1';
@@ -3222,7 +3225,10 @@ function paintAdminOrdersView() {
       <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-ember">Incoming</p>
       <h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white">Orders${newCount ? ` <span class="ml-2 rounded-full bg-sun px-2 py-0.5 align-middle text-[10px] font-bold text-black">${newCount} new</span>` : ''}</h2>
     </div>
-    <button type="button" data-action="admin-refresh"${adminState.fetching ? ' disabled' : ''} class="flex items-center gap-1.5 rounded-full border border-white/10 px-3.5 py-2 text-xs font-semibold text-white/60 transition hover:text-white disabled:opacity-60">${ic('RefreshCw', 'h-3.5 w-3.5' + (adminState.refreshing ? ' animate-spin' : ''))}Refresh</button>
+    <div class="flex items-center gap-2">
+      ${isOutletAdmin() ? '' : `<button type="button" data-adm-action="orders-clear-all"${(adminState.clearing || adminState.fetching) ? ' disabled' : ''} class="flex items-center gap-1.5 rounded-full border border-red-500/30 px-3.5 py-2 text-xs font-semibold text-red-300 transition hover:border-red-500/60 hover:bg-red-500/10 disabled:opacity-60">${ic('Trash2', 'h-3.5 w-3.5')}${adminState.clearing ? 'Clearing…' : 'Clear all'}</button>`}
+      <button type="button" data-action="admin-refresh"${adminState.fetching ? ' disabled' : ''} class="flex items-center gap-1.5 rounded-full border border-white/10 px-3.5 py-2 text-xs font-semibold text-white/60 transition hover:text-white disabled:opacity-60">${ic('RefreshCw', 'h-3.5 w-3.5' + (adminState.refreshing ? ' animate-spin' : ''))}Refresh</button>
+    </div>
   </div>`;
   const outletSelect = !outletScoped ? `<select data-action="orders-outlet" class="mt-4 w-full rounded-2xl border border-white/10 bg-surface px-4 py-2.5 text-sm text-white focus:border-ember focus:outline-none sm:max-w-xs">
       <option value="all"${outletFilter === 'all' ? ' selected' : ''}>All outlets</option>
@@ -3253,7 +3259,15 @@ async function deleteOrderAdmin(id) {
   if (!yes) return;
   let ok = false;
   if (sb && !dbOffline) {
-    try { const r = await sb.from('orders').delete().eq('id', id); ok = !r.error; } catch (e) { ok = false; }
+    try {
+      const r = await sb.from('orders').delete().eq('id', id);
+      ok = !r.error && Array.isArray(r.data) && r.data.length > 0;
+      if (!ok) {
+        /* Row-level security blocks hard deletes for the anon key, so mark it cleared instead. */
+        const u = await sb.from('orders').update({ status: 'cleared' }).eq('id', id).select('id');
+        ok = !u.error && Array.isArray(u.data) && u.data.length > 0;
+      }
+    } catch (e) { ok = false; }
   }
   adminState.orders = adminState.orders.filter((x) => String(x.id) !== String(id));
   orderSoundSync(adminState.orders);
@@ -3261,6 +3275,43 @@ async function deleteOrderAdmin(id) {
   if (adminState.tab === 'overview') paintOverview();
   toast(ok ? 'Order deleted' : 'Could not delete order from cloud', ok ? 'success' : 'error');
   if (!ok) fetchAdminOrders(true);
+}
+async function clearAllOrdersAdmin() {
+  if (adminState.clearing) return;
+  const count = (adminState.orders || []).length;
+  const yes = await confirmAdmin({
+    title: 'Clear all orders?',
+    message: count
+      ? `This removes all ${count} orders from the dashboard on every device. Customer tracking for those orders will stop working too.`
+      : 'There are no orders to clear. Local offline orders on this device will also be cleared.',
+    confirmText: 'Clear all', danger: true
+  });
+  if (!yes) return;
+  adminState.clearing = true;
+  paintAdminOrdersView();
+  let cloudOk = false;
+  let cloudErr = '';
+  try {
+    if (sb && !dbOffline) {
+      const r = await sb.from('orders').update({ status: 'cleared' }).not('id', 'is', null);
+      if (!r.error) cloudOk = true; else cloudErr = errMsg(r.error);
+    }
+  } catch (e) { cloudErr = errMsg(e); }
+  try { writeLocalOrders([]); } catch (e) {}
+  try { if (typeof cache !== 'undefined' && cache) { cache.lastOrder = null; } } catch (e) {}
+  orderSoundReset();
+  adminState.clearing = false;
+  if (cloudOk) {
+    adminState.orders = [];
+    if (adminState.tab === 'orders') paintAdminOrdersView();
+    if (adminState.tab === 'overview') paintOverview();
+    toast('All orders cleared', 'success');
+  } else {
+    /* Offline / blocked: at least clear what this device holds and say so. */
+    try { writeLocalOrders([]); } catch (e) {}
+    toast(cloudErr || 'Could not clear orders in the cloud. Local orders on this device were cleared.', 'error');
+    fetchAdminOrders(true);
+  }
 }
 async function fetchAdminOrders(silent) {
   if (adminState.fetching) return;
@@ -4035,6 +4086,7 @@ document.addEventListener('click', (e) => {
     case 'go-products': adminState.tab = 'products'; navigate('/admin/products'); break;
     case 'go-outlets': adminState.tab = 'outlets'; navigate('/admin/outlets'); break;
     case 'order-delete': deleteOrderAdmin(id); break;
+    case 'orders-clear-all': clearAllOrdersAdmin(); break;
     case 'products-add': openProductModal(null); break;
     case 'products-categories': openCategoriesModal(); break;
     case 'products-retry': ensureCatalogLoaded(true); break;
