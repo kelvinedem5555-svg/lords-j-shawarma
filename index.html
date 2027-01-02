@@ -2618,6 +2618,122 @@ function applyAdminSettingsLive(s) {
 }
 
 /* ============================================================
+   Admin cloud sync for outlets / owners / settings.
+   LocalStorage stays the instant, offline-safe cache; these helpers
+   best-effort converge it with the Supabase tables created by
+   admin_management_v6.sql. Missing tables / RLS simply stay local.
+   ============================================================ */
+const adminCloud = { outlets: false, owners: false, settings: false, pulled: false };
+function axUuid() {
+  try { if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID(); } catch (e) {}
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = Math.random() * 16 | 0; const v = c === 'x' ? r : (r & 0x3 | 0x8); return v.toString(16); });
+}
+function axIsUuid(v) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v || '')); }
+function axCloudReady() { return !!(sb && !dbOffline); }
+async function axTableExists(table) {
+  if (!axCloudReady()) return false;
+  try { const r = await sb.from(table).select('*').limit(1); return !r.error; } catch (e) { return false; }
+}
+async function axOutletUpsert(o) {
+  if (!axCloudReady() || !o || !axIsUuid(o.id)) return false;
+  try {
+    const row = Object.assign({}, o);
+    const r = await sb.from('outlets').upsert(row, { onConflict: 'id' });
+    return !r.error;
+  } catch (e) { return false; }
+}
+async function axOutletDelete(id) {
+  if (!axCloudReady() || !axIsUuid(id)) return false;
+  try { const r = await sb.from('outlets').delete().eq('id', id); return !r.error; } catch (e) { return false; }
+}
+async function axOwnerUpsert(o) {
+  if (!axCloudReady() || !o || !o.email) return false;
+  try {
+    const row = { name: o.name || '', email: String(o.email).toLowerCase() };
+    const r = await sb.from('owners').upsert(row, { onConflict: 'email' });
+    return !r.error;
+  } catch (e) { return false; }
+}
+async function axOwnerDelete(email) {
+  if (!axCloudReady() || !email) return false;
+  try { const r = await sb.from('owners').delete().eq('email', String(email).toLowerCase()); return !r.error; } catch (e) { return false; }
+}
+async function axSettingsPush(s) {
+  if (!axCloudReady()) return false;
+  try {
+    const r = await sb.from('app_settings').upsert(
+      { key: 'business', value: s, updated_at: new Date().toISOString() },
+      { onConflict: 'key' }
+    );
+    return !r.error;
+  } catch (e) { return false; }
+}
+/* Pull cloud rows once per dashboard session and merge into the local cache. */
+async function adminCloudPull() {
+  if (adminCloud.pulled) return;
+  adminCloud.pulled = true;
+  if (!axCloudReady()) return;
+  /* outlets */
+  try {
+    if (await axTableExists('outlets')) {
+      const r = await sb.from('outlets').select('*').order('sort_order', { ascending: true });
+      if (!r.error && Array.isArray(r.data)) {
+        adminCloud.outlets = true;
+        if (r.data.length) {
+          const local = loadOutletsAdminSync();
+          const byId = new Map(local.map((o) => [String(o.id), o]));
+          r.data.forEach((row) => {
+            const prev = byId.get(String(row.id)) || {};
+            byId.set(String(row.id), Object.assign({}, prev, row));
+          });
+          const merged = Array.from(byId.values()).sort((a, b) => num(a.sort_order, 99) - num(b.sort_order, 99));
+          saveOutletsAdmin(merged);
+        } else {
+          const local = loadOutletsAdminSync();
+          local.forEach((o) => { if (axIsUuid(o.id)) axOutletUpsert(o); });
+        }
+        if (PAGE.name === 'admin' && adminState.tab === 'outlets') paintOutlets();
+      }
+    }
+  } catch (e) {}
+  /* owners */
+  try {
+    if (await axTableExists('owners')) {
+      const r = await sb.from('owners').select('*');
+      if (!r.error && Array.isArray(r.data)) {
+        adminCloud.owners = true;
+        if (r.data.length) {
+          const local = loadOwners();
+          const byEmail = new Map(local.map((o) => [String(o.email).toLowerCase(), o]));
+          r.data.forEach((row) => {
+            const email = String(row.email || '').toLowerCase();
+            if (!email) return;
+            const prev = byEmail.get(email) || { id: row.id || axUid('own') };
+            byEmail.set(email, Object.assign({}, prev, { id: prev.id || row.id, name: row.name || prev.name || 'Owner', email }));
+          });
+          const merged = Array.from(byEmail.values());
+          saveOwners(merged);
+          if (PAGE.name === 'admin' && adminState.tab === 'outlets') paintOutlets();
+        }
+      }
+    }
+  } catch (e) {}
+  /* settings */
+  try {
+    if (await axTableExists('app_settings')) {
+      const r = await sb.from('app_settings').select('value').eq('key', 'business').maybeSingle();
+      if (!r.error && r.data && r.data.value && typeof r.data.value === 'object') {
+        adminCloud.settings = true;
+        settingsState = Object.assign({}, settingsState, r.data.value);
+        axWriteJSON(SETTINGS_ADMIN_KEY, settingsState);
+        applyAdminSettingsLive(settingsState);
+        if (PAGE.name === 'admin' && adminState.tab === 'settings') paintSettings();
+      }
+    }
+  } catch (e) {}
+}
+
+/* ============================================================
    Tab + shell
    ============================================================ */
 function adminTabFromPath(p) {
@@ -2632,6 +2748,7 @@ function renderAdmin() {
   fetchAdminOrders(hasOrders);
   ensureCatalogLoaded();
   try { loadOutletsAdminSync(); } catch (e) {}
+  try { adminCloudPull(); } catch (e) {}
   const timer = setInterval(() => {
     if (document.visibilityState === 'hidden') return;
     fetchAdminOrders(true);
@@ -3451,17 +3568,21 @@ function submitOutletForm(form) {
     admin_active: adminActive && !!username,
     is_active: true
   };
+  let savedRow;
   if (prev) {
     const userChanged = prev.admin_username !== data.admin_username;
     Object.assign(prev, data);
     if (userChanged || !prev.password_set_at) prev.password_set_at = new Date().toISOString();
+    savedRow = prev;
   } else {
-    list.push(Object.assign({
-      id: axUid('outlet'), sort_order: list.length + 1, last_sign_in: null,
+    savedRow = Object.assign({
+      id: axUuid(), sort_order: list.length + 1, last_sign_in: null,
       password_set_at: new Date().toISOString(), created_at: new Date().toISOString()
-    }, data));
+    }, data);
+    list.push(savedRow);
   }
   saveOutletsAdmin(list);
+  axOutletUpsert(savedRow);
   closeAdminModal(true);
   toast(prev ? 'Outlet updated' : 'Outlet created', 'success');
   paintOutlets();
@@ -3471,6 +3592,7 @@ async function deleteOutlet(id) {
   const yes = await confirmAdmin({ title: 'Delete outlet?', message: `Remove “${esc(o ? o.name : 'this outlet')}” and its administrator login?`, confirmText: 'Delete', danger: true });
   if (!yes) return;
   saveOutletsAdmin(loadOutletsAdminSync().filter((x) => String(x.id) !== String(id)));
+  axOutletDelete(id);
   toast('Outlet removed', 'success');
   paintOutlets();
 }
@@ -3480,6 +3602,7 @@ function toggleOutletField(id, field) {
   if (!o) return;
   o[field] = o[field] === false ? true : false;
   saveOutletsAdmin(list);
+  axOutletUpsert(o);
   paintOutlets();
   toast(field === 'taking_orders' ? (o.taking_orders ? 'Branch now taking orders' : 'Orders paused for branch') : (o.admin_active ? 'Admin login enabled' : 'Admin login disabled'), 'success');
 }
@@ -3491,6 +3614,7 @@ async function revokeOutlet(id) {
   const row = list.find((x) => String(x.id) === String(id));
   if (row) { row.admin_username = ''; row.admin_password = ''; row.admin_active = false; }
   saveOutletsAdmin(list);
+  if (row) axOutletUpsert(row);
   toast('Administrator access revoked', 'success');
   paintOutlets();
 }
@@ -3518,6 +3642,7 @@ function submitResetPassword(form) {
   o.password_set_at = new Date().toISOString();
   o.admin_active = true;
   saveOutletsAdmin(list);
+  axOutletUpsert(o);
   closeAdminModal(true);
   toast('Password reset', 'success');
   paintOutlets();
@@ -3529,16 +3654,20 @@ function submitOwnerForm(form) {
   const list = loadOwners();
   if (list.some((o) => String(o.email).toLowerCase() === email)) { toast('That owner already exists.', 'error'); return; }
   const name = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-  list.push({ id: axUid('own'), name, email, created_at: new Date().toISOString() });
+  const owner = { id: axUid('own'), name, email, created_at: new Date().toISOString() };
+  list.push(owner);
   saveOwners(list);
+  axOwnerUpsert(owner);
   form.reset();
   toast('Owner added', 'success');
   paintOutlets();
 }
 async function removeOwner(id) {
-  const yes = await confirmAdmin({ title: 'Remove owner?', message: 'They will no longer appear in the owner list on this device.', confirmText: 'Remove', danger: true });
+  const target = loadOwners().find((o) => String(o.id) === String(id));
+  const yes = await confirmAdmin({ title: 'Remove owner?', message: 'They will no longer appear in the owner list.', confirmText: 'Remove', danger: true });
   if (!yes) return;
   saveOwners(loadOwners().filter((o) => String(o.id) !== String(id)));
+  if (target && target.email) axOwnerDelete(target.email);
   paintOutlets();
 }
 
@@ -3635,6 +3764,7 @@ function submitSettingsForm(form) {
   settingsState = Object.assign({}, settingsState, next);
   axWriteJSON(SETTINGS_ADMIN_KEY, settingsState);
   applyAdminSettingsLive(settingsState);
+  axSettingsPush(settingsState);
   toast('Settings saved', 'success');
   paintSettings();
 }
@@ -3692,6 +3822,11 @@ document.addEventListener('click', (e) => {
     case 'settings-reload':
       catalogState.loaded = false;
       ensureCatalogLoaded(true);
+      adminCloud.pulled = false;
+      adminCloudPull().then(() => {
+        if (adminState.tab === 'outlets') paintOutlets();
+        if (adminState.tab === 'settings') paintSettings();
+      });
       toast('Reloading from cloud…', 'success');
       break;
     default: break;
