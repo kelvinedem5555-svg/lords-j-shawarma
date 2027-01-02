@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -44,6 +44,13 @@
 .-top-1{top:-.25rem}
 #app-splash{will-change:opacity}
 html{scroll-behavior:auto}
+  /* TEMP: Ensure admin is visible */
+  #route-admin { display: block !important; position: relative; z-index: 1000; background: #0a0a0a; min-height: 100vh; }
+  /* Hide storefront when admin is shown */
+  .adm-wrap ~ #app-header,
+  .adm-wrap ~ #app-footer,
+  .adm-wrap ~ #bottom-nav,
+  .adm-wrap ~ [id^="route-"]:not(#route-admin) { display: none !important; }
 
 
 /* ============================================================
@@ -335,13 +342,13 @@ html{scroll-behavior:auto}
 <div id="outlet-bar" class="border-b border-white/[0.06] bg-black/40 print-hide" hidden></div>
 <main id="app-main">
 <section id="route-home" data-route-section>
-<div><section class="relative isolate overflow-hidden"><div class="absolute inset-0"><img src="https://media.base44.com/images/public/6af5008c9dd6106b74ff9d3b/c706ede34_generated_671c2e5c.png" alt="Freshly grilled shawarma with steam rising" class="h-full w-full object-cover" decoding="async" fetchpriority="high"/><div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/85 to-obsidian/40"></div><div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,87,34,0.22),transparent_60%)]"></div></div><div class="relative mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-end px-5 pb-14 pt-16 md:min-h-[78vh] md:justify-center md:pb-24"><h1 class="max-w-2xl font-heading text-[13vw] uppercase leading-[0.88] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">Your Shawarma<br/><span class="text-ember">Cravings,</span> Sorted!</h1><p class="mt-5 max-w-md text-[15px] leading-relaxed text-white/65 md:text-base">Char-grilled chicken and beef, wrapped to order with fresh salad and our house sauces. Pickup in minutes or delivered to your door.</p><div class="mt-7 flex flex-col gap-3 sm:flex-row"><a class="inline-flex items-center justify-center gap-2 rounded-full bg-ember px-7 py-4 text-sm font-bold uppercase tracking-[0.1em] text-white ember-glow transition hover:brightness-110 active:scale-[0.98]" href="#/menu">Order now<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11px] uppercase tracking-[0.16em] text-white/45"><span class="flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck h-3.5 w-3.5 text-ember"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg> Delivery in Accra</span></div></div></section><section class="mx-auto max-w-6xl px-5 pt-10 md:pt-14"><div class="flex items-end justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">Browse</p><h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white md:text-4xl">What are you craving?</h2></div></div><div id="home-browse-grid" class="-mx-5 mt-5 flex gap-3 overflow-x-auto px-5 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0 lg:grid-cols-6"><a class="group flex min-w-[112px] flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface px-3 py-4 text-center transition hover:border-ember/50 md:min-w-0" href="#/menu?category=Shawarma"><span class="grid h-11 w-11 place-items-center rounded-full bg-ember/12 text-ember transition group-hover:bg-ember group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame h-5 w-5"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Shawarma</span></a><a class="group flex min-w-[112px] flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface px-3 py-4 text-center transition hover:border-ember/50 md:min-w-0" href="#/menu?category=Smoothie"><span class="grid h-11 w-11 place-items-center rounded-full bg-ember/12 text-ember transition group-hover:bg-ember group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cup-soda h-5 w-5"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"></path><path d="M5 8h14"></path><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"></path><path d="m12 8 1-6h2"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Smoothie</span></a><a class="group flex min-w-[112px] flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface px-3 py-4 text-center transition hover:border-ember/50 md:min-w-0" href="#/menu?category=Drinks"><span class="grid h-11 w-11 place-items-center rounded-full bg-ember/12 text-ember transition group-hover:bg-ember group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cup-soda h-5 w-5"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"></path><path d="M5 8h14"></path><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"></path><path d="m12 8 1-6h2"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Drinks</span></a></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div class="relative overflow-hidden rounded-[2rem] border border-ember/25 bg-gradient-to-br from-ember/20 via-obsidian to-obsidian p-6 md:p-10"><div class="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-ember/25 blur-3xl"></div><div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between"><div class="max-w-md"><span class="inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-black"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3 w-3"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg> Combo</span><h2 class="mt-3 font-heading text-3xl uppercase tracking-wide text-white md:text-4xl">Lord's J Special Platter</h2><p class="mt-2 text-sm leading-relaxed text-white/60">Two special wraps, spicy fries and a chilled drink — the full Lord's J experience in one order.</p></div><div class="flex items-center gap-4"><div><p class="text-[10px] uppercase tracking-[0.2em] text-white/40">Only</p><p class="font-heading text-4xl text-ember">GH₵ 110</p></div><a class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-black transition hover:bg-lime" href="#/menu?category=Shawarma">Grab it<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></section>"http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cup-soda h-5 w-5"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"></path><path d="M5 8h14"></path><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"></path><path d="m12 8 1-6h2"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Drinks</span></a></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div class="relative overflow-hidden rounded-[2rem] border border-ember/25 bg-gradient-to-br from-ember/20 via-obsidian to-obsidian p-6 md:p-10"><div class="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-ember/25 blur-3xl"></div><div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between"><div class="max-w-md"><span class="inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-black"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3 w-3"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg> Combo</span><h2 class="mt-3 font-heading text-3xl uppercase leading-tight tracking-wide text-white md:text-4xl">Lord’s J Special Platter</h2><p class="mt-2 text-sm leading-relaxed text-white/60">Two special wraps, spicy fries and a chilled drink — the full Lord’s J experience in one order.</p></div><div class="flex items-center gap-4"><div><p class="text-[10px] uppercase tracking-[0.2em] text-white/40">Only</p><p class="font-heading text-4xl text-ember">GH₵ 110</p></div><a class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-black transition hover:bg-lime" href="#/menu?category=Shawarma">Grab it<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div class="grid gap-4 rounded-[2rem] border border-white/[0.06] bg-surface p-6 md:grid-cols-[1.2fr_1fr] md:p-9"><div><span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone h-3 w-3"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg> Installable app</span><h2 class="mt-3 font-heading text-3xl uppercase leading-tight tracking-wide text-white">Add Lord’s J to your home screen</h2><p class="mt-2 max-w-md text-sm leading-relaxed text-white/50">Order in two taps, straight from your phone — no app store, no downloads, no account needed. Your cart stays saved between visits.</p><a class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-lime/60 hover:text-lime" href="#/install">See how to install<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><div class="grid grid-cols-2 gap-3 text-[13px] text-white/55"><div class="rounded-2xl bg-black/40 p-4"><p class="font-heading text-base uppercase tracking-wide text-white">Android</p><p class="mt-1 leading-relaxed">Download the Android APK, or install from your browser menu.</p></div><div class="rounded-2xl bg-black/40 p-4"><p class="font-heading text-base uppercase tracking-wide text-white">iPhone</p><p class="mt-1 leading-relaxed">Safari → Share → Add to Home Screen.</p></div></div></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div><div class="rounded-3xl border border-white/[0.06] bg-surface p-6"><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">Visit us</p><h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white">Find Lord’s J</h2><div class="mt-5 space-y-3.5 text-sm text-white/55"><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Alafia, Darkuman &amp; Dansoman Asoredanho</p><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock mt-0.5 h-4 w-4 shrink-0 text-ember"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Mon – Sun · 10:00 AM - 2:00 AM</p><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>+233 55 807 0062 / +233 55 039 6903 · WhatsApp orders welcome</p></div></div></div></section></div>
+<div><section class="relative isolate overflow-hidden"><div class="absolute inset-0"><img src="https://media.base44.com/images/public/6af5008c9dd6106b74ff9d3b/c706ede34_generated_671c2e5c.png" alt="Freshly grilled shawarma with steam rising" class="h-full w-full object-cover" decoding="async" fetchpriority="high"/><div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/85 to-obsidian/40"></div><div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,87,34,0.22),transparent_60%)]"></div></div><div class="relative mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-end px-5 pb-14 pt-16 md:min-h-[78vh] md:justify-center md:pb-24"><h1 class="max-w-2xl font-heading text-[13vw] uppercase leading-[0.88] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">Your Shawarma<br/><span class="text-ember">Cravings,</span> Sorted!</h1><p class="mt-5 max-w-md text-[15px] leading-relaxed text-white/65 md:text-base">Char-grilled chicken and beef, wrapped to order with fresh salad and our house sauces. Pickup in minutes or delivered to your door.</p><div class="mt-7 flex flex-col gap-3 sm:flex-row"><a class="inline-flex items-center justify-center gap-2 rounded-full bg-ember px-7 py-4 text-sm font-bold uppercase tracking-[0.1em] text-white ember-glow transition hover:brightness-110 active:scale-[0.98]" href="#/menu">Order now<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11px] uppercase tracking-[0.16em] text-white/45"><span class="flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck h-3.5 w-3.5 text-ember"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg> Delivery in Accra</span></div></div></section><section class="mx-auto max-w-6xl px-5 pt-10 md:pt-14"><div class="flex items-end justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">Browse</p><h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white md:text-4xl">What are you craving?</h2></div></div><div id="home-browse-grid" class="-mx-5 mt-5 flex gap-3 overflow-x-auto px-5 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0 lg:grid-cols-6"><a class="group flex min-w-[112px] flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface px-3 py-4 text-center transition hover:border-ember/50 md:min-w-0" href="#/menu?category=Shawarma"><span class="grid h-11 w-11 place-items-center rounded-full bg-ember/12 text-ember transition group-hover:bg-ember group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame h-5 w-5"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Shawarma</span></a><a class="group flex min-w-[112px] flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface px-3 py-4 text-center transition hover:border-ember/50 md:min-w-0" href="#/menu?category=Smoothie"><span class="grid h-11 w-11 place-items-center rounded-full bg-ember/12 text-ember transition group-hover:bg-ember group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cup-soda h-5 w-5"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"></path><path d="M5 8h14"></path><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"></path><path d="m12 8 1-6h2"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Smoothie</span></a><a class="group flex min-w-[112px] flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface px-3 py-4 text-center transition hover:border-ember/50 md:min-w-0" href="#/menu?category=Drinks"><span class="grid h-11 w-11 place-items-center rounded-full bg-ember/12 text-ember transition group-hover:bg-ember group-hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cup-soda h-5 w-5"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"></path><path d="M5 8h14"></path><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"></path><path d="m12 8 1-6h2"></path></svg></span><span class="text-[11px] font-medium leading-tight text-white/70">Drinks</span></a></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div class="relative overflow-hidden rounded-[2rem] border border-ember/25 bg-gradient-to-br from-ember/20 via-obsidian to-obsidian p-6 md:p-10"><div class="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-ember/25 blur-3xl"></div><div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between"><div class="max-w-md"><span class="inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-black"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3 w-3"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg> Combo</span><h2 class="mt-3 font-heading text-3xl uppercase leading-tight tracking-wide text-white md:text-4xl">Lord’s J Special Platter</h2><p class="mt-2 text-sm leading-relaxed text-white/60">Two special wraps, spicy fries and a chilled drink — the full Lord’s J experience in one order.</p></div><div class="flex items-center gap-4"><div><p class="text-[10px] uppercase tracking-[0.2em] text-white/40">Only</p><p class="font-heading text-4xl text-ember">GH₵ 110</p></div><a class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-black transition hover:bg-lime" href="#/menu?category=Shawarma">Grab it<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div class="grid gap-4 rounded-[2rem] border border-white/[0.06] bg-surface p-6 md:grid-cols-[1.2fr_1fr] md:p-9"><div><span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone h-3 w-3"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg> Installable app</span><h2 class="mt-3 font-heading text-3xl uppercase leading-tight tracking-wide text-white">Add Lord’s J to your home screen</h2><p class="mt-2 max-w-md text-sm leading-relaxed text-white/50">Order in two taps, straight from your phone — no app store, no downloads, no account needed. Your cart stays saved between visits.</p><a class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-lime/60 hover:text-lime" href="#/install">See how to install<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><div class="grid grid-cols-2 gap-3 text-[13px] text-white/55"><div class="rounded-2xl bg-black/40 p-4"><p class="font-heading text-base uppercase tracking-wide text-white">Android</p><p class="mt-1 leading-relaxed">Download the Android APK, or install from your browser menu.</p></div><div class="rounded-2xl bg-black/40 p-4"><p class="font-heading text-base uppercase tracking-wide text-white">iPhone</p><p class="mt-1 leading-relaxed">Safari → Share → Add to Home Screen.</p></div></div></div></section><section class="mx-auto mt-14 max-w-6xl px-5"><div><div class="rounded-3xl border border-white/[0.06] bg-surface p-6"><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">Visit us</p><h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white">Find Lord’s J</h2><div class="mt-5 space-y-3.5 text-sm text-white/55"><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Alafia, Darkuman &amp; Dansoman Asoredanho</p><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock mt-0.5 h-4 w-4 shrink-0 text-ember"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Mon ”“ Sun · 10:00 AM - 2:00 AM</p><p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>+233 55 807 0062 / +233 55 039 6903 · WhatsApp orders welcome</p></div></div></div></section></div>
 </section>
 <section id="route-contact" data-route-section hidden>
-<div class="mx-auto max-w-5xl px-5 pt-8 md:pt-12"><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">Come through</p><h1 class="mt-1 font-heading text-4xl uppercase tracking-wide text-white md:text-6xl">Contact &amp; location</h1><p class="mt-3 max-w-lg text-sm leading-relaxed text-white/50">Call ahead for pickup, message us on WhatsApp, or have it delivered hot to your door.</p><div class="mt-7 grid gap-4"><div class="rounded-3xl border border-white/[0.06] bg-surface p-6"><h2 class="font-heading text-lg uppercase tracking-wide text-white">Reach the kitchen</h2><ul class="mt-4 space-y-4 text-sm"><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a href="tel:+233558070062/+233550396903" class="text-white/75 hover:text-white">+233 55 807 0062 / +233 55 039 6903</a></li><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg><a href="https://wa.me/233558070062?text=Hi%20Lord&#x27;s%20J%2C%20I&#x27;d%20like%20to%20order." target="_blank" rel="noreferrer" class="text-white/75 hover:text-white">WhatsApp us</a></li><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=Alafia%2C%20Darkuman%20%26%20Dansoman%20Asoredanho" target="_blank" rel="noreferrer" class="text-white/75 hover:text-white">Alafia, Darkuman &amp; Dansoman Asoredanho</a></li><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock mt-0.5 h-4 w-4 shrink-0 text-ember"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span class="text-white/60">Mon – Sun · 10:00 AM - 2:00 AM</span></li></ul><div class="mt-5 flex items-center gap-2"><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-lime/60 hover:text-lime"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram h-4 w-4"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a><a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-lime/60 hover:text-lime"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook h-4 w-4"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a></div></div></div></div>
+<div class="mx-auto max-w-5xl px-5 pt-8 md:pt-12"><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">Come through</p><h1 class="mt-1 font-heading text-4xl uppercase tracking-wide text-white md:text-6xl">Contact &amp; location</h1><p class="mt-3 max-w-lg text-sm leading-relaxed text-white/50">Call ahead for pickup, message us on WhatsApp, or have it delivered hot to your door.</p><div class="mt-7 grid gap-4"><div class="rounded-3xl border border-white/[0.06] bg-surface p-6"><h2 class="font-heading text-lg uppercase tracking-wide text-white">Reach the kitchen</h2><ul class="mt-4 space-y-4 text-sm"><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a href="tel:+233558070062/+233550396903" class="text-white/75 hover:text-white">+233 55 807 0062 / +233 55 039 6903</a></li><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg><a href="https://wa.me/233558070062?text=Hi%20Lord&#x27;s%20J%2C%20I&#x27;d%20like%20to%20order." target="_blank" rel="noreferrer" class="text-white/75 hover:text-white">WhatsApp us</a></li><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=Alafia%2C%20Darkuman%20%26%20Dansoman%20Asoredanho" target="_blank" rel="noreferrer" class="text-white/75 hover:text-white">Alafia, Darkuman &amp; Dansoman Asoredanho</a></li><li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock mt-0.5 h-4 w-4 shrink-0 text-ember"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span class="text-white/60">Mon ”“ Sun · 10:00 AM - 2:00 AM</span></li></ul><div class="mt-5 flex items-center gap-2"><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-lime/60 hover:text-lime"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram h-4 w-4"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a><a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-lime/60 hover:text-lime"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook h-4 w-4"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a></div></div></div></div>
 </section>
 <section id="route-install" data-route-section hidden>
-<div class="mx-auto max-w-4xl px-5 pt-8 md:pt-12"><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">No app store needed</p><h1 class="mt-1 font-heading text-4xl uppercase leading-[0.95] tracking-wide text-white md:text-6xl">Put Lord’s J on your home screen</h1><p class="mt-3 max-w-xl text-sm leading-relaxed text-white/50">The website works perfectly in your browser — installing just makes it faster to reach. It takes a few seconds on Android and iPhone, and you can remove it any time.</p><div class="mt-6"><div id="install-action"><a href="./downloads/lords-j-shawarma.apk" id="apk-download-btn" download="Lords-J-Shawarma.apk" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ember px-6 py-4 text-sm font-bold uppercase tracking-[0.08em] text-white ember-glow transition hover:brightness-110 active:scale-[0.98] sm:w-auto"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download h-4 w-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Download APK for Android</a><div class="mt-6 grid gap-3 sm:grid-cols-2"><div class="rounded-2xl border border-white/[0.06] bg-surface p-4"><p class="font-heading text-base uppercase tracking-wide text-white">Android</p><ol class="mt-2 space-y-1.5 text-[13px] leading-relaxed text-white/50"><li>1. Tap “Download APK for Android".</li><li>2. Open the downloaded file and allow installs if asked.</li><li>3. Open Lord’s J from your home screen.</li></ol></div><div class="rounded-2xl border border-white/[0.06] bg-surface p-4"><p class="font-heading text-base uppercase tracking-wide text-white">iPhone &amp; iPad</p><ol class="mt-2 space-y-1.5 text-[13px] leading-relaxed text-white/50"><li class="flex items-center gap-1.5">1. Open in Safari <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share h-3.5 w-3.5 text-ember"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" x2="12" y1="2" y2="15"></line></svg></li><li class="flex items-center gap-1.5">2. Tap Share <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share h-3.5 w-3.5 text-ember"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" x2="12" y1="2" y2="15"></line></svg></li><li class="flex items-center gap-1.5">3. Add to Home Screen <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-plus h-3.5 w-3.5 text-ember"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 12h8"></path><path d="M12 8v8"></path></svg></li></ol></div></div></div></div><div class="mt-8 grid gap-3 sm:grid-cols-2"><div class="rounded-2xl border border-white/[0.06] bg-surface p-5"><span class="grid h-10 w-10 place-items-center rounded-full bg-ember/12 text-ember"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap h-5 w-5"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></span><h2 class="mt-3 font-heading text-lg uppercase tracking-wide text-white">Two taps to order</h2><p class="mt-1 text-[13px] leading-relaxed text-white/45">Opens straight into the menu, no browser bars.</p></div><div class="rounded-2xl border border-white/[0.06] bg-surface p-5"><span class="grid h-10 w-10 place-items-center rounded-full bg-ember/12 text-ember"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone h-5 w-5"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg></span><h2 class="mt-3 font-heading text-lg uppercase tracking-wide text-white">Your cart stays</h2><p class="mt-1 text-[13px] leading-relaxed text-white/45">Selections are saved between visits.</p></div><div class="rounded-2xl border border-white/[0.06] bg-surface p-5"><span class="grid h-10 w-10 place-items-center rounded-full bg-ember/12 text-ember"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell h-5 w-5"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg></span><h2 class="mt-3 font-heading text-lg uppercase tracking-wide text-white">Always up to date</h2><p class="mt-1 text-[13px] leading-relaxed text-white/45">The menu and prices are always current.</p></div><div class="rounded-2xl border border-white/[0.06] bg-surface p-5"><span class="grid h-10 w-10 place-items-center rounded-full bg-ember/12 text-ember"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wifi-off h-5 w-5"><path d="M12 20h.01"></path><path d="M8.5 16.429a5 5 0 0 1 7 0"></path><path d="M5 12.859a10 10 0 0 1 5.17-2.69"></path><path d="M19 12.859a10 10 0 0 0-2.007-1.523"></path><path d="M2 8.82a15 15 0 0 1 4.177-2.643"></path><path d="M22 8.82a15 15 0 0 0-11.288-3.764"></path><path d="m2 2 20 20"></path></svg></span><h2 class="mt-3 font-heading text-lg uppercase tracking-wide text-white">Light and fast</h2><p class="mt-1 text-[13px] leading-relaxed text-white/45">Loads quickly, even on a slow connection.</p></div></div><div class="mt-8 rounded-3xl border border-white/[0.06] bg-surface p-6"><h2 class="font-heading text-xl uppercase tracking-wide text-white">Step by step</h2><div class="mt-4 grid gap-6 sm:grid-cols-2"><div><p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-lime">Android</p><ol class="mt-2 space-y-2 text-[13px] leading-relaxed text-white/50"><li>1. Tap “Download APK for Android" above.</li><li>2. Open the downloaded file and allow installs if asked.</li><li>3. Launch Lord’s J from your home screen like any app.</li><li>4. Or install from Chrome’s ⋮ menu → Add to Home screen.</li></ol></div><div><p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-lime">iPhone / iPad</p><ol class="mt-2 space-y-2 text-[13px] leading-relaxed text-white/50"><li>1. Open this site in Safari.</li><li>2. Tap the Share button at the bottom.</li><li>3. Scroll and choose “Add to Home Screen".</li><li>4. Tap “Add" — the icon appears on your home screen.</li></ol></div></div><p class="mt-5 text-[12px] leading-relaxed text-white/30">On iPhone, installation must be done from Safari — other browsers don’t offer “Add to Home Screen".</p></div></div>
+<div class="mx-auto max-w-4xl px-5 pt-8 md:pt-12"><p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-ember">No app store needed</p><h1 class="mt-1 font-heading text-4xl uppercase leading-[0.95] tracking-wide text-white md:text-6xl">Put Lord’s J on your home screen</h1><p class="mt-3 max-w-xl text-sm leading-relaxed text-white/50">The website works perfectly in your browser — installing just makes it faster to reach. It takes a few seconds on Android and iPhone, and you can remove it any time.</p><div class="mt-6"><div id="install-action"><a href="./downloads/lords-j-shawarma.apk" id="apk-download-btn" download="Lords-J-Shawarma.apk" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ember px-6 py-4 text-sm font-bold uppercase tracking-[0.08em] text-white ember-glow transition hover:brightness-110 active:scale-[0.98] sm:w-auto"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download h-4 w-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Download APK for Android</a><div class="mt-6 grid gap-3 sm:grid-cols-2"><div class="rounded-2xl border border-white/[0.06] bg-surface p-4"><p class="font-heading text-base uppercase tracking-wide text-white">Android</p><ol class="mt-2 space-y-1.5 text-[13px] leading-relaxed text-white/50"><li>1. Tap “Download APK for Android”.</li><li>2. Open the downloaded file and allow installs if asked.</li><li>3. Open Lord’s J from your home screen.</li></ol></div><div class="rounded-2xl border border-white/[0.06] bg-surface p-4"><p class="font-heading text-base uppercase tracking-wide text-white">iPhone &amp; iPad</p><ol class="mt-2 space-y-1.5 text-[13px] leading-relaxed text-white/50"><li class="flex items-center gap-1.5">1. Open in Safari <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share h-3.5 w-3.5 text-ember"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" x2="12" y1="2" y2="15"></line></svg></li><li class="flex items-center gap-1.5">2. Tap Share <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share h-3.5 w-3.5 text-ember"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" x2="12" y1="2" y2="15"></line></svg></li><li class="flex items-center gap-1.5">3. Add to Home Screen <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-plus h-3.5 w-3.5 text-ember"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 12h8"></path><path d="M12 8v8"></path></svg></li></ol></div></div></div></div><div class="mt-8 grid gap-3 sm:grid-cols-2"><div class="rounded-2xl border border-white/[0.06] bg-surface p-5"><span class="grid h-10 w-10 place-items-center rounded-full bg-ember/12 text-ember"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap h-5 w-5"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></span><h2 class="mt-3 font-heading text-lg uppercase tracking-wide text-white">Two taps to order</h2><p class="mt-1 text-[13px] leading-relaxed text-white/45">Opens straight into the menu, no browser bars.</p></div><div class="rounded-2xl border border-white/[0.06] bg-surface p-5"><span class="grid h-10 w-10 place-items-center rounded-full bg-ember/12 text-ember"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone h-5 w-5"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg></span><h2 class="mt-3 font-heading text-lg uppercase tracking-wide text-white">Your cart stays</h2><p class="mt-1 text-[13px] leading-relaxed text-white/45">Selections are saved between visits.</p></div><div class="rounded-2xl border border-white/[0.06] bg-surface p-5"><span class="grid h-10 w-10 place-items-center rounded-full bg-ember/12 text-ember"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell h-5 w-5"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg></span><h2 class="mt-3 font-heading text-lg uppercase tracking-wide text-white">Always up to date</h2><p class="mt-1 text-[13px] leading-relaxed text-white/45">The menu and prices are always current.</p></div><div class="rounded-2xl border border-white/[0.06] bg-surface p-5"><span class="grid h-10 w-10 place-items-center rounded-full bg-ember/12 text-ember"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wifi-off h-5 w-5"><path d="M12 20h.01"></path><path d="M8.5 16.429a5 5 0 0 1 7 0"></path><path d="M5 12.859a10 10 0 0 1 5.17-2.69"></path><path d="M19 12.859a10 10 0 0 0-2.007-1.523"></path><path d="M2 8.82a15 15 0 0 1 4.177-2.643"></path><path d="M22 8.82a15 15 0 0 0-11.288-3.764"></path><path d="m2 2 20 20"></path></svg></span><h2 class="mt-3 font-heading text-lg uppercase tracking-wide text-white">Light and fast</h2><p class="mt-1 text-[13px] leading-relaxed text-white/45">Loads quickly, even on a slow connection.</p></div></div><div class="mt-8 rounded-3xl border border-white/[0.06] bg-surface p-6"><h2 class="font-heading text-xl uppercase tracking-wide text-white">Step by step</h2><div class="mt-4 grid gap-6 sm:grid-cols-2"><div><p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-lime">Android</p><ol class="mt-2 space-y-2 text-[13px] leading-relaxed text-white/50"><li>1. Tap “Download APK for Android” above.</li><li>2. Open the downloaded file and allow installs if asked.</li><li>3. Launch Lord’s J from your home screen like any app.</li><li>4. Or install from Chrome’s ⋮ menu → Add to Home screen.</li></ol></div><div><p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-lime">iPhone / iPad</p><ol class="mt-2 space-y-2 text-[13px] leading-relaxed text-white/50"><li>1. Open this site in Safari.</li><li>2. Tap the Share button at the bottom.</li><li>3. Scroll and choose “Add to Home Screen”.</li><li>4. Tap “Add” — the icon appears on your home screen.</li></ol></div></div><p class="mt-5 text-[12px] leading-relaxed text-white/30">On iPhone, installation must be done from Safari — other browsers don’t offer “Add to Home Screen”.</p></div></div>
 </section>
 <section id="route-menu" data-route-section hidden></section>
 <section id="route-cart" data-route-section hidden></section>
@@ -352,7 +359,7 @@ html{scroll-behavior:auto}
 <section id="route-admin-login" data-route-section hidden></section>
 <section id="route-admin" data-route-section hidden></section>
 </main>
-<footer id="app-footer" class="mt-16 border-t border-white/[0.06] bg-black/60 pb-28 pt-12 md:pb-12 print-hide"><div class="mx-auto max-w-6xl px-5"><div class="grid gap-10 md:grid-cols-4"><div class="md:col-span-2"><div class="flex items-center gap-3"><img src="https://media.base44.com/images/public/user_6adae49543b828fa71b97f22/5bb9784e4_1000785418.jpg" alt="Lord&#x27; J Shawarma logo" class="h-12 w-12 rounded-full object-cover ring-1 ring-white/15" loading="lazy" decoding="async"/><div><p class="font-heading text-xl uppercase tracking-wide text-white">Lord&#x27; J Shawarma</p><p class="text-[10px] uppercase tracking-[0.28em] text-lime">Shawarma &amp; Lounge</p></div></div><p class="mt-4 max-w-sm text-sm leading-relaxed text-white/45">Freshly grilled shawarma, thick smoothies and late-night cravings sorted. Order online for pickup or delivery anywhere in Accra.</p></div><div><h4 class="font-heading text-sm uppercase tracking-[0.2em] text-white/80">Explore</h4><ul class="mt-4 space-y-2.5 text-sm text-white/45"><li><a class="transition hover:text-ember" href="#/menu">Full menu</a></li><li><a class="transition hover:text-ember" href="#/cart">Your cart</a></li><li><a class="transition hover:text-ember" href="#/track">Track your order</a></li><li><a class="transition hover:text-ember" href="#/contact">Contact &amp; location</a></li><li><a class="transition hover:text-ember" href="#/install">Install the app</a></li></ul></div><div><h4 class="font-heading text-sm uppercase tracking-[0.2em] text-white/80">Reach us</h4><ul class="mt-4 space-y-3 text-sm text-white/45"><li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Alafia, Darkuman &amp; Dansoman Asoredanho</span></li><li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a href="tel:+233558070062/+233550396903" class="hover:text-white">+233 55 807 0062 / +233 55 039 6903</a></li><li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock mt-0.5 h-4 w-4 shrink-0 text-ember"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Mon – Sun · 10:00 AM - 2:00 AM</span></li></ul><div class="mt-4 flex items-center gap-2"><a href="https://wa.me/233558070062?text=Hi%20Lord&#x27;s%20J%2C%20I&#x27;d%20like%20to%20order." target="_blank" rel="noreferrer" class="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-lime/60 hover:text-lime" aria-label="Chat on WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle h-4 w-4"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></a><a href="https://instagram.com" target="_blank" rel="noreferrer" class="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-lime/60 hover:text-lime" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram h-4 w-4"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a></div></div></div><div class="mt-10 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-xs text-white/30 sm:flex-row sm:items-center sm:justify-between"><p>© 2026 Lord&#x27; J Shawarma. All rights reserved.</p><a class="transition hover:text-white/60" href="#/admin/login">Staff login</a></div></div></footer>
+<footer id="app-footer" class="mt-16 border-t border-white/[0.06] bg-black/60 pb-28 pt-12 md:pb-12 print-hide"><div class="mx-auto max-w-6xl px-5"><div class="grid gap-10 md:grid-cols-4"><div class="md:col-span-2"><div class="flex items-center gap-3"><img src="https://media.base44.com/images/public/user_6adae49543b828fa71b97f22/5bb9784e4_1000785418.jpg" alt="Lord&#x27; J Shawarma logo" class="h-12 w-12 rounded-full object-cover ring-1 ring-white/15" loading="lazy" decoding="async"/><div><p class="font-heading text-xl uppercase tracking-wide text-white">Lord&#x27; J Shawarma</p><p class="text-[10px] uppercase tracking-[0.28em] text-lime">Shawarma &amp; Lounge</p></div></div><p class="mt-4 max-w-sm text-sm leading-relaxed text-white/45">Freshly grilled shawarma, thick smoothies and late-night cravings sorted. Order online for pickup or delivery anywhere in Accra.</p></div><div><h4 class="font-heading text-sm uppercase tracking-[0.2em] text-white/80">Explore</h4><ul class="mt-4 space-y-2.5 text-sm text-white/45"><li><a class="transition hover:text-ember" href="#/menu">Full menu</a></li><li><a class="transition hover:text-ember" href="#/cart">Your cart</a></li><li><a class="transition hover:text-ember" href="#/track">Track your order</a></li><li><a class="transition hover:text-ember" href="#/contact">Contact &amp; location</a></li><li><a class="transition hover:text-ember" href="#/install">Install the app</a></li></ul></div><div><h4 class="font-heading text-sm uppercase tracking-[0.2em] text-white/80">Reach us</h4><ul class="mt-4 space-y-3 text-sm text-white/45"><li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Alafia, Darkuman &amp; Dansoman Asoredanho</span></li><li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone mt-0.5 h-4 w-4 shrink-0 text-ember"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a href="tel:+233558070062/+233550396903" class="hover:text-white">+233 55 807 0062 / +233 55 039 6903</a></li><li class="flex items-start gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock mt-0.5 h-4 w-4 shrink-0 text-ember"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Mon ”“ Sun · 10:00 AM - 2:00 AM</span></li></ul><div class="mt-4 flex items-center gap-2"><a href="https://wa.me/233558070062?text=Hi%20Lord&#x27;s%20J%2C%20I&#x27;d%20like%20to%20order." target="_blank" rel="noreferrer" class="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-lime/60 hover:text-lime" aria-label="Chat on WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle h-4 w-4"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></a><a href="https://instagram.com" target="_blank" rel="noreferrer" class="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-lime/60 hover:text-lime" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram h-4 w-4"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a></div></div></div><div class="mt-10 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-xs text-white/30 sm:flex-row sm:items-center sm:justify-between"><p>© 2026 Lord&#x27; J Shawarma. All rights reserved.</p><a class="transition hover:text-white/60" href="#/admin/login">Staff login</a></div></div></footer>
 <nav id="bottom-nav" class="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black/85 backdrop-blur-xl md:hidden print-hide"><ul class="mx-auto flex max-w-md items-stretch justify-between px-2"><li class="flex-1"><a class="relative flex flex-col items-center gap-1 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] transition text-ember" href="#/"><span class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house h-[22px] w-[22px]"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>Home</a></li><li class="flex-1"><a class="relative flex flex-col items-center gap-1 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] transition text-white/45" href="#/menu"><span class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-menu h-[22px] w-[22px]"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 8h10"></path><path d="M7 12h10"></path><path d="M7 16h10"></path></svg></span>Menu</a></li><li class="flex-1"><a class="relative flex flex-col items-center gap-1 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] transition text-white/45" href="#/cart"><span class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag h-[22px] w-[22px]"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span>Cart</a></li><li class="flex-1"><a class="relative flex flex-col items-center gap-1 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] transition text-white/45" href="#/contact"><span class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone h-[22px] w-[22px]"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>Contact</a></li></ul></nav>
 </div>
 <div id="toast-root" aria-live="polite"></div>
@@ -456,7 +463,7 @@ const SETTINGS = {
   phone: '+233 55 807 0062 / +233 55 039 6903',
   whatsapp: '233558070062',
   location: 'Alafia, Darkuman & Dansoman Asoredanho',
-  opening_hours: 'Mon – Sun · 10:00 AM - 2:00 AM',
+  opening_hours: 'Mon ”“ Sun · 10:00 AM - 2:00 AM',
   delivery_fee: 0,
   instagram_url: 'https://instagram.com',
   facebook_url: 'https://facebook.com'
@@ -508,6 +515,7 @@ function waLink(number, text) {
 function digits(v) { return String(v == null ? '' : v).replace(/\D/g, ''); }
 function kebab(name) { return String(name).replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase(); }
 if (!ICON_DATA.Mail) ICON_DATA.Mail = '<rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />';
+if (!ICON_DATA.Globe) ICON_DATA.Globe = '<circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" />';
 if (!ICON_DATA.RotateCw) ICON_DATA.RotateCw = '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" />';
 function ic(name, cls, sw) {
   const data = ICON_DATA[name] || ICON_DATA.Sparkles;
@@ -564,6 +572,7 @@ function normStatus(s) {
   return STATUS[k] ? k : 'new';
 }
 function statusInfo(s) { return STATUS[normStatus(s)] || STATUS.new; }
+function adminStatusLabel(s) { const k = normStatus(s); return k === 'completed' ? 'Completed' : (STATUS[k] ? STATUS[k].label : 'New order'); }
 function orderTypeLabel(t) { return t === 'delivery' ? 'Delivery' : 'Pickup'; }
 function paymentLabel(p) { return p === 'momo' ? 'Mobile Money' : 'Cash'; }
 
@@ -921,8 +930,8 @@ const FALLBACK_MENU = {
   ]
 };
 const FALLBACK_OUTLETS = [
-  { id: '00000000-0000-4000-8000-000000000001', name: 'DANSOMAN BRANCH', location: 'Asoredanho, Dansoman', address: 'Asoredanho, Near Pizzaman, Dansoman', phone: '+233 59 1601 814', opening_hours: 'Mon – Sun · 3:00 PM – 12:00 AM', sort_order: 1, is_active: true },
-  { id: '00000000-0000-4000-8000-000000000002', name: 'DARKUMAN BRANCH', location: 'Alafia, Darkuman', address: 'Accra', phone: '+233 59 5449 290', opening_hours: 'Mon – Sun · 10:00 AM – 11:00 PM', sort_order: 2, is_active: true }
+  { id: '00000000-0000-4000-8000-000000000001', name: 'DANSOMAN BRANCH', location: 'Asoredanho, Dansoman', address: 'Asoredanho, Near Pizzaman, Dansoman', phone: '+233 59 1601 814', opening_hours: 'Mon ”“ Sun · 3:00 PM ”“ 12:00 AM', sort_order: 1, is_active: true },
+  { id: '00000000-0000-4000-8000-000000000002', name: 'DARKUMAN BRANCH', location: 'Alafia, Darkuman', address: 'Accra', phone: '+233 59 5449 290', opening_hours: 'Mon ”“ Sun · 10:00 AM ”“ 11:00 PM', sort_order: 2, is_active: true }
 ];
 function fallbackCopy(x) { return JSON.parse(JSON.stringify(x)); }
 
@@ -2429,7 +2438,7 @@ async function submitOwnerLogin() {
 
 /* ---------- dashboard v6: overview / orders / products / outlets / settings ---------- */
 const ADMIN_TABS = ['overview', 'orders', 'products', 'outlets', 'settings'];
-const adminState = { loading: true, error: null, orders: [], filter: 'all', fetching: false, refreshing: false, updating: {}, signingOut: false, tab: 'overview', overviewOutlet: 'all' };
+const adminState = { loading: true, error: null, orders: [], filter: 'all', ordersOutlet: 'all', fetching: false, refreshing: false, updating: {}, signingOut: false, tab: 'overview', overviewOutlet: 'all' };
 
 /* ===== tiny JSON stores ===== */
 const CAT_OV_KEY = 'ljs_catalog_overlay_v1';
@@ -2550,14 +2559,14 @@ function defaultAdminOutlets() {
   return [
     {
       id: '00000000-0000-4000-8000-000000000001', name: 'DANSOMAN BRANCH', location: 'Asoredanho, Dansoman',
-      address: 'Asoredanho, Near Pizzaman, Dansoman', phone: '+233 59 1601 814', opening_hours: 'Mon – Sun · 3:00 PM – 12:00 AM',
+      address: 'Asoredanho, Near Pizzaman, Dansoman', phone: '+233 59 1601 814', opening_hours: 'Mon ”“ Sun · 3:00 PM ”“ 12:00 AM',
       sort_order: 1, is_active: true, taking_orders: true,
       admin_username: 'dansoman-branch', admin_password: 'aHob848koYqVBW', admin_active: true,
       last_sign_in: null, password_set_at: '2027-01-01T02:45:00Z', created_at: '2026-12-26T15:33:24Z'
     },
     {
       id: '00000000-0000-4000-8000-000000000002', name: 'DARKUMAN BRANCH', location: 'Alafia, Darkuman',
-      address: 'Accra', phone: '+233 59 5449 290', opening_hours: 'Mon – Sun · 10:00 AM – 11:00 PM',
+      address: 'Accra', phone: '+233 59 5449 290', opening_hours: 'Mon ”“ Sun · 10:00 AM ”“ 11:00 PM',
       sort_order: 2, is_active: true, taking_orders: true,
       admin_username: 'darkuman-branch', admin_password: 'lordj2026', admin_active: true,
       last_sign_in: '2026-11-20T17:33:00Z', password_set_at: '2026-12-28T03:41:00Z', created_at: '2026-12-26T15:33:24Z'
@@ -2608,8 +2617,8 @@ function defaultAdminSettings() {
   return {
     business_name: SETTINGS.business_name, logo_url: SETTINGS.logo_url, phone: SETTINGS.phone,
     whatsapp: SETTINGS.whatsapp, location: SETTINGS.location, opening_hours: SETTINGS.opening_hours,
-    delivery_fee: num(SETTINGS.delivery_fee, 0), instagram_url: SETTINGS.instagram_url, facebook_url: SETTINGS.facebook_url, tiktok_url: SETTINGS.tiktok_url || '',
-    orders_enabled: true, delivery_enabled: true, pickup_enabled: true, min_order: 0, announcement: ''
+    delivery_fee: num(SETTINGS.delivery_fee, 0), instagram_url: SETTINGS.instagram_url, facebook_url: SETTINGS.facebook_url,
+    orders_enabled: true, delivery_enabled: true, pickup_enabled: true, min_order: 0, announcement: '', tiktok_url: ''
   };
 }
 function loadAdminSettings() {
@@ -2773,7 +2782,7 @@ function isOutletAdmin() { const s = adminSession(); return !!(s && s.isOwner ==
 function adminTabDefs() {
   const outlet = isOutletAdmin();
   const tabs = [
-    { id: 'overview', label: 'Overview', icon: 'LayoutGrid', href: '#/admin' },
+    { id: 'overview', label: 'Overview', icon: 'LayoutDashboard', href: '#/admin' },
     { id: 'orders', label: 'Orders', icon: 'ClipboardList', href: '#/admin/orders' },
     { id: 'products', label: 'Products', icon: 'UtensilsCrossed', href: '#/admin/products' }
   ];
@@ -2786,29 +2795,28 @@ function paintAdminShell() {
   if (!root) return;
   const s = adminSession() || { username: 'Owner', outlet_name: 'All outlets', isOwner: true };
   const tab = adminState.tab || 'overview';
-  const tabs = adminTabDefs().map((t) => `
-    <a href="${t.href}" class="adm-tab${tab === t.id ? ' is-active' : ''}"${tab === t.id ? ' aria-current="page"' : ''}>${ic(t.icon, 'h-[18px] w-[18px]')}<span>${t.label}</span></a>`).join('');
-  root.innerHTML = `<div class="adm-wrap">
-    <header class="adm-top">
-      <div class="adm-top-inner">
-        <div class="adm-head-row">
-          <div class="min-w-0">
-            <p class="adm-kicker">Lord’s J</p>
-            <h1 class="adm-title">Kitchen Dashboard</h1>
-            <div class="adm-subline">
-              <span class="adm-outlet-name">${ic('Store', 'h-3.5 w-3.5 text-[#ff5722]')}${esc(s.outlet_name || 'All outlets')}</span>
-              <span class="adm-role-pill">${s.isOwner === false ? 'Outlet admin' : 'Owner'}</span>
-            </div>
-          </div>
-          <div class="adm-head-right">
-            <span class="adm-head-email">${esc(s.username || '')}</span>
-            <button type="button" data-action="admin-signout"${adminState.signingOut ? ' disabled' : ''} class="adm-signout">${adminState.signingOut ? ic('LoaderCircle', 'h-4 w-4 adm-spin') : ic('LogOut', 'h-4 w-4')}Sign out</button>
-          </div>
+  const tabs = adminTabDefs().map((t) => {
+    const on = tab === t.id;
+    return `<li><a href="${t.href}" class="flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition ${on ? 'bg-ember text-white active' : 'text-white/50 hover:text-white'}"${on ? ' aria-current="page"' : ''}>${ic(t.icon, 'h-4 w-4')}${t.label}</a></li>`;
+  }).join('');
+  root.innerHTML = `<div class="min-h-screen bg-obsidian">
+    <header class="sticky top-0 z-30 border-b border-white/[0.07] bg-black/70 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6 md:py-4">
+        <div class="min-w-0">
+          <p class="text-[9px] uppercase tracking-[0.3em] text-lime">Lord’s J</p>
+          <h1 class="font-heading text-lg uppercase tracking-wide text-white md:text-xl">Kitchen dashboard</h1>
+          <p class="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-white/40">${ic('Store', 'h-3 w-3 shrink-0 text-ember')}${esc(s.outlet_name || 'All outlets')}<span class="ml-1 rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-white/60">${s.isOwner === false ? 'Outlet admin' : 'Owner'}</span></p>
+        </div>
+        <div class="flex shrink-0 items-center gap-3">
+          <span class="hidden max-w-[160px] truncate text-xs text-white/40 sm:block">${esc(s.username || '')}</span>
+          <button type="button" data-action="admin-signout"${adminState.signingOut ? ' disabled' : ''} class="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-2 text-xs font-semibold text-white/60 transition hover:border-white/25 hover:text-white disabled:opacity-60">${adminState.signingOut ? ic('LoaderCircle', 'h-3.5 w-3.5 animate-spin') : ic('LogOut', 'h-3.5 w-3.5')}Sign out</button>
         </div>
       </div>
-      <nav class="adm-tabs" aria-label="Dashboard sections">${tabs}</nav>
+      <nav class="mx-auto max-w-6xl overflow-x-auto px-4 pb-2 no-scrollbar md:px-6" aria-label="Dashboard sections">
+        <ul class="flex gap-1.5">${tabs}</ul>
+      </nav>
     </header>
-    <main class="adm-main">
+    <main class="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
       <section id="adm-panel-overview" data-adm-panel="overview"></section>
       <section id="adm-panel-orders" data-adm-panel="orders" hidden><div id="admin-orders-view"></div></section>
       <section id="adm-panel-products" data-adm-panel="products" hidden></section>
@@ -2900,88 +2908,90 @@ function paintOverview() {
     return true;
   });
   const todays = filtered.filter((o) => String(o.created_date || '').slice(0, 10) === today);
-  const completed = filtered.filter((o) => o.status === 'completed');
-  const pending = filtered.filter((o) => o.status !== 'completed' && o.status !== 'cancelled');
+  const completed = filtered.filter((o) => normStatus(o.status) === 'completed');
+  const pending = filtered.filter((o) => normStatus(o.status) !== 'completed' && normStatus(o.status) !== 'cancelled');
   const revenue = completed.reduce((n, o) => n + num(o.total), 0);
   const loading = adminState.loading && !all.length;
 
   const outletOptions = !outletScoped
-    ? `<select data-action="overview-outlet" class="adm-select" style="max-width:260px;margin-top:18px;background-color:#141414">
+    ? `<select data-action="overview-outlet" class="mt-4 w-full rounded-2xl border border-white/10 bg-surface px-4 py-2.5 text-sm text-white focus:border-ember focus:outline-none sm:max-w-xs">
         <option value="all"${filterId === 'all' ? ' selected' : ''}>All outlets</option>
         ${outletsList.map((o) => `<option value="${esc(o.id)}"${String(filterId) === String(o.id) ? ' selected' : ''}>${esc(o.name)}</option>`).join('')}
       </select>`
     : '';
 
   const stats = [
-    { label: 'Total orders', value: loading ? '—' : String(filtered.length), hint: '' , tone: '' },
-    { label: 'Today', value: loading ? '—' : String(todays.length), hint: '', tone: 'is-lime' },
-    { label: 'Pending', value: loading ? '—' : String(pending.length), hint: 'Not completed yet', tone: '' },
-    { label: 'Completed', value: loading ? '—' : String(completed.length), hint: '', tone: '' },
-    { label: 'Recorded sales', value: loading ? '—' : money(revenue), hint: 'Completed orders only', tone: 'is-ember' }
-  ].map((s) => `<div class="adm-stat">
-      <p class="adm-stat-label">${s.label}</p>
-      <p class="adm-stat-value ${s.tone === 'is-ember' ? 'is-ember' : s.tone === 'is-lime' ? 'is-lime' : ''}">${s.value}</p>
-      ${s.hint ? `<p class="adm-stat-hint">${s.hint}</p>` : ''}
+    { label: 'Total orders', value: loading ? '—' : String(filtered.length), hint: '', tone: 'text-white' },
+    { label: 'Today', value: loading ? '—' : String(todays.length), hint: '', tone: 'text-lime' },
+    { label: 'Pending', value: loading ? '—' : String(pending.length), hint: 'Not completed yet', tone: 'text-white' },
+    { label: 'Completed', value: loading ? '—' : String(completed.length), hint: '', tone: 'text-white' },
+    { label: 'Recorded sales', value: loading ? '—' : money(revenue), hint: 'Completed orders only', tone: 'text-ember' }
+  ].map((s) => `<div class="rounded-2xl border border-white/[0.07] bg-surface p-4 md:p-5">
+      <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">${s.label}</p>
+      <p class="mt-2 font-heading text-3xl leading-none ${s.tone}">${s.value}</p>
+      ${s.hint ? `<p class="mt-1.5 text-[11px] text-white/30">${s.hint}</p>` : ''}
     </div>`).join('');
 
-  // outlet report
   const reportOutlets = outletScoped ? outletsList.filter((o) => {
-    const sid = String(sess.outlet_id||''); const sname = String(sess.outlet_name||'').toLowerCase();
-    return (sid && String(o.id)===sid) || (sname && String(o.name||'').toLowerCase()===sname);
+    const sid = String(sess.outlet_id || ''); const sname = String(sess.outlet_name || '').toLowerCase();
+    return (sid && String(o.id) === sid) || (sname && String(o.name || '').toLowerCase() === sname);
   }) : outletsList;
   const reportRows = reportOutlets.map((o) => {
-    const rows = all.filter((r) => String(r.outlet_id||'') === String(o.id) || String(r.outlet_name||'').toLowerCase() === String(o.name||'').toLowerCase());
-    const done = rows.filter((r) => r.status === 'completed');
+    const rows = all.filter((r) => String(r.outlet_id || '') === String(o.id) || String(r.outlet_name || '').toLowerCase() === String(o.name || '').toLowerCase());
+    const done = rows.filter((r) => normStatus(r.status) === 'completed');
     const sum = done.reduce((n, r) => n + num(r.total), 0);
-    return `<div class="adm-recent-row">
-      <div class="adm-recent-who">
-        <p class="adm-recent-name">${esc(o.name)}</p>
-        <p class="adm-recent-sub">${esc(o.location || o.address || '')}</p>
+    return `<li class="flex items-center justify-between gap-3 px-4 py-3">
+      <div class="min-w-0">
+        <p class="truncate text-sm text-white/85">${esc(o.name)}</p>
+        <p class="truncate text-[11px] text-white/30">${esc(o.location || o.address || '')}</p>
       </div>
-      <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-right:16px">${rows.length} ORDERS</span>
-      <span class="adm-recent-amt">${money(sum)}</span>
-    </div>`;
+      <div class="flex shrink-0 items-center gap-4 text-right">
+        <span class="text-[11px] uppercase tracking-[0.1em] text-white/40">${rows.length} order${rows.length === 1 ? '' : 's'}</span>
+        <span class="font-heading text-base text-white">${money(sum)}</span>
+      </div>
+    </li>`;
   }).join('');
 
   const recent = filtered.slice(0, 6);
   const recentHTML = recent.length ? recent.map((o) => {
     const info = statusInfo(o.status);
-    return `<div class="adm-recent-row">
-      <div class="adm-recent-who">
-        <p class="adm-recent-name">${esc(o.customer_name || 'Customer')} <span style="color:rgba(255,255,255,.35);font-weight:500">${esc(o.order_number || '—')}</span></p>
-        <p class="adm-recent-sub">${esc(o.outlet_name || '')}${o.outlet_name ? ' · ' : ''}${esc(fmtDate(o.created_date))}</p>
+    return `<li class="flex items-center justify-between gap-3 px-4 py-3">
+      <div class="min-w-0">
+        <p class="truncate text-sm text-white/85">${esc(o.customer_name || 'Customer')}<span class="ml-2 font-mono text-[11px] text-white/30">${esc(o.order_number || '')}</span></p>
+        <p class="truncate text-[11px] text-white/30">${esc(o.outlet_name || '')}${o.outlet_name ? ' · ' : ''}${esc(fmtDate(o.created_date))}</p>
       </div>
-      <span class="adm-recent-amt" style="margin-right:12px">${money(o.total)}</span>
-      <span class="rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] ${info.tone}">${esc(info.label)}</span>
-    </div>`;
-  }).join('') : `<p style="padding:18px 0 6px;font-size:13.5px;color:rgba(255,255,255,.38)">No orders yet.</p>`;
+      <div class="flex shrink-0 items-center gap-3">
+        <span class="font-heading text-base text-white">${money(o.total)}</span>
+        <span class="rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] ${info.tone}">${esc(adminStatusLabel(o.status))}</span>
+      </div>
+    </li>`;
+  }).join('') : `<li class="px-4 py-4 text-sm text-white/35">No orders yet.</li>`;
 
-  el.innerHTML = `
-    <div class="adm-page-head">
+  el.innerHTML = `<div>
+    <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <p class="adm-eyebrow">Live overview</p>
-        <h2 class="adm-h1">Today at Lord’s J</h2>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-ember">Live overview</p>
+        <h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white">Today at Lord’s J</h2>
       </div>
-      <div class="adm-head-actions">
-        <a href="#/admin/orders" class="adm-btn adm-btn-primary adm-btn-sm">${ic('ClipboardList')}Orders</a>
-      </div>
+      <a href="#/admin/orders" class="flex items-center gap-1.5 rounded-full bg-ember px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-white">Orders${ic('ArrowUpRight', 'h-3.5 w-3.5')}</a>
     </div>
     ${outletOptions}
-    <div class="adm-stat-grid" style="margin-top:22px;grid-template-columns:repeat(5,1fr)">${stats}</div>
-    <div class="adm-over-grid" style="margin-top:22px">
-      <div class="adm-panel">
-        <div class="adm-panel-title">Outlet report</div>
-        <p style="margin-top:6px;font-size:12px;color:rgba(255,255,255,.38)">Orders and completed sales per outlet</p>
-        <div class="adm-recent" style="margin-top:10px">${reportRows || '<p style="padding:16px 0;font-size:13px;color:rgba(255,255,255,.35)">No outlet data yet.</p>'}</div>
+    <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">${stats}</div>
+    <div class="mt-7 rounded-2xl border border-white/[0.07] bg-surface">
+      <div class="border-b border-white/[0.07] px-4 py-3">
+        <h3 class="font-heading text-lg uppercase tracking-wide text-white">Outlet report</h3>
+        <p class="text-[11px] text-white/35">Orders and completed sales per outlet</p>
       </div>
-      <div class="adm-panel">
-        <div class="adm-panel-title">Recent orders
-          <button type="button" data-adm-action="go-orders">See all</button>
-        </div>
-        <div class="adm-recent">${recentHTML}</div>
-      </div>
+      <ul class="divide-y divide-white/[0.06]">${reportRows || '<li class="px-4 py-4 text-sm text-white/35">No outlet data yet.</li>'}</ul>
     </div>
-    <style>@media(max-width:1100px){#adm-panel-overview .adm-stat-grid{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:640px){#adm-panel-overview .adm-stat-grid{grid-template-columns:1fr 1fr!important}}</style>`;
+    <div class="mt-7 rounded-2xl border border-white/[0.07] bg-surface">
+      <div class="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
+        <h3 class="font-heading text-lg uppercase tracking-wide text-white">Recent orders</h3>
+        <a href="#/admin/orders" class="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/40 hover:text-white">See all</a>
+      </div>
+      <ul class="divide-y divide-white/[0.06]">${recentHTML}</ul>
+    </div>
+  </div>`;
 }
 
 /* ============================================================
@@ -2993,73 +3003,110 @@ function adminStatCard(label, value, hint, tone) {
 }
 function adminOrderRowHTML(o) {
   const info = statusInfo(o.status);
+  const st = normStatus(o.status);
   const busy = !!adminState.updating[o.id];
   const items = o.items || [];
-  const itemsLine = items.length ? items.map((i) => `${i.quantity}× ${i.name}`).join(', ') : 'No item details';
+  const lineItems = items.length ? items.map((i) => {
+    const qty = num(i.quantity, 1);
+    const price = num(i.price != null ? i.price : i.unit_price, 0);
+    const lineTotal = price ? price * qty : 0;
+    return `<li class="flex justify-between gap-2"><span class="text-white/65">${qty} × ${esc(i.name || 'Item')}</span><span class="text-white/45">${lineTotal ? money(lineTotal) : ''}</span></li>`;
+  }).join('') : `<li class="flex justify-between gap-2"><span class="text-white/65">No item details</span></li>`;
   const isDelivery = o.order_type === 'delivery';
   const location = o.delivery_location || o.delivery_address || '';
-  const select = `<select data-action="admin-status" data-id="${esc(o.id || '')}" aria-label="Order status"${(!o.id || busy) ? ' disabled' : ''} class="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-xs font-semibold text-white focus:border-ember focus:outline-none disabled:opacity-50">${STATUS_ORDER.map((s) => `<option value="${s}"${s === o.status ? ' selected' : ''}>${STATUS[s].label}</option>`).join('')}</select>`;
-  return `<div class="p-4 md:p-5">
-    <div class="flex items-start justify-between gap-3">
-      <div class="min-w-0">
-        <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-white">${esc(o.customer_name || 'Customer')}<span class="font-mono text-[11px] font-normal text-white/35">${esc(o.order_number || '')}</span></p>
-        <p class="mt-0.5 text-[11px] text-white/35">${esc(fmtDate(o.created_date))}${o.outlet_name ? ` · ${esc(o.outlet_name)}` : ''}</p>
+  const select = `<select data-action="admin-status" data-id="${esc(o.id || '')}" aria-label="Order status"${(!o.id || busy) ? ' disabled' : ''} class="rounded-full border border-white/15 bg-black/60 px-3 py-2 text-xs font-semibold text-white focus:border-ember focus:outline-none disabled:opacity-50">${STATUS_ORDER.map((s) => `<option value="${s}"${s === st ? ' selected' : ''}>${esc(adminStatusLabel(s))}</option>`).join('')}</select>`;
+  return `<article class="rounded-2xl border bg-surface p-4 transition ${st === 'new' ? 'border-sun/60 shadow-[0_0_0_1px_rgba(255,193,7,0.15)]' : 'border-white/[0.07]'}">
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          ${st === 'new' ? '<span class="h-2 w-2 animate-pulse rounded-full bg-sun"></span>' : ''}
+          <p class="font-mono text-sm tracking-wide text-white">${esc(o.order_number || '—')}</p>
+        </div>
+        <p class="mt-1 text-[11px] uppercase tracking-[0.12em] text-white/30">${esc(fmtDate(o.created_date))}</p>
+        <p class="mt-1 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-ember">${ic('Store', 'h-3 w-3 shrink-0')}${esc(o.outlet_name || '—')}</p>
       </div>
-      <div class="flex shrink-0 flex-col items-end gap-1">
-        <span class="font-heading text-lg leading-none text-white">${money(o.total)}</span>
-        <span class="rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] ${info.tone}">${esc(info.label)}</span>
+      <span class="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${info.tone}">${esc(adminStatusLabel(o.status))}</span>
+    </div>
+    <div class="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+      <div>
+        <p class="text-white/85">${esc(o.customer_name || 'Customer')}</p>
+        ${o.phone ? `<a href="tel:${esc(digits(o.phone))}" class="mt-1 flex items-center gap-1.5 text-[13px] text-ember hover:underline">${ic('Phone', 'h-3.5 w-3.5')}${esc(o.phone)}</a>` : ''}
+      </div>
+      <div class="text-[13px] text-white/55">
+        <p class="flex items-center gap-1.5">${ic('Store', 'h-3.5 w-3.5 text-white/40')}${esc(orderTypeLabel(o.order_type))} · ${esc(paymentLabel(o.payment_method))}</p>
+        ${isDelivery && location ? `<p class="mt-1 flex items-start gap-1.5 leading-relaxed">${ic('MapPin', 'mt-0.5 h-3.5 w-3.5 shrink-0 text-ember')}<span>${esc(location)}</span></p>` : ''}
       </div>
     </div>
-    <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-white/45">
-      <span class="inline-flex items-center gap-1.5">${ic('Phone', 'h-3.5 w-3.5 text-white/30')}${esc(o.phone || '—')}</span>
-      <span>${esc(orderTypeLabel(o.order_type))} · ${esc(paymentLabel(o.payment_method))}</span>
-    </p>
-    <p class="mt-2 text-[12px] leading-relaxed text-white/50">${esc(itemsLine)}</p>
-    ${isDelivery && location ? `<p class="mt-1.5 flex items-start gap-1.5 text-[12px] leading-relaxed text-white/40">${ic('MapPin', 'mt-0.5 h-3.5 w-3.5 shrink-0 text-ember')}<span>${esc(location)}</span></p>` : ''}
-    ${o.notes ? `<p class="mt-2 rounded-xl bg-black/30 p-2.5 text-[12px] leading-relaxed text-white/50"><span class="text-white/35">Note:</span> ${esc(o.notes)}</p>` : ''}
-    <div class="mt-3 flex items-center justify-between gap-3">
-      <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">${busy ? 'Updating…' : 'Order status'}</span>
-      ${select}
+    <ul class="mt-3 space-y-1 rounded-xl bg-black/30 p-3 text-[13px]">${lineItems}</ul>
+    ${o.notes ? `<p class="mt-3 rounded-xl bg-black/30 p-3 text-[13px] leading-relaxed text-white/60"><span class="text-white/35">Note:</span> ${esc(o.notes)}</p>` : ''}
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-sm"><span class="text-white/40">Total </span><span class="font-heading text-xl text-white">${money(o.total)}</span></div>
+      <div class="flex items-center gap-2">
+        ${select}
+        <button type="button" data-adm-action="order-delete" data-id="${esc(o.id || '')}"${(!o.id || busy) ? ' disabled' : ''} aria-label="Delete order ${esc(o.order_number || '')}" class="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/40 transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400 disabled:opacity-50">${ic('Trash2', 'h-3.5 w-3.5')}</button>
+      </div>
     </div>
-  </div>`;
+  </article>`;
 }
 function paintAdminOrdersView() {
   const el = $('#admin-orders-view');
   if (!el) return;
   const all = adminState.orders || [];
-  const shown = adminState.filter === 'all' ? all : all.filter((o) => o.status === adminState.filter);
-  const completed = all.filter((o) => o.status === 'completed');
-  const sales = completed.reduce((n, o) => n + num(o.total), 0);
-  const dash = adminState.loading ? '—' : null;
-  const heading = `<div class="adm-page-head">
-    <div><p class="adm-eyebrow">Incoming</p><h2 class="adm-h1" style="font-size:clamp(34px,4vw,52px)">Orders</h2></div>
-    <button type="button" data-action="admin-refresh"${adminState.fetching ? ' disabled' : ''} class="adm-btn adm-btn-ghost adm-btn-sm">${ic('RefreshCw', 'h-4 w-4' + (adminState.refreshing ? ' adm-spin' : ''))}Refresh</button>
+  const sess = adminSession();
+  const outletScoped = !!(sess && sess.isOwner === false);
+  const outletsList = loadOutletsAdminSync();
+  const newCount = all.filter((o) => normStatus(o.status) === 'new').length;
+  const filter = adminState.filter || 'all';
+  const outletFilter = adminState.ordersOutlet || 'all';
+  const scoped = outletFilter === 'all' ? all : all.filter((o) => {
+    const sel = outletsList.find((x) => String(x.id) === String(outletFilter));
+    if (!sel) return true;
+    return String(o.outlet_id || '') === String(sel.id) || String(o.outlet_name || '').toLowerCase() === String(sel.name || '').toLowerCase();
+  });
+  const shown = filter === 'all' ? scoped : scoped.filter((o) => normStatus(o.status) === filter);
+  const heading = `<div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-ember">Incoming</p>
+      <h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white">Orders${newCount ? ` <span class="ml-2 rounded-full bg-sun px-2 py-0.5 align-middle text-[10px] font-bold text-black">${newCount} new</span>` : ''}</h2>
+    </div>
+    <button type="button" data-action="admin-refresh"${adminState.fetching ? ' disabled' : ''} class="flex items-center gap-1.5 rounded-full border border-white/10 px-3.5 py-2 text-xs font-semibold text-white/60 transition hover:text-white disabled:opacity-60">${ic('RefreshCw', 'h-3.5 w-3.5' + (adminState.refreshing ? ' animate-spin' : ''))}Refresh</button>
   </div>`;
-  const stats = `<div class="adm-stat-grid" style="margin-top:22px">
-    ${adminStatCard('Total orders', dash != null ? dash : String(all.length))}
-    ${adminStatCard('New', dash != null ? dash : String(all.filter((o) => o.status === 'new').length))}
-    ${adminStatCard('Delivered', dash != null ? dash : String(completed.length))}
-    ${adminStatCard('Sales', dash != null ? dash : money(sales), 'Delivered only', 'ember')}
-  </div>`;
-  const counts = {};
-  STATUS_ORDER.forEach((s) => { counts[s] = all.filter((o) => o.status === s).length; });
-  const filters = `<div class="-mx-1 mt-5 flex gap-2 overflow-x-auto px-1 pb-1 no-scrollbar">
-    <button type="button" data-action="admin-filter" data-status="all" class="shrink-0 rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition ${adminState.filter === 'all' ? 'border-ember bg-ember text-white' : 'border-white/10 bg-surface text-white/55 hover:text-white'}">All${all.length ? ` (${all.length})` : ''}</button>
-    ${STATUS_ORDER.map((s) => `<button type="button" data-action="admin-filter" data-status="${s}" class="shrink-0 rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition ${adminState.filter === s ? 'border-ember bg-ember text-white' : 'border-white/10 bg-surface text-white/55 hover:text-white'}">${STATUS[s].label}${counts[s] ? ` (${counts[s]})` : ''}</button>`).join('')}
+  const outletSelect = !outletScoped ? `<select data-action="orders-outlet" class="mt-4 w-full rounded-2xl border border-white/10 bg-surface px-4 py-2.5 text-sm text-white focus:border-ember focus:outline-none sm:max-w-xs">
+      <option value="all"${outletFilter === 'all' ? ' selected' : ''}>All outlets</option>
+      ${outletsList.map((o) => `<option value="${esc(o.id)}"${String(outletFilter) === String(o.id) ? ' selected' : ''}>${esc(o.name)}</option>`).join('')}
+    </select>` : '';
+  const filters = `<div class="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar md:mx-0 md:px-0">
+    <button type="button" data-action="admin-filter" data-status="all" class="shrink-0 rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition ${filter === 'all' ? 'border-ember bg-ember text-white' : 'border-white/10 bg-surface text-white/50 hover:text-white'}">All</button>
+    ${STATUS_ORDER.map((s) => `<button type="button" data-action="admin-filter" data-status="${s}" class="shrink-0 rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition ${filter === s ? 'border-ember bg-ember text-white' : 'border-white/10 bg-surface text-white/50 hover:text-white'}">${esc(adminStatusLabel(s))}</button>`).join('')}
   </div>`;
   let body = '';
   if (adminState.loading && !all.length) {
-    body = `<div class="mt-6 rounded-2xl border border-white/[0.07] bg-surface"><div class="space-y-2 p-4">${[0, 1, 2].map(() => '<div class="h-12 animate-pulse rounded-xl bg-white/5"></div>').join('')}</div></div>`;
+    body = `<div class="mt-6 flex items-center gap-2 text-sm text-white/40">${ic('LoaderCircle', 'h-4 w-4 animate-spin')}Loading orders</div>`;
   } else if (adminState.error && !all.length) {
-    body = `<div class="adm-empty"><div class="adm-empty-ic">${ic('AlertTriangle')}</div><h3>Couldn’t load orders</h3><p>${esc(adminState.error)}</p><button type="button" data-action="admin-refresh" class="adm-btn adm-btn-primary">Try again</button></div>`;
-  } else if (!all.length) {
-    body = `<div class="adm-empty"><div class="adm-empty-ic">${ic('ClipboardList')}</div><h3>No orders yet</h3><p>They’ll appear here the moment a customer checks out.</p><a href="#/menu" class="adm-btn adm-btn-primary">Open menu</a></div>`;
+    body = `<div class="mt-6 rounded-2xl border border-white/[0.07] bg-surface p-6 text-center"><h3 class="font-heading text-xl uppercase tracking-wide text-white">Couldn’t load orders</h3><p class="mt-1 text-sm text-white/40">${esc(adminState.error)}</p><button type="button" data-action="admin-refresh" class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ember px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-white">${ic('RefreshCw', 'h-3.5 w-3.5')}Try again</button></div>`;
+  } else if (!scoped.length) {
+    body = `<div class="mt-6 rounded-2xl border border-white/[0.07] bg-surface p-6 text-center"><h3 class="font-heading text-xl uppercase tracking-wide text-white">No orders yet</h3><p class="mt-1 text-sm text-white/40">They’ll appear here the moment a customer checks out.</p></div>`;
   } else if (!shown.length) {
-    body = `<div class="adm-empty"><div class="adm-empty-ic">${ic('Filter')}</div><h3>No orders here</h3><p>No orders with this status right now.</p></div>`;
+    body = `<div class="mt-6 rounded-2xl border border-white/[0.07] bg-surface p-6 text-center"><h3 class="font-heading text-xl uppercase tracking-wide text-white">No orders here</h3><p class="mt-1 text-sm text-white/40">No orders with this status right now.</p></div>`;
   } else {
-    body = `<div class="mt-6 overflow-hidden rounded-2xl border border-white/[0.07] bg-surface"><div class="divide-y divide-white/[0.06]">${shown.map(adminOrderRowHTML).join('')}</div></div>`;
+    body = `<div class="mt-5 grid gap-3 lg:grid-cols-2">${shown.map(adminOrderRowHTML).join('')}</div>`;
   }
-  el.innerHTML = heading + stats + filters + body;
+  el.innerHTML = heading + outletSelect + filters + body;
+}
+async function deleteOrderAdmin(id) {
+  if (!id) return;
+  const o = (adminState.orders || []).find((x) => String(x.id) === String(id));
+  const yes = await confirmAdmin({ title: 'Delete order?', message: `Delete order ${esc(o ? o.order_number : '')}? This can’t be undone.`, confirmText: 'Delete', danger: true });
+  if (!yes) return;
+  let ok = false;
+  if (sb && !dbOffline) {
+    try { const r = await sb.from('orders').delete().eq('id', id); ok = !r.error; } catch (e) { ok = false; }
+  }
+  adminState.orders = adminState.orders.filter((x) => String(x.id) !== String(id));
+  if (adminState.tab === 'orders') paintAdminOrdersView();
+  if (adminState.tab === 'overview') paintOverview();
+  toast(ok ? 'Order deleted' : 'Could not delete order from cloud', ok ? 'success' : 'error');
+  if (!ok) fetchAdminOrders(true);
 }
 async function fetchAdminOrders(silent) {
   if (adminState.fetching) return;
@@ -3146,52 +3193,52 @@ function paintProducts() {
   const el = document.getElementById('adm-panel-products');
   if (!el) return;
   const products = catalogState.products || [];
-  const head = `<div class="adm-page-head">
+  const head = `<div class="flex items-end justify-between gap-3">
     <div>
-      <p class="adm-eyebrow">The Menu</p>
-      <h2 class="adm-h1">Products</h2>
+      <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-ember">The menu</p>
+      <h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white">Products</h2>
     </div>
-    <div class="adm-head-actions">
-      <button type="button" class="adm-btn adm-btn-ghost" data-adm-action="products-categories">${ic('LayoutGrid')}Categories</button>
-      <button type="button" class="adm-btn adm-btn-primary" data-adm-action="products-add">${ic('Plus')}Add Product</button>
+    <div class="flex items-center gap-2">
+      <button type="button" data-adm-action="products-categories" class="flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-white/70 transition hover:border-ember/60 hover:text-white">${ic('LayoutGrid', 'h-3.5 w-3.5')}Categories</button>
+      <button type="button" data-adm-action="products-add" class="flex items-center gap-1.5 rounded-full bg-ember px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-white">${ic('Plus', 'h-4 w-4')}Add product</button>
     </div>
   </div>`;
   if (catalogState.loading && !catalogState.loaded) {
-    el.innerHTML = head + `<div class="adm-loading-grid">${[0, 1, 2, 3, 4, 5].map(() => '<div class="adm-skel"></div>').join('')}</div>`;
+    el.innerHTML = head + `<div class="mt-6 flex items-center gap-2 text-sm text-white/40">${ic('LoaderCircle', 'h-4 w-4 animate-spin')}Loading products</div>`;
     return;
   }
   if (catalogState.error && !catalogState.loaded) {
-    el.innerHTML = head + `<div class="adm-empty"><div class="adm-empty-ic">${ic('AlertTriangle')}</div><h3>Couldn’t load products</h3><p>${esc(catalogState.error)}</p><button type="button" class="adm-btn adm-btn-primary" data-adm-action="products-retry">Try again</button></div>`;
+    el.innerHTML = head + `<div class="mt-6 rounded-2xl border border-white/[0.07] bg-surface p-6 text-center"><h3 class="font-heading text-xl uppercase tracking-wide text-white">Couldn’t load products</h3><p class="mt-1 text-sm text-white/40">${esc(catalogState.error)}</p><button type="button" data-adm-action="products-retry" class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ember px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-white">Try again</button></div>`;
     return;
   }
   if (!products.length) {
-    el.innerHTML = head + `<div class="adm-empty"><div class="adm-empty-ic">${ic('UtensilsCrossed')}</div><h3>No products yet</h3><p>Add your first shawarma, fries or drink and it will appear on the menu instantly.</p><button type="button" class="adm-btn adm-btn-primary" data-adm-action="products-add">${ic('Plus')}Add product</button></div>`;
+    el.innerHTML = head + `<div class="mt-6 rounded-2xl border border-white/[0.07] bg-surface p-6 text-center"><h3 class="font-heading text-xl uppercase tracking-wide text-white">No products yet</h3><p class="mt-1 text-sm text-white/40">Add your first shawarma, fries or drink and it will appear on the menu instantly.</p><button type="button" data-adm-action="products-add" class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-ember px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-white">${ic('Plus', 'h-4 w-4')}Add product</button></div>`;
     return;
   }
-  el.innerHTML = head + `<div class="adm-grid-products">${products.map(productCardHTML).join('')}</div>
-    <p class="adm-toast-note">${ic('Info', 'h-3.5 w-3.5')} Changes save to this device and sync to Supabase automatically once write access is enabled.</p>`;
+  el.innerHTML = head + `<div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${products.map(productCardHTML).join('')}</div>`;
 }
 function productCardHTML(p) {
   const avail = p.available !== false;
   const cat = p.category || 'Uncategorised';
-  return `<article class="adm-card adm-prod">
-    <div class="adm-prod-top">
-      <img class="adm-prod-img" src="${esc(p.image_url || HERO_IMG)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${HERO_IMG}'"/>
-      <div class="adm-prod-info">
-        <h3 class="adm-prod-name" title="${esc(p.name)}">${esc(p.name)}</h3>
-        <p class="adm-prod-cat" title="${esc(cat)}">${esc(cat)}</p>
-        <p class="adm-prod-price">${money(p.price)}</p>
-        ${p.featured ? `<span class="adm-prod-featured">${ic('Star', 'h-3.5 w-3.5')}Featured</span>` : ''}
+  return `<div class="overflow-hidden rounded-2xl border border-white/[0.07] bg-surface">
+    <div class="flex gap-3 p-3">
+      <div class="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-black/40">
+        <img class="h-full w-full object-cover" src="${esc(p.image_url || HERO_IMG)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${HERO_IMG}'"/>
+      </div>
+      <div class="min-w-0 flex-1">
+        <p class="truncate font-heading text-base uppercase tracking-wide text-white" title="${esc(p.name)}">${esc(p.name)}</p>
+        <p class="truncate text-[11px] uppercase tracking-[0.1em] text-white/30" title="${esc(cat)}">${esc(cat)}</p>
+        <p class="mt-1 font-heading text-lg text-ember">${money(p.price)}</p>
       </div>
     </div>
-    <div class="adm-prod-foot">
-      <button type="button" class="${avail ? 'adm-pill-ok' : 'adm-pill-off'}" data-adm-action="product-toggle" data-id="${esc(p.id)}" title="Toggle availability">${avail ? ic('CheckCircle2', 'h-3.5 w-3.5') : ic('XCircle', 'h-3.5 w-3.5')}${avail ? 'Available' : 'Sold out'}</button>
-      <span class="adm-icon-actions">
-        <button type="button" class="adm-icon-btn" data-adm-action="product-edit" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.name)}" title="Edit">${ic('Pencil')}</button>
-        <button type="button" class="adm-icon-btn is-danger" data-adm-action="product-delete" data-id="${esc(p.id)}" aria-label="Delete ${esc(p.name)}" title="Delete">${ic('Trash2')}</button>
-      </span>
+    <div class="flex items-center justify-between border-t border-white/[0.06] px-3 py-2.5">
+      <button type="button" data-adm-action="product-toggle" data-id="${esc(p.id)}" class="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] transition ${avail ? 'bg-emerald-500/15 text-emerald-300' : 'bg-red-500/15 text-red-300'}" title="Toggle availability">${avail ? 'Available' : 'Sold out'}</button>
+      <div class="flex items-center gap-1">
+        <button type="button" data-adm-action="product-edit" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.name)}" class="grid h-8 w-8 place-items-center rounded-full text-white/45 transition hover:bg-white/5 hover:text-white">${ic('Pencil', 'h-3.5 w-3.5')}</button>
+        <button type="button" data-adm-action="product-delete" data-id="${esc(p.id)}" aria-label="Delete ${esc(p.name)}" class="grid h-8 w-8 place-items-center rounded-full text-white/45 transition hover:bg-red-500/10 hover:text-red-400">${ic('Trash2', 'h-3.5 w-3.5')}</button>
+      </div>
     </div>
-  </article>`;
+  </div>`;
 }
 function findCatalogProduct(id) {
   return (catalogState.products || []).find((p) => String(p.id) === String(id)) || null;
@@ -3212,7 +3259,7 @@ function openProductModal(id) {
       <label class="adm-field"><span class="adm-label">${ic('LayoutGrid')}Category</span>
         <select class="adm-select" name="category" id="adm-product-category">
           ${catOptions}
-          <option value="__new__">ï¼‹ New category…</option>
+          <option value="__new__">+ New category…</option>
         </select>
         <div class="adm-inline-newcat" id="adm-newcat-wrap" hidden>
           <input class="adm-input" name="new_category" id="adm-newcat-input" maxlength="40" placeholder="New category name"/>
@@ -3324,7 +3371,7 @@ async function deleteProduct(id) {
   const p = findCatalogProduct(id);
   const yes = await confirmAdmin({
     title: 'Delete product?',
-    message: `“${esc(p ? p.name : 'This product')}" will be removed from the menu. This can’t be undone.`,
+    message: `“${esc(p ? p.name : 'This product')}” will be removed from the menu. This can’t be undone.`,
     confirmText: 'Delete', danger: true
   });
   if (!yes) return;
@@ -3450,34 +3497,37 @@ function paintOutlets() {
   }
   const owners = loadOwners();
   const youEmail = session && /\S+@\S+\.\S+/.test(session.username || '') ? session.username.toLowerCase() : '';
-  const head = `<div class="adm-page-head">
+  const head = `<div class="flex flex-wrap items-end justify-between gap-3">
     <div>
-      <p class="adm-eyebrow">${outletScoped ? 'Your branch' : 'Network'}</p>
-      <h2 class="adm-h1">${ic('Store', 'adm-h1-ic')}${outletScoped ? 'My Outlet' : 'Outlets'}</h2>
-      <p class="adm-page-sub">${outletScoped ? 'Your branch details and administrator login.' : 'Each outlet gets its own username and password for its administrator.'}</p>
+      <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-ember">Network</p>
+      <h2 class="mt-1 flex items-center gap-2 font-heading text-3xl uppercase tracking-wide text-white">${ic('Store', 'h-7 w-7 text-ember')}Outlets</h2>
+      <p class="mt-1 text-[12.5px] text-white/40">Each outlet gets its own username and password for its administrator.</p>
     </div>
-    ${outletScoped ? '' : `<div class="adm-head-actions"><button type="button" class="adm-btn adm-btn-primary" data-adm-action="outlet-add">${ic('Plus')}New Outlet</button></div>`}
+    <button type="button" data-adm-action="outlet-add" class="flex items-center gap-1.5 rounded-full bg-ember px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-white">${ic('Plus', 'h-4 w-4')}New outlet</button>
   </div>`;
-  const cards = `<div class="adm-grid-outlets">${outlets.map(outletCardHTML).join('')}</div>`;
+  const cards = `<div class="mt-5 grid gap-3 lg:grid-cols-2">${outlets.map(outletCardHTML).join('')}</div>`;
   const ownerRows = owners.map((o, i) => {
     const isYou = (youEmail && String(o.email).toLowerCase() === youEmail) || (!youEmail && session && session.isOwner !== false && i === 0);
-    return `<div class="adm-owner-row">
-      <span class="adm-owner-avatar">${ic('Crown')}</span>
-      <div class="adm-owner-who"><p class="adm-owner-name">${esc(o.name || 'Owner')}</p><p class="adm-owner-email">${esc(o.email)}</p></div>
-      ${isYou ? '<span class="adm-pill-lime">You</span>' : `<button type="button" class="adm-owner-remove" data-adm-action="owner-remove" data-id="${esc(o.id)}" aria-label="Remove owner">${ic('Trash2')}</button>`}
-    </div>`;
+    return `<li class="flex flex-wrap items-center gap-2 rounded-2xl border border-white/[0.06] bg-black/30 px-3.5 py-2.5">
+      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ember/15 text-ember">${ic('Crown', 'h-4 w-4')}</span>
+      <span class="min-w-0 flex-1">
+        <span class="block truncate text-[13px] text-white">${esc(o.name || 'Owner')}</span>
+        <span class="block truncate text-[11.5px] text-white/35">${esc(o.email)}</span>
+      </span>
+      ${isYou ? '<span class="rounded-full bg-lime px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-black">You</span>' : `<button type="button" data-adm-action="owner-remove" data-id="${esc(o.id)}" aria-label="Remove owner" class="grid h-8 w-8 place-items-center rounded-full text-white/45 transition hover:bg-red-500/10 hover:text-red-400">${ic('Trash2', 'h-3.5 w-3.5')}</button>`}
+    </li>`;
   }).join('');
-  const access = `<div class="adm-card adm-access">
-    <p class="adm-eyebrow">Access</p>
-    <h2 class="adm-h1" style="font-size:38px;margin-top:8px">${ic('Crown', 'adm-h1-ic')}Owners</h2>
-    <p class="adm-page-sub" style="margin-top:8px">Owners see and change everything — every outlet, product, order and setting.</p>
-    <div class="adm-owner-list">${ownerRows}</div>
-    <form id="adm-owner-form" class="adm-owner-add">
-      <input class="adm-input" name="email" type="email" required placeholder="co-owner@email.com" autocomplete="off"/>
-      <button type="submit" class="adm-btn adm-btn-primary">${ic('Users')}Add Owner</button>
+  const access = `<section class="mt-8 rounded-3xl border border-white/[0.07] bg-surface p-5">
+    <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-ember">Access</p>
+    <h3 class="mt-1 flex items-center gap-2 font-heading text-2xl uppercase tracking-wide text-white">${ic('Crown', 'h-5 w-5 text-ember')}Owners</h3>
+    <p class="mt-1 text-[12.5px] leading-relaxed text-white/40">Owners see and change everything — every outlet, product, order and setting.</p>
+    <ul class="mt-4 space-y-2">${ownerRows}</ul>
+    <form id="adm-owner-form" class="mt-4 flex flex-wrap items-center gap-2">
+      <input class="flex h-10 min-w-[200px] flex-1 rounded-md border border-white/10 bg-black/40 px-3 py-1 text-[13px] text-white shadow-sm transition-colors placeholder:text-white/25 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" name="email" type="email" required placeholder="co-owner@email.com" aria-label="Email address of the new owner" autocomplete="off"/>
+      <button type="submit" class="flex h-10 items-center gap-1.5 rounded-full bg-ember px-4 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition hover:brightness-110 disabled:opacity-60">${ic('Users', 'h-3.5 w-3.5')}Add owner</button>
     </form>
-    <p class="adm-access-note">A new email is added to the owner list immediately. Owners sign in at <b style="color:rgba(255,255,255,.6)">#/admin/login</b> with the shared owner password <b style="color:rgba(255,255,255,.6)">lordj2026</b>.</p>
-  </div>`;
+    <p class="mt-2 text-[11px] leading-relaxed text-white/30">A new email gets an invite to set a password; once that’s done they sign in at #/admin/login and choose Owner. An email that already has an account is upgraded on the spot.</p>
+  </section>`;
   el.innerHTML = head + cards + access;
 }
 function outletCardHTML(o) {
@@ -3486,41 +3536,41 @@ function outletCardHTML(o) {
   const signMeta = o.last_sign_in
     ? `Last signed in ${admCompact(o.last_sign_in)} · password set ${admCompact(o.password_set_at)}`
     : `Never signed in · password set ${admCompact(o.password_set_at) || '—'}`;
-  return `<article class="adm-card adm-outlet">
-    <div class="adm-outlet-head">
-      <h3 class="adm-outlet-name">${ic('Store')}${esc(o.name)}</h3>
-      <div class="adm-outlet-head-actions">
-        <span class="adm-pill-lime" style="${taking ? '' : 'background:rgba(255,255,255,.1);color:rgba(255,255,255,.55)'}">${taking ? 'Taking orders' : 'Paused'}</span>
-        <button type="button" class="adm-icon-btn" data-adm-action="outlet-edit" data-id="${esc(o.id)}" aria-label="Edit outlet" title="Edit">${ic('Pencil')}</button>
-        <button type="button" class="adm-icon-btn" data-adm-action="outlet-toggle-orders" data-id="${esc(o.id)}" aria-label="Toggle taking orders" title="${taking ? 'Pause orders' : 'Resume orders'}">${ic('Power')}</button>
-        ${isOutletAdmin() ? '' : `<button type="button" class="adm-icon-btn is-danger" data-adm-action="outlet-delete" data-id="${esc(o.id)}" aria-label="Delete outlet" title="Delete">${ic('Trash2')}</button>`}
+  return `<article class="rounded-2xl border border-white/[0.07] bg-surface p-4">
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <div class="min-w-0">
+        <p class="flex items-center gap-2 font-heading text-lg uppercase tracking-wide text-white">${ic('Store', 'h-4 w-4 text-ember')}${esc(o.name)}</p>
+        <p class="mt-1 flex items-center gap-1.5 text-[12px] text-white/45">${ic('MapPin', 'h-3.5 w-3.5')}${esc(o.location || '—')}</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <span class="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] ${taking ? 'bg-lime text-black' : 'bg-white/10 text-white/55'}">${taking ? 'Taking orders' : 'Paused'}</span>
+        <button type="button" data-adm-action="outlet-edit" data-id="${esc(o.id)}" aria-label="Edit ${esc(o.name)}" class="grid h-8 w-8 place-items-center rounded-full text-white/45 transition hover:bg-white/10 hover:text-white">${ic('Pencil', 'h-3.5 w-3.5')}</button>
+        <button type="button" data-adm-action="outlet-toggle-orders" data-id="${esc(o.id)}" aria-label="${taking ? 'Deactivate' : 'Activate'} ${esc(o.name)}" class="grid h-8 w-8 place-items-center rounded-full text-white/45 transition hover:bg-white/10 hover:text-white disabled:opacity-50">${ic('Power', 'h-3.5 w-3.5')}</button>
+        ${isOutletAdmin() ? '' : `<button type="button" data-adm-action="outlet-delete" data-id="${esc(o.id)}" aria-label="Delete ${esc(o.name)}" class="grid h-8 w-8 place-items-center rounded-full text-white/45 transition hover:bg-red-500/10 hover:text-red-400 disabled:opacity-50">${ic('Trash2', 'h-3.5 w-3.5')}</button>`}
       </div>
     </div>
-    <div class="adm-outlet-meta">
-      <p class="adm-meta-line is-strong">${ic('MapPin')}${esc(o.location || '—')}</p>
-      <p class="adm-meta-line">${esc(o.address || '')}</p>
+    <p class="mt-2 text-[12.5px] leading-relaxed text-white/50">${esc(o.address || '')}</p>
+    <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-white/40">
+      <span class="flex items-center gap-1.5">${ic('Clock', 'h-3.5 w-3.5')}${esc(o.opening_hours || 'Hours not set')}</span>
+      <span class="flex items-center gap-1.5">${ic('Phone', 'h-3.5 w-3.5')}${esc(o.phone || '—')}</span>
     </div>
-    <div class="adm-outlet-hours">
-      <span class="adm-meta-line">${ic('Clock')}${esc(o.opening_hours || 'Hours not set')}</span>
-      <span class="adm-meta-line">${ic('Phone')}${esc(o.phone || '—')}</span>
-    </div>
-    <hr class="adm-divider"/>
-    <p class="adm-login-label">${ic('ShieldCheck')}Administrator login</p>
-    ${o.admin_username ? `<div class="adm-login-row">
-      <span class="adm-username-chip">${esc(o.admin_username)}
-        <button type="button" data-adm-action="outlet-edit" data-id="${esc(o.id)}" aria-label="Edit username">${ic('Pencil')}</button>
-      </span>
-      <span class="adm-pill-lime ${adminOn ? '' : 'is-plain'}">${adminOn ? 'Active' : 'Disabled'}</span>
-    </div>
-    <p class="adm-login-meta">${esc(signMeta)}</p>
-    <div class="adm-outlet-actions">
-      <button type="button" class="adm-mini-action" data-adm-action="outlet-reset-pw" data-id="${esc(o.id)}">${ic('KeyRound')}Reset password</button>
-      <button type="button" class="adm-mini-action" data-adm-action="outlet-toggle-admin" data-id="${esc(o.id)}">${ic('Power')}${o.admin_active === false ? 'Enable' : 'Disable'}</button>
-      <button type="button" class="adm-mini-action is-danger" data-adm-action="outlet-revoke" data-id="${esc(o.id)}">${ic('Trash2')}Revoke</button>
-    </div>`
-    : `<div class="adm-login-row"><span class="adm-login-meta" style="margin-top:0">No administrator login issued.</span>
-        <button type="button" class="adm-mini-action" data-adm-action="outlet-edit" data-id="${esc(o.id)}">${ic('KeyRound')}Issue login</button>
+    <div class="mt-3 border-t border-white/[0.07] pt-3">
+      <p class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/35">${ic('ShieldCheck', 'h-3.5 w-3.5')}Administrator login</p>
+      ${o.admin_username ? `<div class="mt-2 flex flex-wrap items-center gap-2">
+        <code class="rounded-lg bg-black/50 px-2.5 py-1 font-mono text-[12.5px] text-white/85">${esc(o.admin_username)}</code>
+        <button type="button" data-adm-action="outlet-edit" data-id="${esc(o.id)}" aria-label="Edit username" class="grid h-7 w-7 place-items-center rounded-full text-white/40 transition hover:bg-white/10 hover:text-white">${ic('Pencil', 'h-3.5 w-3.5')}</button>
+        <span class="ml-auto rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] ${adminOn ? 'bg-lime text-black' : 'bg-white/10 text-white/50'}">${adminOn ? 'Active' : 'Disabled'}</span>
+      </div>
+      <p class="mt-1.5 text-[11px] text-white/30">${esc(signMeta)}</p>
+      <div class="mt-2 flex flex-wrap items-center gap-2">
+        <button type="button" data-adm-action="outlet-reset-pw" data-id="${esc(o.id)}" class="flex h-8 items-center gap-1.5 rounded-full border border-white/10 px-3 text-[11px] font-semibold text-white/60 transition hover:border-ember hover:text-white disabled:opacity-60">${ic('KeyRound', 'h-3.5 w-3.5')}Reset password</button>
+        <button type="button" data-adm-action="outlet-toggle-admin" data-id="${esc(o.id)}" class="flex h-8 items-center gap-1.5 rounded-full border px-3 text-[11px] font-semibold transition disabled:opacity-60 ${adminOn ? 'border-white/10 text-white/60 hover:border-white/30 hover:text-white' : 'border-ember/50 text-ember hover:text-white'}">${ic('Power', 'h-3.5 w-3.5')}${o.admin_active === false ? 'Enable' : 'Disable'}</button>
+        <button type="button" data-adm-action="outlet-revoke" data-id="${esc(o.id)}" class="flex h-8 items-center gap-1.5 rounded-full border border-white/10 px-3 text-[11px] font-semibold text-white/50 transition hover:border-red-500/50 hover:text-red-300">${ic('Trash2', 'h-3.5 w-3.5')}Revoke</button>
+      </div>` : `<div class="mt-2 flex flex-wrap items-center gap-2">
+        <span class="text-[11px] text-white/30">No administrator login issued.</span>
+        <button type="button" data-adm-action="outlet-edit" data-id="${esc(o.id)}" class="flex h-8 items-center gap-1.5 rounded-full border border-white/10 px-3 text-[11px] font-semibold text-white/60 transition hover:border-ember hover:text-white">${ic('KeyRound', 'h-3.5 w-3.5')}Issue login</button>
       </div>`}
+    </div>
   </article>`;
 }
 function findOutlet(id) { return loadOutletsAdminSync().find((o) => String(o.id) === String(id)) || null; }
@@ -3561,7 +3611,7 @@ function openOutletModal(id) {
     <label class="adm-field"><span class="adm-label">${ic('MapPin')}Full address</span>
       <input class="adm-input" name="address" maxlength="140" value="${esc(o ? o.address : '')}" placeholder="Street, landmark, area"/></label>
     <label class="adm-field"><span class="adm-label">${ic('Clock')}Opening hours</span>
-      <input class="adm-input" name="opening_hours" maxlength="80" value="${esc(o ? o.opening_hours : '')}" placeholder="Mon – Sun · 10:00 AM – 11:00 PM"/></label>
+      <input class="adm-input" name="opening_hours" maxlength="80" value="${esc(o ? o.opening_hours : '')}" placeholder="Mon ”“ Sun · 10:00 AM ”“ 11:00 PM"/></label>
     <div class="adm-form-grid two">
       <label class="adm-field"><span class="adm-label">${ic('User')}Admin username</span>
         <input class="adm-input" name="admin_username" maxlength="40" autocapitalize="none" spellcheck="false" value="${esc(o ? (o.admin_username || '') : '')}" placeholder="branch-name"/></label>
@@ -3628,7 +3678,7 @@ function submitOutletForm(form) {
 }
 async function deleteOutlet(id) {
   const o = findOutlet(id);
-  const yes = await confirmAdmin({ title: 'Delete outlet?', message: `Remove “${esc(o ? o.name : 'this outlet')}" and its administrator login?`, confirmText: 'Delete', danger: true });
+  const yes = await confirmAdmin({ title: 'Delete outlet?', message: `Remove “${esc(o ? o.name : 'this outlet')}” and its administrator login?`, confirmText: 'Delete', danger: true });
   if (!yes) return;
   saveOutletsAdmin(loadOutletsAdminSync().filter((x) => String(x.id) !== String(id)));
   axOutletDelete(id);
@@ -3647,7 +3697,7 @@ function toggleOutletField(id, field) {
 }
 async function revokeOutlet(id) {
   const o = findOutlet(id);
-  const yes = await confirmAdmin({ title: 'Revoke administrator?', message: `This removes the login “${esc(o ? o.admin_username : '')}" for ${esc(o ? o.name : 'the outlet')}. The branch itself stays.`, confirmText: 'Revoke', danger: true });
+  const yes = await confirmAdmin({ title: 'Revoke administrator?', message: `This removes the login “${esc(o ? o.admin_username : '')}” for ${esc(o ? o.name : 'the outlet')}. The branch itself stays.`, confirmText: 'Revoke', danger: true });
   if (!yes) return;
   const list = loadOutletsAdminSync();
   const row = list.find((x) => String(x.id) === String(id));
@@ -3719,72 +3769,68 @@ function paintSettings() {
   if (!el) return;
   const s = settingsState;
   const cloud = !!(sb && !dbOffline);
-  el.innerHTML = `<div class="adm-page-head">
-      <div><p class="adm-eyebrow">Business profile</p><h2 class="adm-h1">Settings</h2>
-      <p class="adm-page-sub">These details show across the website — header, contact page and confirmation messages.</p></div>
-      <span class="adm-sync-state ${cloud ? 'is-cloud' : 'is-device'}">${cloud ? ic('CheckCircle2', 'h-3.5 w-3.5') + 'Supabase connected' : ic('AlertTriangle', 'h-3.5 w-3.5') + 'Device mode'}</span>
-    </div>
-    <div class="adm-settings-grid">
-      <form id="adm-settings-form" class="adm-card adm-settings" style="padding:26px" novalidate>
-        <h3 class="adm-panel-title" style="margin-bottom:18px">Business profile</h3>
-        <div class="adm-form-grid two">
-          <label class="adm-field"><span class="adm-label">${ic('Store')}Business name</span><input class="adm-input" name="business_name" value="${esc(s.business_name)}"/></label>
-          <label class="adm-field"><span class="adm-label">${ic('Phone')}Phone</span><input class="adm-input" name="phone" value="${esc(s.phone)}"/></label>
+  const fieldCls = 'w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-white/25 focus:border-ember focus:outline-none';
+  const labelCls = 'mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-white/40';
+  el.innerHTML = `<div class="max-w-3xl">
+    <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-ember">Business profile</p>
+    <h2 class="mt-1 font-heading text-3xl uppercase tracking-wide text-white">Settings</h2>
+    <p class="mt-1.5 text-sm text-white/40">These details show across the website — header, contact page and confirmation messages.</p>
+    <form id="adm-settings-form" class="mt-5 space-y-4" novalidate>
+      <div class="rounded-2xl border border-white/[0.07] bg-surface p-4 md:p-5">
+        <h3 class="font-heading text-lg uppercase tracking-wide text-white">Brand</h3>
+        <div class="mt-3 flex items-center gap-3">
+          <div class="h-16 w-16 overflow-hidden rounded-full bg-black/40"><img alt="" class="h-full w-full object-cover" src="${esc(s.logo_url || SETTINGS.logo_url || HERO_IMG)}"/></div>
+          <label class="flex cursor-pointer items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-xs font-semibold text-white/70 transition hover:border-ember hover:text-white">${ic('Upload', 'h-3.5 w-3.5')}Change logo<input accept="image/*" class="hidden" type="file" id="adm-logo-file"/></label>
         </div>
-        <div class="adm-form-grid two">
-          <label class="adm-field"><span class="adm-label">${ic('MessageCircle')}WhatsApp number</span><input class="adm-input" name="whatsapp" value="${esc(s.whatsapp)}" placeholder="233558070062"/></label>
-          <label class="adm-field"><span class="adm-label">${ic('MapPin')}Location</span><input class="adm-input" name="location" value="${esc(s.location)}"/></label>
+        <div class="mt-4">
+          <label for="business-name" class="${labelCls}">Business name</label>
+          <input id="business-name" name="business_name" class="${fieldCls}" value="${esc(s.business_name)}"/>
         </div>
-        <label class="adm-field"><span class="adm-label">${ic('Clock')}Opening hours</span><input class="adm-input" name="opening_hours" value="${esc(s.opening_hours)}"/></label>
-        <label class="adm-field"><span class="adm-label">${ic('ImageIcon')}Logo URL</span><input class="adm-input" name="logo_url" value="${esc(s.logo_url)}"/></label>
-        <div class="adm-form-grid two">
-          <label class="adm-field"><span class="adm-label">${ic('CircleDollarSign')}Delivery fee (GH₵)</span><input class="adm-input" name="delivery_fee" type="number" min="0" step="0.5" value="${num(s.delivery_fee, 0)}"/></label>
-          <label class="adm-field"><span class="adm-label">${ic('ShoppingBag')}Minimum order (GH₵)</span><input class="adm-input" name="min_order" type="number" min="0" step="0.5" value="${num(s.min_order, 0)}"/></label>
-        </div>
-        <label class="adm-field"><span class="adm-label">${ic('Bell')}Announcement (optional)</span><input class="adm-input" name="announcement" maxlength="120" value="${esc(s.announcement || '')}" placeholder="e.g. Free delivery this weekend!"/></label>
-        <div class="adm-form-grid two">
-          <label class="adm-field"><span class="adm-label">${ic('Instagram')}Instagram link</span><input class="adm-input" name="instagram_url" value="${esc(s.instagram_url || '')}"/></label>
-          <label class="adm-field"><span class="adm-label">${ic('Facebook')}Facebook link</span><input class="adm-input" name="facebook_url" value="${esc(s.facebook_url || '')}"/></label>
-        </div>
-        <label class="adm-field"><span class="adm-label">${ic('Globe')}TikTok link</span><input class="adm-input" name="tiktok_url" value="${esc(s.tiktok_url || '')}"/></label>
-        <h3 class="adm-panel-title" style="margin:22px 0 6px">Ordering</h3>
-        <div class="adm-check-row"><div><p class="adm-check-text">Orders enabled</p><p class="adm-check-hint">Turn the whole ordering flow on or off.</p></div>
-          <label class="adm-toggle is-lime"><input type="checkbox" name="orders_enabled" ${s.orders_enabled !== false ? 'checked' : ''}/><span class="adm-toggle-track"><span class="adm-toggle-thumb"></span></span></label></div>
-        <div class="adm-check-row"><div><p class="adm-check-text">Delivery</p><p class="adm-check-hint">Allow delivery orders at checkout.</p></div>
-          <label class="adm-toggle"><input type="checkbox" name="delivery_enabled" ${s.delivery_enabled !== false ? 'checked' : ''}/><span class="adm-toggle-track"><span class="adm-toggle-thumb"></span></span></label></div>
-        <div class="adm-check-row"><div><p class="adm-check-text">Pickup</p><p class="adm-check-hint">Allow pickup orders at checkout.</p></div>
-          <label class="adm-toggle"><input type="checkbox" name="pickup_enabled" ${s.pickup_enabled !== false ? 'checked' : ''}/><span class="adm-toggle-track"><span class="adm-toggle-thumb"></span></span></label></div>
-        <div class="adm-save-bar" style="position:static;padding:0;margin-top:22px">
-          <button type="button" class="adm-btn adm-btn-ghost" data-adm-action="settings-reset">Reset defaults</button>
-          <button type="submit" form="adm-settings-form" class="adm-btn adm-btn-primary">${ic('Save')}Save settings</button>
-        </div>
-      </form>
-      <div>
-        <div class="adm-card" style="padding:26px">
-          <h3 class="adm-panel-title">Data &amp; sync</h3>
-          <div class="adm-sync-row ${cloud ? '' : 'is-warn'}">${cloud ? ic('CheckCircle2') : ic('AlertTriangle')}
-            <p class="adm-sync-txt">${cloud
-              ? '<b>Supabase reachable.</b> Orders sync live. Product, outlet and owner changes are stored on this device until their tables/policies are enabled.'
-              : '<b>Device mode.</b> The database is unreachable, so all changes are saved in this browser and still drive the menu on this device.'}</p>
-          </div>
-          <div class="adm-sync-row is-warn">${ic('ShieldCheck')}
-            <p class="adm-sync-txt"><b>Enable full cloud management:</b> run <b>admin_management_v6.sql</b> in the Supabase SQL editor to create the <b>outlets</b>, <b>owners</b> and <b>app_settings</b> tables and allow product/category writes.</p>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
-            <button type="button" class="adm-btn adm-btn-dark adm-btn-block" data-adm-action="settings-reload">${ic('RefreshCw')}Reload data from cloud</button>
-            <a class="adm-btn adm-btn-ghost adm-btn-block" href="./admin_management_v6.sql" download>${ic('Download')}Download SQL setup</a>
-          </div>
-        </div>
-        <div class="adm-card" style="padding:26px;margin-top:20px">
-          <h3 class="adm-panel-title">Storefront</h3>
-          <p class="adm-form-hint" style="margin-top:10px">View the live menu and ordering flow exactly as customers see it.</p>
-          <a href="#/" class="adm-btn adm-btn-primary adm-btn-block" style="margin-top:14px">${ic('House')}Open storefront</a>
+        <div class="mt-3">
+          <label for="logo-url" class="${labelCls}">Logo URL</label>
+          <input id="logo-url" name="logo_url" class="${fieldCls}" value="${esc(s.logo_url || '')}"/>
         </div>
       </div>
-    </div>`;
+      <div class="rounded-2xl border border-white/[0.07] bg-surface p-4 md:p-5">
+        <h3 class="font-heading text-lg uppercase tracking-wide text-white">Contact</h3>
+        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          <div><label for="phone" class="${labelCls}">Phone number</label><input id="phone" name="phone" class="${fieldCls}" placeholder="+233 24 000 0000" value="${esc(s.phone)}"/></div>
+          <div><label for="whatsapp" class="${labelCls}">WhatsApp number</label><input id="whatsapp" name="whatsapp" class="${fieldCls}" placeholder="233240000000" value="${esc(s.whatsapp)}"/><p class="mt-1 text-[10px] text-white/25">Digits only, with country code.</p></div>
+          <div class="sm:col-span-2"><label for="location" class="${labelCls}">Location</label><input id="location" name="location" class="${fieldCls}" value="${esc(s.location)}"/></div>
+          <div class="sm:col-span-2"><label for="hours" class="${labelCls}">Opening hours</label><input id="hours" name="opening_hours" class="${fieldCls}" placeholder="Mon – Sun · 11:00 AM – 11:00 PM" value="${esc(s.opening_hours)}"/></div>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-white/[0.07] bg-surface p-4 md:p-5">
+        <h3 class="font-heading text-lg uppercase tracking-wide text-white">Delivery &amp; socials</h3>
+        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          <div><label for="fee" class="${labelCls}">Delivery fee (GH₵)</label><input id="fee" name="delivery_fee" inputmode="decimal" class="${fieldCls}" value="${num(s.delivery_fee, 0)}"/></div>
+          <div><label for="min-order" class="${labelCls}">Minimum order (GH₵)</label><input id="min-order" name="min_order" inputmode="decimal" class="${fieldCls}" value="${num(s.min_order, 0)}"/></div>
+          <div><label for="instagram" class="${labelCls}">Instagram link</label><input id="instagram" name="instagram_url" class="${fieldCls}" value="${esc(s.instagram_url || '')}"/></div>
+          <div><label for="facebook" class="${labelCls}">Facebook link</label><input id="facebook" name="facebook_url" class="${fieldCls}" value="${esc(s.facebook_url || '')}"/></div>
+          <div><label for="tiktok" class="${labelCls}">TikTok link</label><input id="tiktok" name="tiktok_url" class="${fieldCls}" value="${esc(s.tiktok_url || '')}"/></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="submit" class="flex items-center gap-2 rounded-full bg-ember px-6 py-3.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60">${ic('Save', 'h-4 w-4')}Save settings</button>
+        <span class="ml-auto inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] ${cloud ? 'text-emerald-400' : 'text-amber-400'}">${cloud ? ic('CheckCircle2', 'h-3.5 w-3.5') + 'Supabase connected' : ic('AlertTriangle', 'h-3.5 w-3.5') + 'Device mode'}</span>
+      </div>
+    </form>
+    <div class="mt-4 rounded-2xl border border-white/[0.07] bg-surface p-4 md:p-5">
+      <h3 class="font-heading text-lg uppercase tracking-wide text-white">Data &amp; sync</h3>
+      <p class="mt-2 text-[12.5px] leading-relaxed text-white/40">${cloud
+        ? 'Supabase is reachable and orders sync live. Product, outlet and owner changes sync to the cloud once the management tables are enabled.'
+        : 'Device mode. The database is unreachable, so all changes are saved in this browser and still drive the menu on this device.'}</p>
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <button type="button" data-adm-action="settings-reload" class="flex h-9 items-center gap-1.5 rounded-full border border-white/10 px-3.5 text-xs font-semibold text-white/60 transition hover:border-ember hover:text-white">${ic('RefreshCw', 'h-3.5 w-3.5')}Reload data from cloud</button>
+        <a class="flex h-9 items-center gap-1.5 rounded-full border border-white/10 px-3.5 text-xs font-semibold text-white/60 transition hover:border-white/25 hover:text-white" href="./admin_management_v6.sql" download>${ic('Download', 'h-3.5 w-3.5')}Download SQL setup</a>
+        <a class="flex h-9 items-center gap-1.5 rounded-full border border-white/10 px-3.5 text-xs font-semibold text-white/60 transition hover:border-white/25 hover:text-white" href="#/">${ic('House', 'h-3.5 w-3.5')}Open storefront</a>
+      </div>
+    </div>
+  </div>`;
 }
 function submitSettingsForm(form) {
   const fd = new FormData(form);
+  const prev = settingsState || {};
   const next = {
     business_name: String(fd.get('business_name') || '').trim(),
     logo_url: String(fd.get('logo_url') || '').trim(),
@@ -3798,9 +3844,9 @@ function submitSettingsForm(form) {
     instagram_url: String(fd.get('instagram_url') || '').trim(),
     facebook_url: String(fd.get('facebook_url') || '').trim(),
     tiktok_url: String(fd.get('tiktok_url') || '').trim(),
-    orders_enabled: fd.get('orders_enabled') === 'on',
-    delivery_enabled: fd.get('delivery_enabled') === 'on',
-    pickup_enabled: fd.get('pickup_enabled') === 'on'
+    orders_enabled: fd.has('orders_enabled') ? fd.get('orders_enabled') === 'on' : prev.orders_enabled !== false,
+    delivery_enabled: fd.has('delivery_enabled') ? fd.get('delivery_enabled') === 'on' : prev.delivery_enabled !== false,
+    pickup_enabled: fd.has('pickup_enabled') ? fd.get('pickup_enabled') === 'on' : prev.pickup_enabled !== false
   };
   settingsState = Object.assign({}, settingsState, next);
   axWriteJSON(SETTINGS_ADMIN_KEY, settingsState);
@@ -3830,6 +3876,7 @@ document.addEventListener('click', (e) => {
     case 'go-orders': adminState.tab = 'orders'; navigate('/admin/orders'); break;
     case 'go-products': adminState.tab = 'products'; navigate('/admin/products'); break;
     case 'go-outlets': adminState.tab = 'outlets'; navigate('/admin/outlets'); break;
+    case 'order-delete': deleteOrderAdmin(id); break;
     case 'products-add': openProductModal(null); break;
     case 'products-categories': openCategoriesModal(); break;
     case 'products-retry': ensureCatalogLoaded(true); break;
@@ -3899,6 +3946,11 @@ document.addEventListener('change', (e) => {
     paintOverview();
     return;
   }
+  if (t && t.matches && t.matches('select[data-action="orders-outlet"]')) {
+    adminState.ordersOutlet = t.value || 'all';
+    paintAdminOrdersView();
+    return;
+  }
   if (!t.id) return;
   if (t.id === 'adm-product-category') {
     const wrap = document.getElementById('adm-newcat-wrap');
@@ -3934,7 +3986,7 @@ function installCardsHTML() {
     <div class="rounded-2xl border border-white/[0.06] bg-surface p-4">
       <p class="font-heading text-base uppercase tracking-wide text-white">Android</p>
       <ol class="mt-2 space-y-1.5 text-[13px] leading-relaxed text-white/50">
-        <li>1. Tap “Download APK for Android".</li>
+        <li>1. Tap “Download APK for Android”.</li>
         <li>2. Open the downloaded file and allow installs if asked.</li>
         <li>3. Open Lord’s J from your home screen.</li>
       </ol>
@@ -3975,10 +4027,10 @@ function paintInstall() {
     html += `<p class="mt-3 text-[13px] leading-relaxed text-white/45">After downloading, tap the file in your Downloads or notifications and choose <span class="text-white/75">Install</span>. If the download does not start, open this page in Chrome.</p>`;
   }
   if (installState.isIos && !installState.promptEvt) {
-    html += `<p class="mt-3 text-[13px] leading-relaxed text-white/45">On iPhone, open this site in Safari, tap the Share button, then “Add to Home Screen".</p>`;
+    html += `<p class="mt-3 text-[13px] leading-relaxed text-white/45">On iPhone, open this site in Safari, tap the Share button, then “Add to Home Screen”.</p>`;
   }
   if (installState.help && !installState.isIos) {
-    html += `<div class="mt-4 rounded-2xl border border-white/10 bg-surface p-4"><div class="flex items-start justify-between gap-3"><p class="text-sm text-white/70">On Android Chrome: tap the menu (⋮) then “Install app" / “Add to Home screen".</p><button type="button" data-action="install-help-close" aria-label="Close install help" class="text-white/40 hover:text-white">${ic('X', 'h-4 w-4')}</button></div></div>`;
+    html += `<div class="mt-4 rounded-2xl border border-white/10 bg-surface p-4"><div class="flex items-start justify-between gap-3"><p class="text-sm text-white/70">On Android Chrome: tap the menu (⋮) then “Install app” / “Add to Home screen”.</p><button type="button" data-action="install-help-close" aria-label="Close install help" class="text-white/40 hover:text-white">${ic('X', 'h-4 w-4')}</button></div></div>`;
   }
   html += installCardsHTML();
   el.innerHTML = html;
