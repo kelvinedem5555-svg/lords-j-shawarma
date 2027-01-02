@@ -1,5 +1,5 @@
--- ============================================================================
--- Lord's J Shawarma — Admin management schema v6
+﻿-- ============================================================================
+-- Lord's J Shawarma â€” Admin management schema v6
 -- Adds the Outlets / Owners / Settings tables and opens product & category
 -- writes for the static admin dashboard.
 --
@@ -12,7 +12,7 @@
 -- SECURITY NOTE:
 --   The static site uses the public anon key and the admin password is checked
 --   in the browser, so Postgres cannot tell an admin from a customer. These
---   policies therefore allow the anon role to manage content — the same model
+--   policies therefore allow the anon role to manage content â€” the same model
 --   already used by the orders table. For true protection later, move admin
 --   sign-in to Supabase Auth and restrict writes to an admin role.
 -- ============================================================================
@@ -58,7 +58,7 @@ create table if not exists public.app_settings (
 );
 
 -- ----------------------------------------------------------------------------
--- 4. Row Level Security — allow the anon key to read/write management content
+-- 4. Row Level Security â€” allow the anon key to read/write management content
 --    (idempotent: safe to run more than once)
 -- ----------------------------------------------------------------------------
 alter table public.outlets       enable row level security;
@@ -88,10 +88,10 @@ insert into public.outlets
    admin_username, admin_password, admin_active, last_sign_in, password_set_at)
 values
   ('00000000-0000-4000-8000-000000000001', 'DANSOMAN BRANCH', 'Asoredanho, Dansoman',
-   'Asoredanho, Near Pizzaman, Dansoman', '+233 59 1601 814', 'Mon – Sun · 3:00 PM – 12:00 AM',
-   1, true, true, 'dansoman-branch', 'lordj2026', true, null, '2027-01-01T02:45:00Z'),
+   'Asoredanho, Near Pizzaman, Dansoman', '+233 59 1601 814', 'Mon â€“ Sun Â· 3:00 PM â€“ 12:00 AM',
+   1, true, true, 'dansoman-branch', 'aHob848koYqVBW', true, null, '2027-01-01T02:45:00Z'),
   ('00000000-0000-4000-8000-000000000002', 'DARKUMAN BRANCH', 'Alafia, Darkuman',
-   'Accra', '+233 59 5449 290', 'Mon – Sun · 10:00 AM – 11:00 PM',
+   'Accra', '+233 59 5449 290', 'Mon â€“ Sun Â· 10:00 AM â€“ 11:00 PM',
    2, true, true, 'darkuman-branch', 'lordj2026', true, '2026-11-20T17:33:00Z', '2026-12-28T03:41:00Z')
 on conflict (id) do nothing;
 
@@ -113,7 +113,7 @@ values ('business', jsonb_build_object(
   'phone', '+233 55 807 0062 / +233 55 039 6903',
   'whatsapp', '233558070062',
   'location', 'Alafia, Darkuman & Dansoman Asoredanho',
-  'opening_hours', 'Mon – Sun · 10:00 AM - 2:00 AM',
+  'opening_hours', 'Mon â€“ Sun Â· 10:00 AM - 2:00 AM',
   'delivery_fee', 0,
   'orders_enabled', true,
   'delivery_enabled', true,
